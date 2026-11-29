@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <style>
         /* ============================================
            RESET & DESIGN SYSTEM
@@ -1289,11 +1289,317 @@
         }
 
         /* ============================================
+           THE BOOK
+           ============================================ */
+        .book-section {
+            --ink: #0A0A0A;
+            --paper: #F5F1E6;
+            --on-dark: #EDEDED;
+            --on-dark-muted: rgba(255,255,255,0.55);
+            --line-dark: rgba(255,255,255,0.10);
+            --font-serif: 'Newsreader', Georgia, serif;
+            background: var(--ink);
+            color: var(--on-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(57,255,20,0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57,255,20,0.045) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at 30% 20%, #000 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 30% 20%, #000 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .book-section .container { position: relative; z-index: 1; }
+
+        .book-section .overline { background: transparent; padding: 0; }
+
+        /* --- Hero row: cover + pitch --- */
+        .book-hero {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 72px;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .book-stage {
+            perspective: 1800px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            padding: 30px 0 50px;
+        }
+
+        .book-stage::after {
+            content: "";
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            width: 300px;
+            height: 34px;
+            transform: translateX(-46%);
+            background: radial-gradient(ellipse, rgba(57,255,20,0.28), transparent 70%);
+            filter: blur(10px);
+        }
+
+        .book-float { animation: bookFloat 7s ease-in-out infinite; }
+
+        @keyframes bookFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .book3d {
+            position: relative;
+            width: 300px;
+            height: 440px;
+            transform-style: preserve-3d;
+            transform: rotateY(26deg) rotateX(3deg);
+            transition: transform 0.9s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .book3d:hover { transform: rotateY(6deg) rotateX(0deg); }
+
+        .book-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 2px 6px 6px 2px;
+            overflow: hidden;
+        }
+
+        .book-front {
+            transform: translateZ(22px);
+            background: #070707;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(57,255,20,0.18);
+        }
+
+        .book-front::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,0.10) 0, rgba(255,255,255,0.02) 10px, transparent 16px),
+                linear-gradient(120deg, rgba(255,255,255,0.06) 0%, transparent 35%);
+            pointer-events: none;
+        }
+
+        .book-back {
+            transform: translateZ(-22px) rotateY(180deg);
+            background: #050505;
+        }
+
+        .book-spine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 44px;
+            height: 100%;
+            transform: translateX(-22px) rotateY(-90deg);
+            background: linear-gradient(90deg, #030303, #111 50%, #050505);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: column;
+            padding: 18px 0;
+            border-left: 1px solid rgba(57,255,20,0.15);
+        }
+
+        .book-spine-title {
+            writing-mode: vertical-rl;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .book-spine-title span { color: var(--green); }
+
+        .book-spine-author {
+            writing-mode: vertical-rl;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+
+        .book-pages {
+            position: absolute;
+            top: 4px;
+            right: 0;
+            width: 40px;
+            height: calc(100% - 8px);
+            transform: translateX(20px) rotateY(90deg);
+            background: repeating-linear-gradient(90deg, #e9e4d6 0 1px, #d8d2c1 1px 2px);
+        }
+
+        .cover-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+        .cover-text {
+            position: absolute;
+            inset: 0;
+            padding: 26px 26px 24px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-kicker {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--green);
+        }
+
+        .cover-title {
+            margin-top: auto;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 22px;
+            line-height: 1.05;
+            letter-spacing: 0;
+            color: #fff;
+        }
+
+        .cover-title span { color: var(--green); }
+
+        .cover-sub {
+            margin-top: 12px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 13.5px;
+            line-height: 1.35;
+            color: rgba(255,255,255,0.78);
+            max-width: 220px;
+        }
+
+        .cover-author {
+            margin-top: 52px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cover-author::before {
+            content: "";
+            width: 18px;
+            height: 1px;
+            background: var(--green);
+        }
+
+        .book-pitch .section-title {
+            color: #fff;
+            font-size: 56px;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            overflow-wrap: normal;
+        }
+
+        .book-pitch .section-title span { color: var(--green); }
+
+        .book-subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 24px;
+            line-height: 1.35;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 8px;
+        }
+
+        .book-byline {
+            font-size: 14px;
+            color: var(--on-dark-muted);
+            margin-bottom: 24px;
+        }
+
+        .book-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 32px;
+        }
+
+        .book-chip {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--line-dark);
+            color: var(--on-dark-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        a.book-chip.live:hover { box-shadow: 0 0 20px var(--green-glow); }
+
+        .book-chip.live { color: var(--ink); background: var(--green); border-color: var(--green); }
+
+        .book-chip.live::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ink);
+            animation: pulseDot 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.25; }
+        }
+
+        .book-blurb {
+            font-size: 17px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.78);
+            max-width: 580px;
+        }
+
+        .book-blurb strong { color: #fff; font-weight: 600; }
+
+
+
+
+
+        @media (max-width: 1000px) {
+            .book-hero { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        @media (max-width: 700px) {
+            .book-pitch .section-title { font-size: clamp(30px, 9vw, 40px); }
+            .book-subtitle { font-size: 20px; }
+            .book3d { transform: rotateY(20deg) scale(0.86); }
+            .book-stage { padding: 0 0 30px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .book-float, .book-chip.live::before { animation: none; }
+        }
+
+        /* ============================================
            FOOTER
            ============================================ */
         .footer {
-            background: var(--text-primary);
-            color: rgba(255, 255, 255, 0.5);
+            background: var(--bg);
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
             padding: 80px 0 40px;
         }
 
@@ -1308,7 +1614,7 @@
             font-family: var(--font-display);
             font-size: 20px;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--text-primary);
             margin-bottom: 16px;
         }
 
@@ -1331,7 +1637,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: rgba(255, 255, 255, 0.3);
+            color: var(--text-primary);
             margin-bottom: 20px;
         }
 
@@ -1345,16 +1651,16 @@
 
         .footer-col a {
             font-size: 14px;
-            color: rgba(255, 255, 255, 0.5);
+            color: var(--text-muted);
             transition: color 0.2s;
         }
 
         .footer-col a:hover {
-            color: var(--green);
+            color: var(--text-primary);
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid var(--border);
             padding-top: 30px;
             display: flex;
             justify-content: space-between;
@@ -1497,6 +1803,7 @@
         <div class="container nav-inner">
             <a href="#hero" class="nav-logo">thermoeconomics<span>.info</span></a>
             <ul class="nav-links" id="navLinks">
+                <li><a href="#book">Book</a></li>
                 <li><a href="#what">Science</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#course">Course</a></li>
@@ -2038,6 +2345,79 @@
 
 
     <!-- ============================================
+         THE BOOK
+         ============================================ -->
+    <section class="book-section section" id="book">
+        <div class="container">
+
+            <!-- Cover + pitch -->
+            <div class="book-hero">
+                <div class="book-stage animate">
+                    <div class="book-float">
+                        <div class="book3d" aria-label="Book cover: Thermoeconomics by Steph Macurdy">
+                            <div class="book-face book-back"></div>
+                            <div class="book-pages"></div>
+                            <div class="book-spine">
+                                <div class="book-spine-title">THERMOECONOMICS<span>.</span></div>
+                                <div class="book-spine-author">Macurdy</div>
+                            </div>
+                            <div class="book-face book-front">
+                                <svg class="cover-art" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+                                    <defs>
+                                        <pattern id="cvGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                            <path d="M20 0H0V20" fill="none" stroke="rgba(57,255,20,0.07)" stroke-width="0.6"/>
+                                        </pattern>
+                                        <radialGradient id="cvGlow" cx="0.5" cy="0.5" r="0.5">
+                                            <stop offset="0" stop-color="#39FF14" stop-opacity="0.55"/>
+                                            <stop offset="0.35" stop-color="#39FF14" stop-opacity="0.12"/>
+                                            <stop offset="1" stop-color="#39FF14" stop-opacity="0"/>
+                                        </radialGradient>
+                                    </defs>
+                                    <rect width="300" height="440" fill="url(#cvGrid)"/>
+                                    <circle cx="170" cy="120" r="120" fill="url(#cvGlow)"/>
+                                    <circle cx="170" cy="120" r="36" fill="none" stroke="rgba(57,255,20,0.35)" stroke-width="0.8"/>
+                                    <circle cx="170" cy="120" r="64" fill="none" stroke="rgba(57,255,20,0.22)" stroke-width="0.8" stroke-dasharray="2 4"/>
+                                    <circle cx="170" cy="120" r="98" fill="none" stroke="rgba(57,255,20,0.14)" stroke-width="0.8" stroke-dasharray="1 6"/>
+                                    <g id="cvParticles"></g>
+                                    <circle cx="170" cy="120" r="6" fill="#39FF14"/>
+                                    <path d="M170 126 C 170 190, 90 190, 96 250 S 40 330, 52 372" fill="none" stroke="rgba(57,255,20,0.35)" stroke-width="1" stroke-dasharray="3 4"/>
+                                    <g fill="none" stroke="#39FF14" stroke-width="1.2">
+                                        <rect x="198" y="384" width="14" height="14" rx="1.5"/>
+                                        <rect x="222" y="384" width="14" height="14" rx="1.5"/>
+                                        <rect x="246" y="384" width="14" height="14" rx="1.5" fill="#39FF14"/>
+                                        <path d="M212 391h10M236 391h10"/>
+                                    </g>
+                                </svg>
+                                <div class="cover-text">
+                                    <div class="cover-kicker">A New Science</div>
+                                    <div class="cover-title">THERMO<br>ECONOMICS<span>.</span></div>
+                                    <div class="cover-sub">Energy, Information, and the Physics of Economic Order</div>
+                                    <div class="cover-author">Steph Macurdy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-pitch">
+                    <p class="overline animate">The Book</p>
+                    <h2 class="section-title animate animate-delay-1">Thermoeconomics<span>.</span></h2>
+                    <p class="book-subtitle animate animate-delay-1">Energy, Information, and the Physics of Economic Order</p>
+                    <p class="book-byline animate animate-delay-2">by Steph Macurdy</p>
+                    <p class="book-blurb animate animate-delay-3">One thread runs from the low-entropy beginning of the universe to the proof-of-work ledger. <strong>Energy becomes order. Order becomes information. Information becomes prices. Prices become money anyone can check.</strong> Across six parts and thirty-eight chapters, this book follows that thread and asks the same two questions at every step: what does the record prove, and what did it cost?</p>
+                    <div class="book-status animate animate-delay-4">
+                        <!-- TODO: replace href with the live preorder URL -->
+                        <a href="#book" class="book-chip live">Preorder now</a>
+                        <span class="book-chip">Expected June 2027</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================
          FOOTER
          ============================================ -->
     <footer class="footer">
@@ -2051,6 +2431,7 @@
                     <div class="footer-col-title">Learn</div>
                     <ul>
                         <li><a href="/study.html">The Study</a></li>
+                        <li><a href="#book">The Book</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -2151,6 +2532,26 @@
                 activeChain = chain;
             });
         });
+
+        // ---------- BOOK ----------
+        (function () {
+            // Cover particles: an expanding burst, sparser and dimmer with distance
+            const g = document.getElementById('cvParticles');
+            if (g) {
+                let seed = 7;
+                const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+                let out = '';
+                for (let i = 0; i < 90; i++) {
+                    const a = rnd() * Math.PI * 2;
+                    const r = 14 + Math.pow(rnd(), 0.7) * 120;
+                    const x = 170 + Math.cos(a) * r, y = 120 + Math.sin(a) * r * 0.92;
+                    const s = Math.max(0.5, 2.4 - r / 60), o = Math.max(0.12, 1 - r / 135);
+                    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${s.toFixed(2)}" fill="#39FF14" opacity="${o.toFixed(2)}"/>`;
+                }
+                g.innerHTML = out;
+            }
+
+        })();
 
         // Auto-display first chain (Bitcoin) on load so users know tags are clickable
         const firstTag = chainTags[0];
