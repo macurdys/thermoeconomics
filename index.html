@@ -824,6 +824,123 @@
         }
 
         /* ============================================
+           RESEARCH SHELF
+           ============================================ */
+        .research-section { background: var(--bg); }
+
+        .shelf {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 22px;
+            padding: 0 18px 8px;
+        }
+
+        .shelf-item { display: flex; flex-direction: column; color: inherit; }
+
+        .shelf-cover {
+            position: relative;
+            aspect-ratio: 8.5 / 11;
+            margin-bottom: 36px;
+        }
+
+        /* ledge segment under each cover; segments join into one shelf */
+        .shelf-cover::after {
+            content: "";
+            position: absolute;
+            left: -12px;
+            right: -12px;
+            bottom: -14px;
+            height: 14px;
+            background: linear-gradient(#e9e9e9, #d6d6d6);
+            border-top: 2px solid var(--green);
+            box-shadow: 0 10px 18px -6px rgba(0,0,0,0.25);
+        }
+
+        .shelf-item:first-child .shelf-cover::after { left: -18px; border-radius: 2px 0 0 2px; }
+        .shelf-item:last-child .shelf-cover::after { right: -18px; border-radius: 0 2px 2px 0; }
+
+        .thumb, .shelf-cover canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 2px;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 22px rgba(0,0,0,0.10);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-origin: bottom center;
+        }
+
+        .shelf-cover canvas { object-fit: cover; object-position: top; opacity: 0; transition: opacity 0.4s, transform 0.25s ease; }
+        .shelf-cover canvas.fit-contain { object-fit: contain; object-position: center; background: #0b0b0b; }
+        .shelf-cover.rendered canvas { opacity: 1; }
+        .shelf-cover.rendered .thumb { visibility: hidden; }
+
+        .shelf-item:hover .thumb,
+        .shelf-item:hover canvas {
+            transform: translateY(-8px) rotate(-1.5deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 32px rgba(0,0,0,0.16);
+        }
+
+        .shelf-cover.draft::before {
+            content: "DRAFT";
+            position: absolute;
+            z-index: 2;
+            bottom: 10px;
+            right: -2px;
+            background: var(--text-primary);
+            color: var(--green);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 2px 7px;
+            border-radius: 2px 0 0 2px;
+            pointer-events: none;
+        }
+
+        .thumb {
+            overflow: hidden;
+            padding: 13% 12% 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thumb .st { font-size: 7px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #1FBF00; margin-bottom: 7px; }
+        .thumb .t { font: 500 13px/1.2 Georgia, serif; color: #111; margin-bottom: 6px; }
+        .thumb .a { font-size: 7px; color: #777; margin-bottom: 10px; }
+        .thumb .ab { height: 1px; background: #ddd; margin-bottom: 8px; }
+        .thumb i { display: block; height: 3px; background: #e6e6e6; border-radius: 2px; margin-bottom: 5px; }
+        .thumb i:nth-of-type(3n) { width: 80%; }
+        .thumb i:nth-of-type(4n) { width: 62%; }
+
+        .thumb.dark { background: #0b0b0b; justify-content: flex-end; padding-bottom: 14%; }
+        .thumb.dark::before { content: ""; position: absolute; width: 120%; aspect-ratio: 1; left: -10%; top: -30%; background: radial-gradient(circle, rgba(57,255,20,0.35), transparent 60%); }
+        .thumb.dark .t { position: relative; color: #fff; font-family: var(--font-display); font-weight: 800; }
+        .thumb.dark .a { position: relative; color: var(--green); margin-bottom: 0; }
+        .thumb.green { background: var(--green); padding-bottom: 12%; }
+        .thumb.green .st, .thumb.green .a { color: var(--text-primary); margin-bottom: 0; }
+        .thumb.green .t { font-family: var(--font-display); font-weight: 800; }
+        .thumb.green .grid { flex: 1; margin: 10px 0; background-image: linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px); background-size: 12px 12px; }
+
+        .shelf-cap .meta { font-size: 10px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #1FBF00; }
+        .shelf-cap .ti { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--text-primary); margin: 5px 0; }
+        .shelf-cap .de { font-size: 13px; font-weight: 300; line-height: 1.5; color: var(--text-muted); }
+        .shelf-item:hover .ti { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+
+        @media (max-width: 1000px) {
+            .shelf {
+                grid-template-columns: none;
+                grid-auto-flow: column;
+                grid-auto-columns: 150px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                margin: 0 -24px;
+                padding: 12px 42px 12px;
+            }
+            .shelf-item { scroll-snap-align: start; }
+        }
+
+        /* ============================================
            COURSE
            ============================================ */
         .course-section {
@@ -1905,343 +2022,53 @@
          ============================================ -->
     <section class="research-section section" id="research">
         <div class="container">
-            <p class="overline animate">Latest Research</p>
-            <h2 class="section-title animate animate-delay-1" style="margin-bottom: 48px;">New Research</h2>
+            <p class="overline animate">Library</p>
+            <h2 class="section-title animate animate-delay-1">The Research Shelf</h2>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 56px;">Every paper, draft, handbook and deck in one place. Click a cover to open the PDF.</p>
 
-            <div class="research-grid">
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta" style="flex-wrap: wrap;">
-                            <span class="research-badge">Paper · Series Part 3</span>
-                            <span class="research-badge draft">Working Draft</span>
-                            November 2026 · 6 pages
-                        </div>
-                        <div class="research-title">The Economics of Information: Part 3</div>
-                        <div class="research-authors">Steph Macurdy, Institute of Thermoeconomics</div>
-
-                        <div class="research-series-note">Synthesis of Parts 1, 2A, and 2B. The series began with <strong>dispersed knowledge</strong> and ends with <strong>action</strong> — information comes to market through costly commitment.</div>
-
-                        <div class="research-summary">
-                            Private knowledge becomes economically consequential when someone acts on it — by trading, entering production, or producing a <strong>verifiable proof</strong>. Markets aggregate these costly actions into prices; automated proof joins economic reward, physical expenditure, probabilistic selection, and public verification in a single process. Each signal stays bounded by the mechanism that produced it. The result is a <strong>thermoeconomic loop</strong>: private judgment produces costly action, action produces public evidence, evidence changes decisions, and decisions reshape the physical conditions from which new information emerges.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Costly Signaling</span>
-                            <span class="research-topic">Price Discovery</span>
-                            <span class="research-topic">Participation Condition</span>
-                            <span class="research-topic">Levels of Cost</span>
-                            <span class="research-topic">Thermoeconomic Loop</span>
-                            <span class="research-topic">Research Propositions</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" class="btn-pdf">Read the Draft →</a>
-                        </div>
+            <div class="shelf animate animate-delay-3">
+                <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
+                    <div class="shelf-cover draft">
+                        <div class="thumb"><div class="st">Paper · Part 3</div><div class="t">The Economics of Information: Part 3</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-
-                    <div class="research-findings">
-                        <div class="research-finding">
-                            <div class="research-finding-label">Four Things a Proof Reveals</div>
-                            <div class="research-finding-text">Validity under the rule, selection through probability, commitment of scarce resources under uncertainty, and — in aggregate — the behavior of the whole system. Treating proof of one proposition as proof of another loses its force.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">pR ≥ C</div>
-                            <div class="research-finding-text">A producer enters when expected reward covers private cost. Entry and exit reveal no exact cost curve, but aggregate participation narrows the plausible range — the system purchases a public signal from competing private actors.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Five Levels of Cost</div>
-                            <div class="research-finding-text">Thermodynamic floor, realized physical cost, private economic cost, the market cost of obtaining verifiable information, and the cost of interpretation — each belongs to a different level of analysis.</div>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 3</div><div class="ti">The Economics of Information: Part 3</div><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
+                </a>
+                <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
+                    <div class="shelf-cover draft">
+                        <div class="thumb"><div class="st">Paper · Part 2B</div><div class="t">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-                </div>
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta" style="flex-wrap: wrap;">
-                            <span class="research-badge">Paper · Series Part 2B</span>
-                            <span class="research-badge draft">Working Draft</span>
-                            October 2026 · 16 pages
-                        </div>
-                        <div class="research-title">What Can We Infer From Hashes?</div>
-                        <div class="research-authors">Steph Macurdy, Institute of Thermoeconomics</div>
-
-                        <div class="research-series-note">Companion to Part 2A. Together they give a <strong>micro and macro thermodynamics of hashrate</strong> — 2A at the level of a single memory reset, 2B at the level of aggregate network computation. Part 3 synthesizes Parts 1, 2A, and 2B.</div>
-
-                        <div class="research-summary">
-                            Difficulty fixes the probability of success; observed proofs supply the evidence. A chain of distributions — <strong>Bernoulli, binomial, geometric, Poisson, exponential</strong> — connects single hash trials to proof counts and waiting times in physical time. From these, a maximum-likelihood estimate of interval-average hashrate follows, with exact Poisson confidence bounds. Combined with an independently specified energy per hash, the estimate becomes a <strong>conditional estimate of physical energy expenditure</strong> — never a reconstruction of the failed attempts themselves.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Bernoulli Trials</span>
-                            <span class="research-topic">Poisson Process</span>
-                            <span class="research-topic">Maximum Likelihood</span>
-                            <span class="research-topic">Confidence Bounds</span>
-                            <span class="research-topic">Hashrate Inference</span>
-                            <span class="research-topic">Landauer's Principle</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" class="btn-pdf">Read the Draft →</a>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 2B</div><div class="ti">What Can We Infer From Hashes?</div><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
+                </a>
+                <a class="shelf-item" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-pdf="From_Shannon_to_Gibbs_Part2A.pdf">
+                    <div class="shelf-cover">
+                        <div class="thumb"><div class="st">Paper · Part 2A</div><div class="t">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-
-                    <div class="research-findings">
-                        <div class="research-finding">
-                            <div class="research-finding-label">Totals, Not Histories</div>
-                            <div class="research-finding-text">k proofs at difficulty d over t seconds estimate average hashrate as k·2<sup>d</sup>/t. Any two trajectories with the same integral produce the same count distribution — the count reveals cumulative work, not when it happened.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Precision Scales with Proofs</div>
-                            <div class="research-finding-text">Relative standard error is 1/√μ: 100 proofs give ~10%, 10,000 give ~1%. Ten proofs in 50 s at d = 40 point to 220 GH/s, but the exact 95% interval spans 105–404 GH/s.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Engineering Cost ≠ Landauer Floor</div>
-                            <div class="research-finding-text">Energy estimated as ϵ<sub>h</sub>·k/p rests on measured joules per hash. A Landauer bound applies only to a specified reset model. If ϵ<sub>h</sub> already includes the reset, adding the two double counts it.</div>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 2A</div><div class="ti">From Shannon to Gibbs</div><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
+                </a>
+                <a class="shelf-item" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-pdf="Logistics_of_Dispersed_Knowledge.pdf">
+                    <div class="shelf-cover">
+                        <div class="thumb"><div class="st">Paper · Part 1</div><div class="t">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-                </div>
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta">
-                            <span class="research-badge">Paper · Series Part 2A</span>
-                            October 2026 · 10 pages
-                        </div>
-                        <div class="research-title">From Shannon to Gibbs</div>
-                        <div class="research-authors">Steph Macurdy, Institute of Thermoeconomics &amp; Dr. Karl Kreder, Dominant Strategies</div>
-
-                        <div class="research-summary">
-                            Shannon and Gibbs entropy share a mathematical form, but linking information to thermodynamic cost requires specifying the <strong>physical states and operations</strong> involved. The law of large numbers gives expected surprisal an empirical meaning; Jaynes's maximum-entropy construction yields Gibbs ensembles; Boltzmann's constant supplies the units. An exact split of memory entropy into logical and internal parts identifies when erasure carries a <strong>Landauer cost</strong> — which, applied to an idealized proof-of-work search, gives conditional lower bounds on failed-reset heat per proof and on sustained power.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Shannon Entropy</span>
-                            <span class="research-topic">Gibbs Entropy</span>
-                            <span class="research-topic">Maximum Entropy</span>
-                            <span class="research-topic">Law of Large Numbers</span>
-                            <span class="research-topic">Landauer's Principle</span>
-                            <span class="research-topic">Proof of Work</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" class="btn-pdf">Read Full Paper →</a>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 1</div><div class="ti">The Logistics of Dispersed Knowledge</div><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
+                </a>
+                <a class="shelf-item" href="drk-transcript.pdf" target="_blank" rel="noopener" data-pdf="drk-transcript.pdf">
+                    <div class="shelf-cover">
+                        <div class="thumb dark"><div class="t">From Big Bang to Blockchain</div><div class="a">Kreder, Hall &amp; Macurdy</div></div>
                     </div>
-
-                    <div class="research-findings">
-                        <div class="research-finding">
-                            <div class="research-finding-label">Same Form, Different Claims</div>
-                            <div class="research-finding-text">S<sub>G</sub> = k<sub>B</sub>H is exact for a distribution over physical microstates — not for an arbitrary message. Jaynes's constraints and k<sub>B</sub>'s calibration carry the physics.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Logical vs. Internal Entropy</div>
-                            <div class="research-finding-text">Memory entropy decomposes into uncertainty about the logical value plus entropy within each logical state. Only when the internal part is unchanged does logical erasure fix the physical entropy drop.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Difficulty Bits ≠ Erased Bits</div>
-                            <div class="research-finding-text">Search statistics supply (1−p)/p expected failures; a separate reset assumption supplies heat per failure. Their product bounds mean heat per proof, and a required proof rate turns it into a power floor.</div>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Conversations</div><div class="ti">From Big Bang to Blockchain</div><div class="de">Two dialogues tracing cosmic entropy to blockchain consensus.</div></div>
+                </a>
+                <a class="shelf-item" href="UTXO-Model-Flavors-Menu-v2.2.pdf" target="_blank" rel="noopener" data-pdf="UTXO-Model-Flavors-Menu-v2.2.pdf">
+                    <div class="shelf-cover">
+                        <div class="thumb green"><div class="st">Handbook</div><div class="grid"></div><div class="t">Core Ingredients of Blockchains</div><div class="a">UTXO Alliance</div></div>
                     </div>
-                </div>
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta">
-                            <span class="research-badge">Paper · Series Part 1</span>
-                            October 2026 · 18 pages
-                        </div>
-                        <div class="research-title">The Logistics of Dispersed Knowledge</div>
-                        <div class="research-authors">Steph Macurdy, Institute of Thermoeconomics</div>
-
-                        <div class="research-summary">
-                            Seven questions trace modern information economics from <strong>Hayek's dispersed knowledge</strong> through asymmetric information, costly information acquisition, mechanism design, market microstructure, and information design. The sequence ends with a seventh: how can costly computation turn private claims into <strong>publicly verifiable evidence</strong>? Proof of work does not make markets perfectly informed or prove arbitrary claims true — it adds a verifiable signal technology inside a strategically designed institution.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Hayek</span>
-                            <span class="research-topic">Asymmetric Information</span>
-                            <span class="research-topic">Grossman–Stiglitz</span>
-                            <span class="research-topic">Mechanism Design</span>
-                            <span class="research-topic">Market Microstructure</span>
-                            <span class="research-topic">Information Design</span>
-                            <span class="research-topic">Proof of Work</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" class="btn-pdf">Read Full Paper →</a>
-                        </div>
+                    <div class="shelf-cap"><div class="meta">Handbook</div><div class="ti">Core Ingredients of Blockchains</div><div class="de">A visual reference to the UTXO model across nine member chains.</div></div>
+                </a>
+                <a class="shelf-item" href="Ergodicity_in_Cryptocurrency_Presentation.pdf" target="_blank" rel="noopener" data-pdf="Ergodicity_in_Cryptocurrency_Presentation.pdf" data-fit="contain">
+                    <div class="shelf-cover">
+                        <div class="thumb dark"><div class="t">Ergodicity &amp; Consensus</div><div class="a">Steph Macurdy</div></div>
                     </div>
-
-                    <div class="research-findings">
-                        <div class="research-finding">
-                            <div class="research-finding-label">Costly to Produce, Cheap to Verify</div>
-                            <div class="research-finding-text">A miner's private search — hardware, electricity, repeated hashing — compresses into a compact public certificate. Anyone can check H(header) &lt; T without seeing the work or trusting the worker.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Four Levels of Evidence</div>
-                            <div class="research-finding-text">Identity, integrity, procedural, and semantic evidence each answer a different question. A valid signature or proof of work establishes rule compliance — not that an external claim is true.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Verification Relocates Trust</div>
-                            <div class="research-finding-text">Checking the proof replaces trusting the speaker, but trust moves into the protocol, implementation, cryptographic assumptions, and incentives. A verifier knows only the distinctions its predicate can make.</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="research-card animate animate-delay-2">
-                    <div>
-                        <div class="research-meta">
-                            <span class="research-badge">Essay + Conversations</span>
-                            January 2026
-                        </div>
-                        <div class="research-title">From Big Bang to Blockchain</div>
-                        <div class="research-authors">Karl Kreder PhD, Jordan Hall, & Steph Macurdy</div>
-
-                        <div class="research-summary">
-                            Two conversations exploring the deep arc from physics to proof of work — with <strong>DrK</strong> and <strong>Jordan Hall</strong>. How does the universe's thermodynamic arrow connect to the emergence of digital economic systems? These dialogues trace the thread from cosmological entropy production through biological computation to blockchain consensus.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Thermodynamics</span>
-                            <span class="research-topic">Emergence</span>
-                            <span class="research-topic">Consensus</span>
-                            <span class="research-topic">Entropy</span>
-                            <span class="research-topic">Cosmology</span>
-                        </div>
-
-                        <div class="research-cta" style="flex-wrap: wrap;">
-                            <a href="#" class="btn-pdf" style="opacity: 0.5; pointer-events: none;">Read Essay → (coming soon)</a>
-                        </div>
-
-                        <div class="research-transcript-links" style="margin-top: 16px;">
-                            <a href="drk-transcript.pdf" target="_blank" rel="noopener" class="transcript-link">↓ Transcript - Part 1</a>
-                            <a href="jordan-hall-transcript.pdf" target="_blank" rel="noopener" class="transcript-link">↓ Transcript - Part 2</a>
-                        </div>
-                    </div>
-
-                    <div class="research-videos-stack">
-                        <div>
-                            <div class="research-video-label">Part 1</div>
-                            <div class="research-video-wrap">
-                                <iframe
-                                    src="https://www.youtube.com/embed/1KTpKUHAtIE"
-                                    title="From Big Bang to Blockchain — Part 1"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen
-                                    loading="lazy"
-                                ></iframe>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="research-video-label">Part 2</div>
-                            <div class="research-video-wrap">
-                                <iframe
-                                    src="https://www.youtube.com/embed/uw2sHodvoII"
-                                    title="From Big Bang to Blockchain — Part 2"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen
-                                    loading="lazy"
-                                ></iframe>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta">
-                            <span class="research-badge">Handbook</span>
-                            January 2025 · 30 pages
-                        </div>
-                        <div class="research-title">Core Ingredients of Blockchains: UTXO Handbook</div>
-                        <div class="research-authors">Ignacio Calderon de la Barca &amp; Steph Macurdy · UTXO Alliance, Wolfram Blockchain Labs</div>
-
-                        <div class="research-summary">
-                            An open-source visual reference to the <strong>Unspent Transaction Output</strong> accounting model and the design variations built on top of it across UTXO Alliance member chains. Flowcharts and plain-language explanation make the mechanics legible to builders, commercial partners, and non-technical readers — a presentation card for the full range of UTXO designs rather than a single implementation.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">UTXO Model</span>
-                            <span class="research-topic">eUTXO</span>
-                            <span class="research-topic">Interoperability</span>
-                            <span class="research-topic">Chain Design</span>
-                            <span class="research-topic">Education</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="UTXO-Model-Flavors-Menu-v2.2.pdf" target="_blank" rel="noopener" class="btn-pdf">Read the Handbook →</a>
-                        </div>
-                    </div>
-
-                    <div class="research-findings">
-                        <div class="research-finding">
-                            <div class="research-finding-label">A Common Recipe</div>
-                            <div class="research-finding-text">Every blockchain reduces to the same short list of ingredients — hash functions and signatures (H, S), transactions (Tx), the UTXO set and ledger, blocks (B), protocol (Π), and network (N). Design variety comes from how they are combined, not from what they are.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Flavors of UTXO</div>
-                            <div class="research-finding-text">Nine member chains diagrammed side by side — Bitcoin's vanilla model, DigiByte, Cardano and Ergo's eUTXO, Nervos CKB, Quai Network, Topl, Alephium, and Hathor — exposing where each departs from the base design.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">A Visual Language</div>
-                            <div class="research-finding-text">Chapter 1 builds the ingredients as a consistent visual notation; Chapter 2 assembles them into working chains. Supplementary material contrasts the account model with UTXO for readers coming from Ethereum.</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="research-card animate">
-                    <div>
-                        <div class="research-meta">
-                            <span class="research-badge">Presentation</span>
-                            Wolfram Blockchain Labs · Slide deck
-                        </div>
-                        <div class="research-title">Ergodicity &amp; Consensus</div>
-                        <div class="research-authors">Steph Macurdy · Wolfram Blockchain Labs</div>
-
-                        <div class="research-summary">
-                            A working tour of the four foundations a decentralized monetary system has to draw on — physics, information theory, distributed systems, and economics. Multiway hypergraphs supply the model of branching and merging; SHA-256 supplies the maximum-entropy state space; the leading-zero rule supplies the constraint that turns that space into <strong>hierarchical sequencing</strong>.
-                        </div>
-
-                        <div class="research-topics">
-                            <span class="research-topic">Ergodicity</span>
-                            <span class="research-topic">Ensemble Averages</span>
-                            <span class="research-topic">Multiway Hypergraph</span>
-                            <span class="research-topic">SHA-256</span>
-                            <span class="research-topic">Hierarchical Sequencing</span>
-                            <span class="research-topic">Consensus</span>
-                        </div>
-
-                        <div class="research-cta">
-                            <a href="Ergodicity_in_Cryptocurrency_Presentation.pdf" target="_blank" rel="noopener" class="btn-pdf">View the Deck →</a>
-                        </div>
-                    </div>
-
-                    <div class="research-findings">
-                        <div>
-                            <div class="research-video-label">Watch the talk</div>
-                            <div class="research-video-wrap">
-                                <a href="https://youtu.be/04hgZYEnjQQ?t=2" target="_blank" rel="noopener" class="research-video-thumb" aria-label="Watch: Crypto Protocols — Ergodicity &amp; Consensus on YouTube">
-                                    <img
-                                        src="https://img.youtube.com/vi/04hgZYEnjQQ/maxresdefault.jpg"
-                                        onerror="this.onerror=null;this.src='https://img.youtube.com/vi/04hgZYEnjQQ/hqdefault.jpg';"
-                                        alt="Crypto Protocols: Ergodicity &amp; Consensus — video thumbnail"
-                                        loading="lazy"
-                                    >
-                                </a>
-                            </div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Ensemble Averages</div>
-                            <div class="research-finding-text">The same family of Poisson distributions plotted linear/linear, linear/log, log/linear, and log/log — a reminder that the scaling you choose decides which structure in the ensemble you are able to see at all.</div>
-                        </div>
-                        <div class="research-finding">
-                            <div class="research-finding-label">Maximum Entropy Plus a Rule</div>
-                            <div class="research-finding-text">SHA-256 outputs are uniform and equiprobable across a 2<sup>256</sup> state space. Counting consecutive leading zeros imposes a constraint on that space, and each zero is a bit of uncertainty removed.</div>
-                        </div>
-                    </div>
-                </div>
-
+                    <div class="shelf-cap"><div class="meta">Slide deck</div><div class="ti">Ergodicity &amp; Consensus</div><div class="de">Physics, information, distributed systems and economics in one talk.</div></div>
+                </a>
             </div>
         </div>
     </section>
@@ -2579,6 +2406,41 @@
         fit(); window.addEventListener('resize',fit);
         if(document.fonts) document.fonts.ready.then(fit);
       })();
+    </script>
+
+    <script type="module">
+      // Render page 1 of each PDF as its shelf thumbnail (falls back to the drawn cover)
+      const items = document.querySelectorAll('.shelf-item[data-pdf]');
+      if (items.length && 'IntersectionObserver' in window) {
+        let lib;
+        const load = async () => {
+          if (!lib) {
+            lib = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');
+            lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
+          }
+          return lib;
+        };
+        const render = async (item) => {
+          try {
+            const pdfjs = await load();
+            const doc = await pdfjs.getDocument({ url: item.dataset.pdf, disableAutoFetch: true }).promise;
+            const page = await doc.getPage(1);
+            const cover = item.querySelector('.shelf-cover');
+            const base = page.getViewport({ scale: 1 });
+            const vp = page.getViewport({ scale: (cover.clientWidth * 2) / base.width });
+            const canvas = document.createElement('canvas');
+            canvas.width = vp.width; canvas.height = vp.height;
+            if (item.dataset.fit === 'contain') canvas.classList.add('fit-contain');
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            cover.appendChild(canvas);
+            requestAnimationFrame(() => cover.classList.add('rendered'));
+          } catch (e) { /* keep drawn fallback cover */ }
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); render(en.target); } });
+        }, { rootMargin: '200px' });
+        items.forEach(i => io.observe(i));
+      }
     </script>
 </body>
 </html>
