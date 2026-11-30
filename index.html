@@ -538,6 +538,152 @@
         }
 
         /* ============================================
+           SCIENCE TIMELINE
+           ============================================ */
+        .tl-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .tl-zone {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #8a7a52;
+        }
+
+        .tl-zone.u { color: #1F4E9C; }
+
+        .tl-zone em { font-style: normal; font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 1px; }
+
+        .tl-nav { display: flex; gap: 8px; }
+
+        .tl-btn {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-white);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: border-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+        }
+
+        .tl-btn:hover { border-color: var(--text-muted); }
+        .tl-btn:disabled { opacity: 0.35; cursor: default; }
+        .tl-next { background: var(--text-primary); color: var(--green); border-color: var(--text-primary); }
+        .tl-next:hover { box-shadow: 0 0 20px var(--green-glow); border-color: var(--text-primary); }
+
+        .tl-wrap { position: relative; }
+
+        .tl-wrap::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--bg));
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .tl-wrap.at-end::after { opacity: 0; }
+
+        .tl-scroll {
+            --cols: 8;
+            --gap: 16px;
+            display: grid;
+            --col: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+            grid-template-columns: repeat(8, var(--col)) 56px repeat(5, var(--col));
+            column-gap: var(--gap);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 14px 0 18px;
+            scrollbar-width: thin;
+        }
+
+        .tl-item { display: flex; flex-direction: column; color: inherit; scroll-snap-align: start; }
+
+        .tl-cover {
+            aspect-ratio: 8.5 / 11;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            padding: 16% 11% 11%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 22px rgba(0,0,0,0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .tl-item:hover .tl-cover { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 32px rgba(0,0,0,0.16); }
+
+        .tl-cover .j { position: relative; font-size: 8px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.3; }
+        .tl-cover .y { position: relative; font-family: var(--font-serif, Georgia), Georgia, serif; font-size: 14px; font-weight: 500; line-height: 1.2; margin: 10px 0 8px; flex: 1; min-height: 0; overflow: hidden; overflow-wrap: normal; }
+        .tl-cover .a { position: relative; font-size: 8px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.35; }
+
+        .tl-item.f .tl-cover { background: #F3EEDF; color: #2a2618; }
+        .tl-item.f .tl-cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 100% 100%, rgba(120,90,30,0.14), transparent 60%); }
+        .tl-item.f .tl-cover::after { content: ""; position: absolute; left: 11%; right: 11%; top: 8%; height: 2px; background: #1FBF00; }
+        .tl-item.f .j { color: #8a7a52; }
+
+        .tl-item.u .tl-cover { background: #FFFFFF; color: #1b2433; border: 1px solid #ece7da; }
+        .tl-item.u .tl-cover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6%; background: #F3EEDF; border-top: 1px solid #e3dac2; }
+        .tl-item.u .tl-cover::after { content: ""; position: absolute; left: 11%; right: 11%; top: 8%; height: 2px; background: #1F4E9C; }
+        .tl-item.u .j { color: #8a7a52; }
+        .tl-item.u .y { color: #14213d; }
+        .tl-item.u .a { color: #1F4E9C; }
+
+        /* axis: one segment per item, joining into a continuous line */
+        .tl-tick { position: relative; height: 54px; text-align: center; margin-top: 18px; }
+        .tl-tick::before { content: ""; position: absolute; left: calc(var(--gap, 16px) / -2 - 1px); right: calc(var(--gap, 16px) / -2 - 1px); top: 8px; height: 2px; background: #c9bd96; }
+        .tl-item.u .tl-tick::before { background: #1F4E9C; }
+        .tl-tick b { position: relative; display: block; width: 12px; height: 12px; border-radius: 50%; margin: 3px auto 8px; background: #c9bd96; border: 2px solid var(--bg); box-shadow: 0 0 0 1px #c9bd96; }
+        .tl-item.u .tl-tick b { background: #1F4E9C; box-shadow: 0 0 0 1px #1F4E9C; }
+        .tl-tick span { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text-primary); }
+
+        .tl-cap .n { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7a52; }
+        .tl-item.u .tl-cap .n { color: #1F4E9C; }
+        .tl-cap .ti { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; line-height: 1.25; color: var(--text-primary); margin: 5px 0 6px; }
+        .tl-cap .de { font-size: 12.5px; font-weight: 300; line-height: 1.5; color: var(--text-muted); }
+        .tl-item:hover .tl-cap .ti { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+
+        .tl-frontier { position: relative; scroll-snap-align: start; }
+        .tl-frontier::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: 0; border-left: 1.5px dashed #bbb; }
+        .tl-frontier::after { content: ""; position: absolute; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); top: calc(var(--cover-h, 0px) + 26px); height: 2px; background: linear-gradient(90deg, #c9bd96, #1F4E9C); }
+        .tl-frontier span {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #1F4E9C;
+            background: var(--bg);
+            padding: 4px 10px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .tl-scroll { --cols: 3.3; }
+            .tl-nav .tl-btn:first-child { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .tl-scroll { --cols: 2.3; }
+            .tl-head { flex-wrap: wrap; }
+        }
+
+        /* ============================================
            LATEST RESEARCH
            ============================================ */
         .research-section {
@@ -906,7 +1052,7 @@
         }
 
         .thumb .st { font-size: 7px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #1FBF00; margin-bottom: 7px; }
-        .thumb .t { font: 500 13px/1.2 Georgia, serif; color: #111; margin-bottom: 6px; }
+        .thumb .t { font: 500 13px/1.2 Georgia, serif; color: #111; margin-bottom: 6px; overflow-wrap: normal; }
         .thumb .a { font-size: 7px; color: #777; margin-bottom: 10px; }
         .thumb .ab { height: 1px; background: #ddd; margin-bottom: 8px; }
         .thumb i { display: block; height: 3px; background: #e6e6e6; border-radius: 2px; margin-bottom: 5px; }
@@ -1920,11 +2066,11 @@
         <div class="container nav-inner">
             <a href="#hero" class="nav-logo">thermoeconomics<span>.info</span></a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#book">Book</a></li>
                 <li><a href="#what">Science</a></li>
                 <li><a href="#research">Research</a></li>
                 <li><a href="#course">Course</a></li>
                 <li><a href="#utxo">Architectures</a></li>
+                <li><a href="#book">Book</a></li>
                 <li><a href="/study.html" class="nav-cta">The Study</a></li>
             </ul>
             <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -1961,57 +2107,86 @@
          ============================================ -->
     <section class="what-section section" id="what">
         <div class="container">
-            <div class="what-grid">
-                <div class="what-text">
-                    <p class="overline animate">Science</p>
-                    <h2 class="section-title animate animate-delay-1">What is thermoeconomics?</h2>
-                    <p class="animate animate-delay-2">Thermoeconomics sits at the intersection of <strong>physics, information, computation, and economics</strong>. It treats economic value not as an abstraction, but as something grounded in physical reality — energy expended, entropy produced, work performed. The economy is a complex system where these dynamics align in blockchain consensus.</p>
-                    <p class="animate animate-delay-3"><strong>Entropy</strong> is the starting point. Shannon (1948) showed that information has a precise mathematical structure identical to thermodynamic entropy. Jaynes (1957) extended this into a universal inference engine: given limited information, maximize entropy.</p>
-                    <p class="animate animate-delay-4"><strong>Distributed computing</strong> establishes why consensus is hard. Lamport (1978) proved that without a global clock, logical ordering is the only coherent notion of time in a network. FLP (1985) showed that guaranteed consensus in an asynchronous system is impossible.</p>
-                    <p class="animate animate-delay-5"><strong>Energy</strong> grounds everything in physics. Landauer (1961) and Bennett (1973) established that computation has an irreducible thermodynamic cost — erasing a bit dissipates real heat, and even reversible computation cannot fully escape this floor.</p>
-                    <p class="animate animate-delay-5"><strong>Proof of Work</strong> is where theory becomes protocol. Nakamoto exploited cryptography to create trustless accounting — a system that converts physical work into a verifiable record of economic reality.</p>
+            <p class="overline animate">Science</p>
+            <h2 class="section-title animate animate-delay-1">Get caught up on the science</h2>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Seventy-eight years of ideas on one line. Start with the foundations, then scroll right to the frontier.</p>
+
+            <div class="tl-head animate animate-delay-3">
+                <span class="tl-zone f">Foundational Papers <em>1948–2008</em></span>
+                <div class="tl-nav">
+                    <button class="tl-btn" id="tlPrev" aria-label="Scroll to foundational papers">←</button>
+                    <button class="tl-btn tl-next" id="tlNext" aria-label="Scroll to relevant futures">Relevant Futures →</button>
                 </div>
-                <div class="what-pillars animate animate-delay-2">
-                    <div class="pillar">
-                        <span class="pillar-icon"></span>
-                        <div class="pillar-label">Entropy</div>
-                        <div class="pillar-desc">Shannon showed information and thermodynamic entropy share the same equation. Jaynes used this to build a universal inference framework. Wolfram asks if the universe itself is a computation — and irreversibility its signature.</div>
-                        <div class="pillar-papers">
-                            <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank">Shannon (1948)</a>
-                            <a href="https://bayes.wustl.edu/etj/articles/theory.1.pdf" target="_blank">Jaynes (1957)</a>
-                            <a href="https://content.wolfram.com/sites/13/2024/10/33-2-1.pdf" target="_blank">Wolfram (2022)</a>
-                        </div>
-                    </div>
-                    <div class="pillar">
-                        <span class="pillar-icon"></span>
-                        <div class="pillar-label">Distributed Computing</div>
-                        <div class="pillar-desc">Lamport proved time in a network is logical, not physical. FLP showed guaranteed consensus is impossible — making probabilistic PoW the theoretically correct solution. Karpathy brings the problem forward into autonomous AI agent networks.</div>
-                        <div class="pillar-papers">
-                            <a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" target="_blank">Lamport (1978)</a>
-                            <a href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf" target="_blank">FLP (1985)</a>
-                            <a href="https://github.com/karpathy/autoresearch" target="_blank">Karpathy (2026)</a>
-                        </div>
-                    </div>
-                    <div class="pillar">
-                        <span class="pillar-icon"></span>
-                        <div class="pillar-label">Energy</div>
-                        <div class="pillar-desc">Landauer (1961) and Bennett (1973) established that computation has an irreducible thermodynamic cost — erasing a bit dissipates real heat, and even reversible computation cannot fully escape this floor.</div>
-                        <div class="pillar-papers">
-                            <a href="https://worrydream.com/refs/Landauer_1961_-_Irreversibility_and_Heat_Generation_in_the_Computing_Process.pdf" target="_blank">Landauer (1961)</a>
-                            <a href="https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/Bennett_Reversibiity.pdf" target="_blank">Bennett (1973)</a>
-                            <a href="https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf" target="_blank">Tesla (2023)</a>
-                        </div>
-                    </div>
-                    <div class="pillar">
-                        <span class="pillar-icon"></span>
-                        <div class="pillar-label">Proof of Work</div>
-                        <div class="pillar-desc">Nakamoto exploited cryptography to create trustless accounting — a system that converts physical work into a verifiable record of economic reality.</div>
-                        <div class="pillar-papers">
-                            <a href="http://www.hashcash.org/hashcash.pdf" target="_blank">Back (2002)</a>
-                            <a href="https://bitcoin.org/bitcoin.pdf" target="_blank">Nakamoto (2008)</a>
-                            <a href="https://arxiv.org/pdf/2303.04305" target="_blank">Kreder (2023)</a>
-                        </div>
-                    </div>
+            </div>
+
+            <div class="tl-wrap animate animate-delay-3">
+                <div class="tl-scroll" id="tlScroll">
+                    <a class="tl-item f" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Bell System Technical Journal</div><div class="y">A Mathematical Theory of Communication</div><div class="a">Claude Shannon</div></div>
+                        <div class="tl-tick"><b></b><span>1948</span></div>
+                        <div class="tl-cap"><div class="n">Shannon</div><div class="ti">A Mathematical Theory of Communication</div><div class="de">Information as measurable uncertainty: the bit, entropy, channel capacity.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://bayes.wustl.edu/etj/articles/theory.1.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Physical Review</div><div class="y">Information Theory and Statistical Mechanics</div><div class="a">E. T. Jaynes</div></div>
+                        <div class="tl-tick"><b></b><span>1957</span></div>
+                        <div class="tl-cap"><div class="n">Jaynes</div><div class="ti">Information Theory and Statistical Mechanics</div><div class="de">Statistical mechanics as inference: maximize entropy given what you know.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://worrydream.com/refs/Landauer_1961_-_Irreversibility_and_Heat_Generation_in_the_Computing_Process.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Irreversibility and Heat Generation in the Computing Process</div><div class="a">Rolf Landauer</div></div>
+                        <div class="tl-tick"><b></b><span>1961</span></div>
+                        <div class="tl-cap"><div class="n">Landauer</div><div class="ti">Irreversibility and Heat Generation in the Computing Process</div><div class="de">Erasing a bit dissipates at least kT ln 2 of heat.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/Bennett_Reversibiity.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Logical Reversibility of Computation</div><div class="a">Charles Bennett</div></div>
+                        <div class="tl-tick"><b></b><span>1973</span></div>
+                        <div class="tl-cap"><div class="n">Bennett</div><div class="ti">Logical Reversibility of Computation</div><div class="de">Computation can be made reversible, sidestepping the cost of erasure.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Communications of the ACM</div><div class="y">Time, Clocks, and the Ordering of Events in a Distributed System</div><div class="a">Leslie Lamport</div></div>
+                        <div class="tl-tick"><b></b><span>1978</span></div>
+                        <div class="tl-cap"><div class="n">Lamport</div><div class="ti">Time, Clocks, and the Ordering of Events in a Distributed System</div><div class="de">Without a global clock, order is logical: happened-before.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Journal of the ACM</div><div class="y">Impossibility of Distributed Consensus with One Faulty Process</div><div class="a">Fischer, Lynch &amp; Paterson</div></div>
+                        <div class="tl-tick"><b></b><span>1985</span></div>
+                        <div class="tl-cap"><div class="n">FLP</div><div class="ti">Impossibility of Distributed Consensus with One Faulty Process</div><div class="de">One crash makes guaranteed asynchronous consensus impossible.</div></div>
+                    </a>
+                    <a class="tl-item f" href="http://www.hashcash.org/hashcash.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">hashcash.org</div><div class="y">Hashcash — A Denial of Service Counter-Measure</div><div class="a">Adam Back</div></div>
+                        <div class="tl-tick"><b></b><span>2002</span></div>
+                        <div class="tl-cap"><div class="n">Back</div><div class="ti">Hashcash — A Denial of Service Counter-Measure</div><div class="de">A cost function: expensive to produce, cheap to verify.</div></div>
+                    </a>
+                    <a class="tl-item f" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">bitcoin.org</div><div class="y">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="a">Satoshi Nakamoto</div></div>
+                        <div class="tl-tick"><b></b><span>2008</span></div>
+                        <div class="tl-cap"><div class="n">Nakamoto</div><div class="ti">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="de">Proof of work plus the most-work chain: consensus without trust.</div></div>
+                    </a>
+                    <div class="tl-frontier" id="tlFrontier"><span>Frontier</span></div>
+                    <a class="tl-item u" href="https://arxiv.org/pdf/2303.04305" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">arXiv</div><div class="y">POEM: Proof of Entropy Minima</div><div class="a">Kreder &amp; Shastry</div></div>
+                        <div class="tl-tick"><b></b><span>2023</span></div>
+                        <div class="tl-cap"><div class="n">Kreder</div><div class="ti">POEM: Proof of Entropy Minima</div><div class="de">Weighs blocks by intrinsic entropy to cut orphan rates.</div></div>
+                    </a>
+                    <a class="tl-item u" href="https://arxiv.org/pdf/2205.11543" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Interface Focus</div><div class="y">On Bayesian Mechanics: A Physics of and by Beliefs</div><div class="a">Ramstead et al.</div></div>
+                        <div class="tl-tick"><b></b><span>2023</span></div>
+                        <div class="tl-cap"><div class="n">Ramstead</div><div class="ti">On Bayesian Mechanics: A Physics of and by Beliefs</div><div class="de">A mechanics for systems that behave as if they hold beliefs.</div></div>
+                    </a>
+                    <a class="tl-item u" href="https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Tesla</div><div class="y">Master Plan Part 3: Sustainable Energy for All of Earth</div><div class="a">Tesla</div></div>
+                        <div class="tl-tick"><b></b><span>2023</span></div>
+                        <div class="tl-cap"><div class="n">Tesla</div><div class="ti">Master Plan Part 3: Sustainable Energy for All of Earth</div><div class="de">A quantified path to a fully sustainable energy economy.</div></div>
+                    </a>
+                    <a class="tl-item u" href="https://content.wolfram.com/sites/13/2024/10/33-2-1.pdf" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">Complex Systems</div><div class="y">Computational Foundations for the Second Law of Thermodynamics</div><div class="a">Stephen Wolfram</div></div>
+                        <div class="tl-tick"><b></b><span>2024</span></div>
+                        <div class="tl-cap"><div class="n">Wolfram</div><div class="ti">Computational Foundations for the Second Law of Thermodynamics</div><div class="de">Irreversibility from computation and bounded observers.</div></div>
+                    </a>
+                    <a class="tl-item u" href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener">
+                        <div class="tl-cover"><div class="j">GitHub</div><div class="y">autoresearch</div><div class="a">Andrej Karpathy</div></div>
+                        <div class="tl-tick"><b></b><span>2026</span></div>
+                        <div class="tl-cap"><div class="n">Karpathy</div><div class="ti">autoresearch</div><div class="de">Autonomous AI agents running their own research loops.</div></div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -2359,6 +2534,57 @@
                 activeChain = chain;
             });
         });
+
+
+        // ---------- SCIENCE TIMELINE ----------
+        (function () {
+            const sc = document.getElementById('tlScroll');
+            if (!sc) return;
+            const wrap = sc.parentElement;
+            const prev = document.getElementById('tlPrev');
+            const next = document.getElementById('tlNext');
+            const zone = document.querySelector('.tl-zone');
+            const frontier = document.getElementById('tlFrontier');
+            const sync = () => {
+                const max = sc.scrollWidth - sc.clientWidth;
+                const atEnd = sc.scrollLeft >= max - 4;
+                const atStart = sc.scrollLeft <= 4;
+                wrap.classList.toggle('at-end', atEnd);
+                prev.disabled = atStart;
+                next.disabled = atEnd;
+                const pastFrontier = sc.scrollLeft > frontier.offsetLeft - sc.clientWidth / 2;
+                zone.className = 'tl-zone ' + (pastFrontier ? 'u' : 'f');
+                zone.innerHTML = pastFrontier ? 'Relevant Futures <em>2023–2026</em>' : 'Foundational Papers <em>1948–2008</em>';
+                const cv = sc.querySelector('.tl-cover');
+                if (cv) sc.style.setProperty('--cover-h', cv.offsetHeight + 'px');
+            };
+            next.addEventListener('click', () => sc.scrollTo({ left: sc.scrollWidth - sc.clientWidth, behavior: 'smooth' }));
+            prev.addEventListener('click', () => sc.scrollTo({ left: 0, behavior: 'smooth' }));
+            sc.addEventListener('scroll', sync, { passive: true });
+            window.addEventListener('resize', sync);
+            sync();
+        })();
+
+
+        // ---------- FIT THUMBNAIL TITLES ----------
+        (function () {
+            const fit = () => {
+                document.querySelectorAll('.tl-cover .y, .thumb .t').forEach(el => {
+                    el.style.fontSize = '';
+                    let fs = parseFloat(getComputedStyle(el).fontSize);
+                    const box = el.closest('.thumb');
+                    const plain = box && !box.classList.contains('dark') && !box.classList.contains('green');
+                    const over = () => el.scrollWidth > el.clientWidth + 1 ||
+                        (el.classList.contains('y') && el.scrollHeight > el.clientHeight + 1) ||
+                        (plain && el.offsetTop + el.offsetHeight > box.clientHeight * 0.6);
+                    let guard = 40;
+                    while (over() && fs > 7 && guard--) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+                });
+            };
+            fit();
+            if (document.fonts) document.fonts.ready.then(fit);
+            let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+        })();
 
         // ---------- BOOK ----------
         (function () {
