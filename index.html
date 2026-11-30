@@ -896,6 +896,13 @@
         .tl-cap .de { font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--text-secondary); }
         .tl-item:hover .tl-cap .de { color: var(--text-primary); }
 
+        /* spotlight: hovering one paper fades the others */
+        .tl-cap, .tl-cover { transition: opacity 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+        .tl-scroll:hover .tl-item:not(:hover) .tl-cap,
+        .tl-scroll:focus-within .tl-item:not(:focus) .tl-cap { opacity: 0.18; }
+        .tl-scroll:hover .tl-item:not(:hover) .tl-cover,
+        .tl-scroll:focus-within .tl-item:not(:focus) .tl-cover { opacity: 0.55; }
+
         .tl-frontier { position: relative; scroll-snap-align: start; }
         .tl-frontier::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: 0; border-left: 1.5px dashed #bbb; }
         .tl-frontier::after { content: ""; position: absolute; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); top: calc(var(--cover-h, 0px) + 26px); height: 2px; background: linear-gradient(90deg, #c9bd96, #1F4E9C); }
@@ -2461,7 +2468,7 @@
                 </a>
                 <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
                     <div class="shelf-cover draft">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information</div><div class="a">Steph Macurdy</div></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information: Part 3</div><div class="a">Steph Macurdy</div></div>
                     </div>
                     <div class="shelf-cap"><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
                 </a>
