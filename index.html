@@ -538,7 +538,188 @@
         }
 
         /* ============================================
-           SCIENCE TIMELINE
+           HERO TRAILER
+           ============================================ */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+            gap: 56px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-layout .hero-content { max-width: none; }
+        .hero-layout .hero-subtitle { margin-bottom: 0; }
+
+        .trailer { animation: fadeUp 0.8s ease 0.35s both; }
+
+        .trailer-frame {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #070707;
+            border: 1px solid rgba(57,255,20,0.28);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.28), 0 0 60px rgba(57,255,20,0.12);
+            background-image:
+                linear-gradient(rgba(57,255,20,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57,255,20,0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .trailer-glow {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: 70%;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(57,255,20,0.28), rgba(57,255,20,0.06) 45%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .trailer-tag, .trailer-soon {
+            position: absolute;
+            top: 18px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .trailer-tag { left: 18px; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.2); }
+        .trailer-soon { right: 18px; color: var(--text-primary); background: var(--green); }
+
+        .trailer-play {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: 84px;
+            height: 84px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid var(--green);
+            background: rgba(10,10,10,0.6);
+            box-shadow: 0 0 40px rgba(57,255,20,0.35);
+        }
+
+        .trailer-play::after {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 1px solid rgba(57,255,20,0.45);
+            animation: trailerPulse 2.4s ease-out infinite;
+        }
+
+        .trailer-play span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-35%, -50%);
+            border-style: solid;
+            border-width: 14px 0 14px 23px;
+            border-color: transparent transparent transparent var(--green);
+        }
+
+        @keyframes trailerPulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+
+        .trailer-cap { position: absolute; left: 22px; bottom: 30px; right: 22px; }
+
+        .trailer-title {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 2.2vw, 26px);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .trailer-title span { color: var(--green); }
+
+        .trailer-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+        .trailer-bar { position: absolute; left: 22px; right: 22px; bottom: 16px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.15); }
+        .trailer-bar i { display: block; width: 8%; height: 100%; border-radius: 2px; background: var(--green); }
+
+        @media (max-width: 900px) {
+            .hero-layout { grid-template-columns: 1fr; gap: 8px; }
+            .trailer { margin-bottom: 40px; }
+            .trailer-play { width: 64px; height: 64px; }
+            .trailer-play span { border-width: 11px 0 11px 18px; }
+        }
+
+        @media (max-width: 600px) {
+            .trailer-sub { display: none; }
+            .trailer-cap { bottom: 26px; }
+            .trailer-play { top: 42%; width: 54px; height: 54px; }
+            .trailer-play span { border-width: 9px 0 9px 15px; }
+            .trailer-tag, .trailer-soon { top: 12px; font-size: 9.5px; padding: 4px 8px; }
+            .trailer-tag { left: 12px; } .trailer-soon { right: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) { .trailer-play::after { animation: none; } }
+
+        /* Foundations footnote, Proof shelf, Study promo */
+        .tl-more { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+        .tl-more a { color: var(--text-primary); font-weight: 600; border-bottom: 1.5px solid var(--green); }
+
+        .shelf.shelf-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; max-width: 900px; }
+
+        .study-promo {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 64px;
+            align-items: center;
+        }
+
+        .study-units {
+            list-style: none;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .study-units li + li { border-top: 1px solid var(--border-light); }
+
+        .study-units a {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 10px;
+            align-items: baseline;
+            padding: 14px 20px;
+            transition: background 0.2s;
+        }
+
+        .study-units a:hover { background: var(--green-subtle); }
+
+        .study-units b {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--text-primary);
+            border-radius: 3px;
+            padding: 2px 6px;
+            justify-self: start;
+        }
+
+        .study-units span { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-primary); }
+        .study-units small { display: block; font-family: var(--font-body); font-size: 13px; font-weight: 300; color: var(--text-muted); margin-top: 2px; }
+
+        @media (max-width: 900px) {
+            .study-promo { grid-template-columns: 1fr; gap: 40px; }
+            .shelf.shelf-4 { grid-template-columns: none; grid-auto-columns: 150px; gap: 22px; }
+        }
+
+        /* ============================================
+           FOUNDATIONS TIMELINE
            ============================================ */
         .tl-head {
             display: flex;
@@ -601,7 +782,7 @@
             --gap: 16px;
             display: grid;
             --col: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-            grid-template-columns: repeat(8, var(--col)) 56px repeat(5, var(--col));
+            grid-template-columns: repeat(8, var(--col));
             column-gap: var(--gap);
             overflow-x: auto;
             scroll-behavior: smooth;
@@ -2066,12 +2247,10 @@
         <div class="container nav-inner">
             <a href="#hero" class="nav-logo">thermoeconomics<span>.info</span></a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#what">Science</a></li>
-                <li><a href="#research">Research</a></li>
+                <li><a href="#foundations">Foundations</a></li>
+                <li><a href="#proof">Proof</a></li>
                 <li><a href="#course">Course</a></li>
-                <li><a href="#utxo">Architectures</a></li>
                 <li><a href="#book">Book</a></li>
-                <li><a href="/study.html" class="nav-cta">The Study</a></li>
             </ul>
             <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
                 <span></span>
@@ -2090,13 +2269,23 @@
         <div class="hero-glow-secondary"></div>
         <div class="hero-glow-diag"></div>
 
-        <div class="container">
+        <div class="container hero-layout">
             <div class="hero-content">
                 <p class="hero-overline">A New Science Is Emerging</p>
                 <h1 class="hero-title">Thermoeconomics<span class="dot">.</span></h1>
                 <p class="hero-subtitle">Where physics meets economics. A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
-                <div class="hero-ctas">
-                    <a href="/study.html" class="btn btn-primary">Enter the Study →</a>
+            </div>
+            <div class="trailer" role="img" aria-label="Thermoeconomics video trailer, coming soon">
+                <div class="trailer-frame">
+                    <div class="trailer-glow"></div>
+                    <span class="trailer-tag">Trailer</span>
+                    <span class="trailer-soon">Coming Soon</span>
+                    <div class="trailer-play"><span></span></div>
+                    <div class="trailer-cap">
+                        <div class="trailer-title">Thermoeconomics<span>.</span></div>
+                        <div class="trailer-sub">Energy, information, and the physics of economic order</div>
+                    </div>
+                    <div class="trailer-bar"><i></i></div>
                 </div>
             </div>
         </div>
@@ -2105,19 +2294,11 @@
     <!-- ============================================
          WHAT IS THERMOECONOMICS
          ============================================ -->
-    <section class="what-section section" id="what">
+    <section class="what-section section" id="foundations">
         <div class="container">
-            <p class="overline animate">Science</p>
-            <h2 class="section-title animate animate-delay-1">Relevant Science</h2>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Seventy-eight years of ideas on one line. Start with the foundations, then scroll right to the frontier.</p>
-
-            <div class="tl-head animate animate-delay-3">
-                <span class="tl-zone f">Foundational Papers <em>1948–2008</em></span>
-                <div class="tl-nav">
-                    <button class="tl-btn" id="tlPrev" aria-label="Scroll to foundational papers">←</button>
-                    <button class="tl-btn tl-next" id="tlNext" aria-label="Scroll to relevant futures">Relevant Futures →</button>
-                </div>
-            </div>
+            <p class="overline animate">Foundations</p>
+            <h2 class="section-title animate animate-delay-1">Get caught up on the foundations</h2>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Eight papers that built the field, from Shannon's bit to Nakamoto's chain. Click a cover to read the original.</p>
 
             <div class="tl-wrap animate animate-delay-3">
                 <div class="tl-scroll" id="tlScroll">
@@ -2161,58 +2342,27 @@
                         <div class="tl-tick"><b></b><span>2008</span></div>
                         <div class="tl-cap"><div class="n">Nakamoto</div><div class="ti">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="de">Proof of work plus the most-work chain: consensus without trust.</div></div>
                     </a>
-                    <div class="tl-frontier" id="tlFrontier"><span>Frontier</span></div>
-                    <a class="tl-item u" href="https://arxiv.org/pdf/2303.04305" target="_blank" rel="noopener">
-                        <div class="tl-cover"><div class="j">arXiv</div><div class="y">POEM: Proof of Entropy Minima</div><div class="a">Kreder &amp; Shastry</div></div>
-                        <div class="tl-tick"><b></b><span>2023</span></div>
-                        <div class="tl-cap"><div class="n">Kreder</div><div class="ti">POEM: Proof of Entropy Minima</div><div class="de">Weighs blocks by intrinsic entropy to cut orphan rates.</div></div>
-                    </a>
-                    <a class="tl-item u" href="https://arxiv.org/pdf/2205.11543" target="_blank" rel="noopener">
-                        <div class="tl-cover"><div class="j">Interface Focus</div><div class="y">On Bayesian Mechanics: A Physics of and by Beliefs</div><div class="a">Ramstead et al.</div></div>
-                        <div class="tl-tick"><b></b><span>2023</span></div>
-                        <div class="tl-cap"><div class="n">Ramstead</div><div class="ti">On Bayesian Mechanics: A Physics of and by Beliefs</div><div class="de">A mechanics for systems that behave as if they hold beliefs.</div></div>
-                    </a>
-                    <a class="tl-item u" href="https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf" target="_blank" rel="noopener">
-                        <div class="tl-cover"><div class="j">Tesla</div><div class="y">Master Plan Part 3: Sustainable Energy for All of Earth</div><div class="a">Tesla</div></div>
-                        <div class="tl-tick"><b></b><span>2023</span></div>
-                        <div class="tl-cap"><div class="n">Tesla</div><div class="ti">Master Plan Part 3: Sustainable Energy for All of Earth</div><div class="de">A quantified path to a fully sustainable energy economy.</div></div>
-                    </a>
-                    <a class="tl-item u" href="https://content.wolfram.com/sites/13/2024/10/33-2-1.pdf" target="_blank" rel="noopener">
-                        <div class="tl-cover"><div class="j">Complex Systems</div><div class="y">Computational Foundations for the Second Law of Thermodynamics</div><div class="a">Stephen Wolfram</div></div>
-                        <div class="tl-tick"><b></b><span>2024</span></div>
-                        <div class="tl-cap"><div class="n">Wolfram</div><div class="ti">Computational Foundations for the Second Law of Thermodynamics</div><div class="de">Irreversibility from computation and bounded observers.</div></div>
-                    </a>
-                    <a class="tl-item u" href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener">
-                        <div class="tl-cover"><div class="j">GitHub</div><div class="y">autoresearch</div><div class="a">Andrej Karpathy</div></div>
-                        <div class="tl-tick"><b></b><span>2026</span></div>
-                        <div class="tl-cap"><div class="n">Karpathy</div><div class="ti">autoresearch</div><div class="de">Autonomous AI agents running their own research loops.</div></div>
-                    </a>
                 </div>
             </div>
+            <p class="tl-more animate">Where it is heading: <a href="/study.html#relevant-futures">Relevant Futures, in the Study →</a></p>
         </div>
     </section>
 
     <!-- ============================================
          LATEST RESEARCH
          ============================================ -->
-    <section class="research-section section" id="research">
+    <section class="research-section section" id="proof">
         <div class="container">
-            <p class="overline animate">Research</p>
-            <h2 class="section-title animate animate-delay-1">Frontier Research</h2>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 56px;">Frontier economics research focused on how to prove the connection between energy, information, and value. Includes archtecture, design, economics, physics and computing.</p>
+            <p class="overline animate">Proof</p>
+            <h2 class="section-title animate animate-delay-1">The Economics of Information</h2>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 56px;">A four-part working series on how costly computation turns private knowledge into publicly verifiable evidence. Click a cover to read the paper.</p>
 
-            <div class="shelf animate animate-delay-3">
-                <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
-                    <div class="shelf-cover draft">
-                        <div class="thumb"><div class="st">Paper · Part 3</div><div class="t">The Economics of Information: Part 3</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="shelf shelf-4 animate animate-delay-3">
+                <a class="shelf-item" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-pdf="Logistics_of_Dispersed_Knowledge.pdf">
+                    <div class="shelf-cover">
+                        <div class="thumb"><div class="st">Paper · Part 1</div><div class="t">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 3</div><div class="ti">The Economics of Information: Part 3</div><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
-                </a>
-                <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
-                    <div class="shelf-cover draft">
-                        <div class="thumb"><div class="st">Paper · Part 2B</div><div class="t">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
-                    </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 2B</div><div class="ti">What Can We Infer From Hashes?</div><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 1</div><div class="ti">The Logistics of Dispersed Knowledge</div><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
                 </a>
                 <a class="shelf-item" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-pdf="From_Shannon_to_Gibbs_Part2A.pdf">
                     <div class="shelf-cover">
@@ -2220,29 +2370,17 @@
                     </div>
                     <div class="shelf-cap"><div class="meta">Paper · Part 2A</div><div class="ti">From Shannon to Gibbs</div><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
                 </a>
-                <a class="shelf-item" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-pdf="Logistics_of_Dispersed_Knowledge.pdf">
-                    <div class="shelf-cover">
-                        <div class="thumb"><div class="st">Paper · Part 1</div><div class="t">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+                <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
+                    <div class="shelf-cover draft">
+                        <div class="thumb"><div class="st">Paper · Part 2B</div><div class="t">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 1</div><div class="ti">The Logistics of Dispersed Knowledge</div><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 2B</div><div class="ti">What Can We Infer From Hashes?</div><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
                 </a>
-                <a class="shelf-item" href="drk-transcript.pdf" target="_blank" rel="noopener" data-pdf="drk-transcript.pdf">
-                    <div class="shelf-cover">
-                        <div class="thumb dark"><div class="t">From Big Bang to Blockchain</div><div class="a">Kreder, Hall &amp; Macurdy</div></div>
+                <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
+                    <div class="shelf-cover draft">
+                        <div class="thumb"><div class="st">Paper · Part 3</div><div class="t">The Economics of Information: Part 3</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Conversations</div><div class="ti">From Big Bang to Blockchain</div><div class="de">Two dialogues tracing cosmic entropy to blockchain consensus.</div></div>
-                </a>
-                <a class="shelf-item" href="UTXO-Model-Flavors-Menu-v2.2.pdf" target="_blank" rel="noopener" data-pdf="UTXO-Model-Flavors-Menu-v2.2.pdf">
-                    <div class="shelf-cover">
-                        <div class="thumb green"><div class="st">Handbook</div><div class="grid"></div><div class="t">Core Ingredients of Blockchains</div><div class="a">UTXO Alliance</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="meta">Handbook</div><div class="ti">Core Ingredients of Blockchains</div><div class="de">A visual reference to the UTXO model across nine member chains.</div></div>
-                </a>
-                <a class="shelf-item" href="Ergodicity_in_Cryptocurrency_Presentation.pdf" target="_blank" rel="noopener" data-pdf="Ergodicity_in_Cryptocurrency_Presentation.pdf" data-fit="contain">
-                    <div class="shelf-cover">
-                        <div class="thumb dark"><div class="t">Ergodicity &amp; Consensus</div><div class="a">Steph Macurdy</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="meta">Slide deck</div><div class="ti">Ergodicity &amp; Consensus</div><div class="de">Physics, information, distributed systems and economics in one talk.</div></div>
+                    <div class="shelf-cap"><div class="meta">Paper · Part 3</div><div class="ti">The Economics of Information: Part 3</div><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
                 </a>
             </div>
         </div>
@@ -2252,97 +2390,28 @@
          COURSE
          ============================================ -->
     <section class="course-section section" id="course">
-        <div class="container">
-            <div class="course-header">
-                <p class="overline animate">The Curriculum</p>
-                <h2 class="section-title animate animate-delay-1">Learn by computing</h2>
-                <p class="section-subtitle animate animate-delay-2">Five modules take you from blockchain fundamentals through cryptography to the thermoeconomic thesis. Every concept comes with runnable code.</p>
+        <div class="container study-promo">
+            <div>
+                <p class="overline animate">Course</p>
+                <h2 class="section-title animate animate-delay-1">The Study</h2>
+                <p class="section-subtitle animate animate-delay-2">The full course: blockchain fundamentals, cryptography, architectures, and the thermoeconomic thesis. Every concept comes with something to read, watch, or run.</p>
                 <p class="course-note animate animate-delay-3">Primary track: Wolfram Language on Wolfram U · Open-source track: Python in the Study</p>
-            </div>
-
-            <div class="modules-grid">
-                <a href="https://www.wolfram.com/wolfram-u/courses/finance/blockchain-foundations-fin040/" target="_blank" rel="noopener" class="module-card animate" style="text-decoration:none;color:inherit;">
-                    <div class="module-number">Module 01</div>
-                    <div class="module-title">Introduction to Blockchain</div>
-                    <div class="module-desc">Coordination systems, the trilemma, six core ingredients, Byzantine fault tolerance, and the design space of blockchains.</div>
-                </a>
-                <a href="https://www.bigmarker.com/wolfram-u/dsg26-cryptography-and-the-internet?show_live_page=true" target="_blank" rel="noopener" class="module-card animate animate-delay-1" style="text-decoration:none;color:inherit;">
-                    <div class="module-number">Module 02</div>
-                    <div class="module-title">Blockchain Programming</div>
-                    <div class="module-desc">Reading blocks, transactions, and addresses. Writing and signing transactions. Hands-on with real blockchain data.</div>
-                </a>
-                <a href="https://www.wolfram.com/wolfram-u/courses/mathematics/introduction-to-cryptography/" target="_blank" rel="noopener" class="module-card animate animate-delay-2" style="text-decoration:none;color:inherit;">
-                    <div class="module-number">Module 03</div>
-                    <div class="module-title">Cryptography</div>
-                    <div class="module-desc">Hash functions, public/private keys, digital signatures, and how cryptographic primitives secure the chain.</div>
-                </a>
-                <a href="https://www.wolfram.com/wolfram-u/courses/finance/overview-of-blockchain-design-fin041/" target="_blank" rel="noopener" class="module-card animate animate-delay-3" style="text-decoration:none;color:inherit;">
-                    <div class="module-number">Module 04</div>
-                    <div class="module-title">Blockchain Architecture</div>
-                    <div class="module-desc">Fault tolerance, replicated state machines, consensus mechanisms, and the architectural choices that define each network.</div>
-                </a>
-                <a href="https://andersbrownworth.com/blockchain/" target="_blank" rel="noopener" class="module-card animate animate-delay-4" style="text-decoration:none;color:inherit;">
-                    <div class="module-number">Module 05</div>
-                    <div class="module-title">Core Ingredients</div>
-                    <div class="module-desc">Encryption, UTXO models, transaction structures, network designs, and blockchain specifications in detail.</div>
-                </a>
-                <div class="module-card coming-soon animate animate-delay-5">
-                    <div class="module-number">Coming Soon</div>
-                    <div class="module-title">Thermoeconomics</div>
-                    <div class="module-desc">Energy, entropy, and value. Proof of work as thermodynamic process. Active inference. Causal invariance and consensus.</div>
+                <div class="animate animate-delay-3" style="margin-top: 32px;">
+                    <a href="/study.html#curriculum" class="btn btn-primary">Enter the Study →</a>
                 </div>
             </div>
+            <ol class="study-units animate animate-delay-2">
+                <li><a href="/study.html#big-bang"><b>00</b><span>Orientation<small>From Big Bang to Blockchain</small></span></a></li>
+                <li><a href="/study.html#curriculum"><b>01</b><span>Introduction to Blockchain<small>Wolfram U</small></span></a></li>
+                <li><a href="/study.html#curriculum"><b>02</b><span>Blockchain Programming<small>Wolfram U</small></span></a></li>
+                <li><a href="/study.html#curriculum"><b>03</b><span>Cryptography<small>Wolfram U</small></span></a></li>
+                <li><a href="/study.html#architectures"><b>04</b><span>Blockchain Architecture<small>Wolfram U · Architectures lab</small></span></a></li>
+                <li><a href="/study.html#curriculum"><b>05</b><span>Core Ingredients<small>Build it in the Playground</small></span></a></li>
+                <li><a href="/study.html#ergodicity-consensus"><b>06</b><span>Thermoeconomics<small>Lecture 1: Ergodicity &amp; Consensus</small></span></a></li>
+            </ol>
         </div>
     </section>
 
-    <!-- ============================================
-         UTXO ARCHITECTURES
-         ============================================ -->
-    <section class="utxo-section section" id="utxo">
-        <div class="container">
-            <p class="overline animate">Architectures</p>
-            <h2 class="section-title animate animate-delay-1">Blockchain Architectures</h2>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 60px;">From Bitcoin's original design to the variants powering modern chains.</p>
-
-            <!-- Handbook images -->
-            <div class="utxo-images animate animate-delay-3">
-                <div class="utxo-image-card">
-                    <img src="https://raw.githubusercontent.com/UTXO-Alliance/handbooks/main/utxo-model-flavors-handbook/readme-assets/README-high-level-blockchain.png" alt="High-level blockchain architecture — UTXO Alliance Handbook" loading="lazy">
-                    <div class="utxo-image-caption">High-level blockchain architecture — how transactions flow from creation to consensus</div>
-                </div>
-                <div class="utxo-image-card">
-                    <img src="https://raw.githubusercontent.com/UTXO-Alliance/handbooks/main/utxo-model-flavors-handbook/readme-assets/README-simple-blockchain.png" alt="Simple blockchain structure — UTXO Alliance Handbook" loading="lazy">
-                    <div class="utxo-image-caption">The building blocks — transactions, blocks, and the chain that connects them</div>
-                </div>
-            </div>
-
-            <!-- Text + chain tags -->
-            <div class="utxo-bottom animate animate-delay-4">
-                <div class="chain-right-col">
-                    <div class="chain-tags-bottom">
-                        <span class="chain-tag" data-chain="bitcoin" data-img="Bitcoin.png" data-name="Bitcoin" data-desc="The original UTXO model — basic script locking, Proof of Work consensus, and the foundation every other variant builds on.">Bitcoin</span>
-                        <span class="chain-tag" data-chain="cardano" data-img="Cardano.png" data-name="Cardano" data-desc="Extended UTXO with datum and redeemer fields, enabling on-chain smart contracts via Ouroboros Proof of Stake.">Cardano</span>
-                        <span class="chain-tag" data-chain="ergo" data-img="Ergo.png" data-name="Ergo" data-desc="Extended UTXO with registers for rich data storage, powered by Non-Interactive Proof of Proof of Work (NiPoPoW).">Ergo</span>
-                        <span class="chain-tag" data-chain="nervos" data-img="Nervos.png" data-name="Nervos" data-desc="Cell model — smart contracts implemented as type scripts attached to cells, with Proof of Work consensus.">Nervos</span>
-                        <span class="chain-tag" data-chain="alephium" data-img="Alephium.png" data-name="Alephium" data-desc="Stateful UTXO with sharding across multiple groups, smart contract logic via the Alphred VM, and contract UTXOs.">Alephium</span>
-                        <span class="chain-tag" data-chain="quai" data-img="Quai.png" data-name="Quai Network" data-desc="Hierarchical UTXO across Prime, Paxos, and Cyprus chains — merged mining with Proof of Entropy Minima consensus.">Quai Network</span>
-                        <span class="chain-tag" data-chain="digibyte" data-img="Digibyte.png" data-name="DigiByte" data-desc="Classic UTXO with basic script support, Proof of Work consensus using five mining algorithms for decentralization.">DigiByte</span>
-                        <span class="chain-tag" data-chain="hathor" data-img="Hathor.png" data-name="Hathor" data-desc="UTXO model with a DAG-based ledger structure, Proof of Work consensus, and nano contracts for lightweight scripting.">Hathor</span>
-                    </div>
-                    <div class="chain-preview" id="chainPreview">
-                        <div class="chain-preview-inner" id="chainPreviewInner">
-                            <img class="chain-preview-img" id="chainPreviewImg" src="" alt="">
-                            <div class="chain-preview-info">
-                                <div class="chain-preview-name" id="chainPreviewName"></div>
-                                <div class="chain-preview-desc" id="chainPreviewDesc"></div>
-                                <div class="chain-preview-source">Diagram from the <a href="https://github.com/UTXO-Alliance/handbooks" target="_blank" rel="noopener">UTXO Alliance Handbook</a></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
 
 
@@ -2536,30 +2605,11 @@
         });
 
 
-        // ---------- SCIENCE TIMELINE ----------
+        // ---------- FOUNDATIONS TIMELINE ----------
         (function () {
             const sc = document.getElementById('tlScroll');
             if (!sc) return;
-            const wrap = sc.parentElement;
-            const prev = document.getElementById('tlPrev');
-            const next = document.getElementById('tlNext');
-            const zone = document.querySelector('.tl-zone');
-            const frontier = document.getElementById('tlFrontier');
-            const sync = () => {
-                const max = sc.scrollWidth - sc.clientWidth;
-                const atEnd = sc.scrollLeft >= max - 4;
-                const atStart = sc.scrollLeft <= 4;
-                wrap.classList.toggle('at-end', atEnd);
-                prev.disabled = atStart;
-                next.disabled = atEnd;
-                const pastFrontier = sc.scrollLeft > frontier.offsetLeft - sc.clientWidth / 2;
-                zone.className = 'tl-zone ' + (pastFrontier ? 'u' : 'f');
-                zone.innerHTML = pastFrontier ? 'Relevant Futures <em>2023–2026</em>' : 'Foundational Papers <em>1948–2008</em>';
-                const cv = sc.querySelector('.tl-cover');
-                if (cv) sc.style.setProperty('--cover-h', cv.offsetHeight + 'px');
-            };
-            next.addEventListener('click', () => sc.scrollTo({ left: sc.scrollWidth - sc.clientWidth, behavior: 'smooth' }));
-            prev.addEventListener('click', () => sc.scrollTo({ left: 0, behavior: 'smooth' }));
+            const sync = () => sc.parentElement.classList.toggle('at-end', sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 4);
             sc.addEventListener('scroll', sync, { passive: true });
             window.addEventListener('resize', sync);
             sync();
