@@ -1278,6 +1278,36 @@
             pointer-events: none;
         }
 
+
+        /* Proof covers: Foundations style on white paper */
+        .cover-inner {
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 22px rgba(0,0,0,0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-origin: bottom center;
+        }
+
+        .shelf-item:hover .cover-inner { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 32px rgba(0,0,0,0.16); }
+
+        .proof-cover {
+            background: #FFFFFF;
+            border: 1px solid #ececec;
+            color: #1a1a1a;
+            padding: 17% 12% 12%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proof-cover::before { content: ""; position: absolute; left: 12%; right: 12%; top: 8%; height: 2px; background: #1FBF00; }
+        .proof-cover .j { font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.35; color: #8a7a52; }
+        .proof-cover .y { font-family: 'Newsreader', Georgia, serif; font-size: 22px; font-weight: 500; line-height: 1.2; color: #111; margin: 12px 0 10px; flex: 1; min-height: 0; overflow: hidden; overflow-wrap: normal; }
+        .proof-cover .a { font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.35; color: #111; }
+
+        .shelf-cover.draft::before { top: auto; bottom: 10px; z-index: 3; }
+
         .thumb {
             overflow: hidden;
             padding: 13% 12% 0;
@@ -2406,25 +2436,25 @@
             <div class="shelf shelf-4 animate animate-delay-3">
                 <a class="shelf-item" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-pdf="Logistics_of_Dispersed_Knowledge.pdf">
                     <div class="shelf-cover">
-                        <div class="thumb"><div class="st">Paper · Part 1</div><div class="t">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 1</div><div class="y">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy</div></div>
                     </div>
                     <div class="shelf-cap"><div class="meta">Paper · Part 1</div><div class="ti">The Logistics of Dispersed Knowledge</div><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
                 </a>
                 <a class="shelf-item" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-pdf="From_Shannon_to_Gibbs_Part2A.pdf">
                     <div class="shelf-cover">
-                        <div class="thumb"><div class="st">Paper · Part 2A</div><div class="t">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 2A</div><div class="y">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div></div>
                     </div>
                     <div class="shelf-cap"><div class="meta">Paper · Part 2A</div><div class="ti">From Shannon to Gibbs</div><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
                 </a>
                 <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
                     <div class="shelf-cover draft">
-                        <div class="thumb"><div class="st">Paper · Part 2B</div><div class="t">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 2B</div><div class="y">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy</div></div>
                     </div>
                     <div class="shelf-cap"><div class="meta">Paper · Part 2B</div><div class="ti">What Can We Infer From Hashes?</div><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
                 </a>
                 <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
                     <div class="shelf-cover draft">
-                        <div class="thumb"><div class="st">Paper · Part 3</div><div class="t">The Economics of Information: Part 3</div><div class="a">Steph Macurdy · Institute of Thermoeconomics</div><div class="ab"></div><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information: Part 3</div><div class="a">Steph Macurdy</div></div>
                     </div>
                     <div class="shelf-cap"><div class="meta">Paper · Part 3</div><div class="ti">The Economics of Information: Part 3</div><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
                 </a>
@@ -2701,7 +2731,7 @@
         // ---------- FIT THUMBNAIL TITLES ----------
         (function () {
             const fit = () => {
-                document.querySelectorAll('.tl-cover .y, .thumb .t').forEach(el => {
+                document.querySelectorAll('.tl-cover .y, .proof-cover .y, .thumb .t').forEach(el => {
                     el.style.fontSize = '';
                     let fs = parseFloat(getComputedStyle(el).fontSize);
                     const box = el.closest('.thumb');
@@ -2766,39 +2796,5 @@
       })();
     </script>
 
-    <script type="module">
-      // Render page 1 of each PDF as its shelf thumbnail (falls back to the drawn cover)
-      const items = document.querySelectorAll('.shelf-item[data-pdf]');
-      if (items.length && 'IntersectionObserver' in window) {
-        let lib;
-        const load = async () => {
-          if (!lib) {
-            lib = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');
-            lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
-          }
-          return lib;
-        };
-        const render = async (item) => {
-          try {
-            const pdfjs = await load();
-            const doc = await pdfjs.getDocument({ url: item.dataset.pdf, disableAutoFetch: true }).promise;
-            const page = await doc.getPage(1);
-            const cover = item.querySelector('.shelf-cover');
-            const base = page.getViewport({ scale: 1 });
-            const vp = page.getViewport({ scale: (cover.clientWidth * 2) / base.width });
-            const canvas = document.createElement('canvas');
-            canvas.width = vp.width; canvas.height = vp.height;
-            if (item.dataset.fit === 'contain') canvas.classList.add('fit-contain');
-            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-            cover.appendChild(canvas);
-            requestAnimationFrame(() => cover.classList.add('rendered'));
-          } catch (e) { /* keep drawn fallback cover */ }
-        };
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); render(en.target); } });
-        }, { rootMargin: '200px' });
-        items.forEach(i => io.observe(i));
-      }
-    </script>
 </body>
 </html>
