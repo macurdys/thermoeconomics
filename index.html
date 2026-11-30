@@ -18,7 +18,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thermoeconomics — A New Science Is Emerging</title>
-    <meta name="description" content="Welcome to the Institute of Thermoeconomics -- where Physics meets Economics. Thermoeconomics is a computational framework connecting energy and information to the foundations of economic value.">
+    <meta name="description" content="Where physics meets economics. A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.">
 
     <!-- Open Graph (Facebook, LinkedIn, Discord) -->
     <meta property="og:type" content="website">
@@ -771,6 +771,110 @@
 
         .pop-cap { font-size: 13px; line-height: 1.5; color: var(--text-muted); padding: 10px 4px 2px; }
         .pop-cap b { color: var(--text-primary); font-weight: 600; }
+
+
+        /* ---- Study: what's inside + unit format tags ---- */
+        .study-kinds {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 40px;
+            max-width: 480px;
+        }
+
+        .kind {
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            background: var(--bg);
+            padding: 14px 14px 16px;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+        }
+
+        .kind:hover { border-color: var(--green); box-shadow: 0 0 20px var(--green-glow); transform: translateY(-2px); }
+
+        .kind-ic {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .kind-ic svg { width: 18px; height: 18px; fill: var(--green); stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .kind b { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-primary); }
+        .kind small { display: block; font-size: 12.5px; font-weight: 300; line-height: 1.45; color: var(--text-muted); margin-top: 3px; }
+
+        /* rows: link + play button side by side */
+        .study-units li { display: flex; align-items: center; }
+        .study-units li > a { flex: 1; min-width: 0; }
+
+        .unit-play {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            margin-right: 18px;
+            border-radius: 50%;
+            border: 1.5px solid var(--text-primary);
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .unit-play svg { width: 15px; height: 15px; margin-left: 2px; fill: var(--text-primary); transition: fill 0.2s; }
+        .unit-play:hover, .unit-play.on { background: var(--text-primary); box-shadow: 0 0 18px rgba(57,255,20,0.45); transform: scale(1.06); }
+        .unit-play:hover svg, .unit-play.on svg { fill: var(--green); }
+        .unit-play:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+        /* tiles: video fades in on hover */
+        .kind { position: relative; overflow: hidden; display: block; color: inherit; }
+        .kind-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+        .kind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.15), rgba(10,10,10,0.82)); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+        .kind > .kind-ic, .kind > b, .kind > small { position: relative; z-index: 1; transition: color 0.3s; }
+        .kind:hover .kind-vid, .kind:focus-visible .kind-vid, .kind:hover::after, .kind:focus-visible::after { opacity: 1; }
+        .kind:hover b, .kind:focus-visible b { color: #fff; }
+        .kind:hover small, .kind:focus-visible small { color: rgba(255,255,255,0.75); }
+        .kind:hover .kind-ic { box-shadow: 0 0 0 1px rgba(57,255,20,0.5); }
+
+        .live-dot { display: inline-block; width: 7px; height: 7px; margin-left: 7px; vertical-align: 3px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 0 rgba(255,59,48,0.6); animation: livePulse 1.8s ease-out infinite; }
+        @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,48,0.55); } 100% { box-shadow: 0 0 0 7px rgba(255,59,48,0); } }
+
+        /* inline player */
+        .study-player {
+            margin-top: 56px;
+            border: 1px solid rgba(57,255,20,0.35);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0A0A0A;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.18), 0 0 50px rgba(57,255,20,0.12);
+            scroll-margin-top: 90px;
+            animation: fadeUp 0.45s ease;
+        }
+
+        .study-player[hidden] { display: none; }
+        .sp-head { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #1d1d1d; }
+        .sp-now { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-primary); background: var(--green); padding: 3px 8px; border-radius: 3px; flex-shrink: 0; }
+        .sp-title { flex: 1; min-width: 0; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sp-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+        .sp-close:hover { border-color: var(--green); color: var(--green); }
+        .sp-frame { aspect-ratio: 16 / 9; background: #000; }
+        .sp-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+        .sp-soon { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 45%, rgba(57,255,20,0.18), #0A0A0A 65%); }
+        .sp-soon b { font-family: var(--font-display); font-size: 22px; color: #fff; }
+        .sp-soon span { font-size: 14px; color: rgba(255,255,255,0.6); }
+        .sp-soon a { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--text-primary); background: var(--green); padding: 9px 16px; border-radius: 6px; }
+
+        @media (max-width: 600px) {
+            .study-kinds { grid-template-columns: 1fr; max-width: none; }
+            .kind { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; }
+            .kind-ic { grid-row: span 2; margin-bottom: 0; }
+            .unit-play { width: 34px; height: 34px; margin-right: 12px; }
+        }
 
         @media (max-width: 900px), (hover: none) {
             .unit-pop { display: none; }
@@ -2370,7 +2474,7 @@
             <div class="hero-content">
                 <p class="hero-overline">A New Science Is Emerging</p>
                 <h1 class="hero-title">Thermoeconomics<span class="dot">.</span></h1>
-                <p class="hero-subtitle">Where physics meets economics. A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
+                <p class="hero-subtitle">Welcome to the Institute of Thermoeconomics — where Physics meets Economics. Thermoeconomics is a computational framework connecting energy and information to the foundations of economic value.</p>
                 <div class="hero-ctas">
                     <!-- INTRO VIDEO: set data-youtube="VIDEO_ID" to use YouTube, or leave it empty to play data-full (an .mp4) -->
                     <button type="button" class="btn btn-primary intro-btn" id="trailerOpen" data-full="trailer.mp4" data-youtube="" aria-haspopup="dialog">
@@ -2388,7 +2492,7 @@
         <div class="container">
             <p class="overline animate">Foundations</p>
             <h2 class="section-title animate animate-delay-1">The Foundations</h2>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Here are eight papers that helped define the field, from Shannon to Nakamoto. These will set the context for the relevant future papers to be written and discussed here at the Institute of Thermoeconomics.</p>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Eight papers that built the field, from Shannon to Nakamoto.</p>
 
             <div class="tl-wrap animate animate-delay-3">
                 <div class="tl-scroll" id="tlScroll">
@@ -2468,7 +2572,7 @@
                 </a>
                 <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
                     <div class="shelf-cover draft">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information: Part 3</div><div class="a">Steph Macurdy</div></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information</div><div class="a">Steph Macurdy</div></div>
                     </div>
                     <div class="shelf-cap"><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
                 </a>
@@ -2488,16 +2592,43 @@
                 <div class="animate animate-delay-3" style="margin-top: 32px;">
                     <a href="/study.html#curriculum" class="btn btn-primary">Enter the Study →</a>
                 </div>
+                <!-- Tile hover videos: replace tile-watch.mp4 / tile-read.mp4 / tile-live.mp4 with your own short loops -->
+                <div class="study-kinds animate animate-delay-4">
+                    <a class="kind" href="/study.html#big-bang">
+                        <video class="kind-vid" src="tile-watch.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+                        <b>Watch</b><small>Lectures and long-form conversations</small>
+                    </a>
+                    <a class="kind" href="/study.html#curriculum">
+                        <video class="kind-vid" src="tile-read.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V18c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z M12 6.5V18" fill="none"/></svg></span>
+                        <b>Read</b><small>Courses, papers, and the Study</small>
+                    </a>
+                    <a class="kind" href="https://x.com/Qi_Network_TV" target="_blank" rel="noopener">
+                        <video class="kind-vid" src="tile-live.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                        <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" fill="none"/></svg></span>
+                        <b>Live<i class="live-dot"></i></b><small>Livestreams from Qi.xyz on X</small>
+                    </a>
+                </div>
             </div>
             <ol class="study-units animate animate-delay-2">
-                <li><a href="/study.html#big-bang"><b>00</b><span>Orientation<small>From Big Bang to Blockchain</small></span></a><div class="unit-pop"><div class="pop-media vid"><img src="https://img.youtube.com/vi/1KTpKUHAtIE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i></i></div><div class="pop-cap"><b>Two conversations</b> with DrK and Jordan Hall on the arc from cosmology to proof of work.</div></div></li>
-                <li><a href="/study.html#curriculum"><b>01</b><span>Introduction to Blockchain<small>Wolfram U</small></span></a><div class="unit-pop"><div class="pop-media"><svg viewBox="0 0 260 90"><g class="pb"><rect x="8" y="22" width="62" height="46" rx="6"/><rect x="99" y="22" width="62" height="46" rx="6"/><rect x="190" y="22" width="62" height="46" rx="6" class="new"/></g><path d="M70 45 H99 M161 45 H190" class="pl"/><text x="39" y="49">#1</text><text x="130" y="49">#2</text><text x="221" y="49">#3</text></svg></div><div class="pop-cap"><b>Coordination without a center.</b> The trilemma, six core ingredients, and Byzantine fault tolerance.</div></div></li>
-                <li><a href="/study.html#curriculum"><b>02</b><span>Blockchain Programming<small>Wolfram U</small></span></a><div class="unit-pop"><div class="pop-media code"><code><span class="k">BlockchainBlockData</span>[-1,<br>&nbsp;&nbsp;<span class="k">BlockchainBase</span> -&gt; <span class="s">"Bitcoin"</span>]</code></div><div class="pop-cap"><b>Read real chain data.</b> Blocks, transactions, and addresses in the Wolfram Language.</div></div></li>
-                <li><a href="/study.html#curriculum"><b>03</b><span>Cryptography<small>Wolfram U</small></span></a><div class="unit-pop"><div class="pop-media code"><code>SHA-256(<span class="s">"hello"</span>)<br><span class="g">2cf24dba5fb0a30e</span>26e83b2ac5…</code></div><div class="pop-cap"><b>Easy one way, infeasible the other.</b> Hashes, keys, and signatures.</div></div></li>
-                <li><a href="/study.html#architectures"><b>04</b><span>Blockchain Architecture<small>Wolfram U · Architectures lab</small></span></a><div class="unit-pop"><div class="pop-media img"><img src="Bitcoin.png" alt="" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()"><span class="pop-alt">Bitcoin UTXO architecture</span></div><div class="pop-cap"><b>Eight UTXO designs</b> side by side, from Bitcoin to Quai, in the Architectures lab.</div></div></li>
-                <li><a href="/study.html#curriculum"><b>05</b><span>Core Ingredients<small>Build it in the Playground</small></span></a><div class="unit-pop"><div class="pop-media chips"><span>H</span><span>S</span><span>Tx</span><span>UTXO</span><span>B</span><span>&Pi;</span><span>N</span></div><div class="pop-cap"><b>The common recipe.</b> Hashes, signatures, transactions, the UTXO set, blocks, protocol, and network.</div></div></li>
-                <li><a href="/study.html#ergodicity-consensus"><b>06</b><span>Thermoeconomics<small>Lecture 1: Ergodicity &amp; Consensus</small></span></a><div class="unit-pop"><div class="pop-media vid"><img src="https://img.youtube.com/vi/04hgZYEnjQQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i></i></div><div class="pop-cap"><b>Lecture 1: Ergodicity &amp; Consensus.</b> Maximum entropy plus a rule becomes hierarchical sequencing.</div></div></li>
+                <li><a href="/study.html#big-bang"><b>00</b><span>Orientation<small>From Big Bang to Blockchain</small></span></a><button type="button" class="unit-play" data-yt="1KTpKUHAtIE" data-title="Orientation · From Big Bang to Blockchain" aria-label="Play video: Orientation · From Big Bang to Blockchain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media vid"><img src="https://img.youtube.com/vi/1KTpKUHAtIE/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i></i></div><div class="pop-cap"><b>Two conversations</b> with DrK and Jordan Hall on the arc from cosmology to proof of work.</div></div></li>
+                <li><a href="/study.html#curriculum"><b>01</b><span>Introduction to Blockchain<small>Wolfram U</small></span></a><button type="button" class="unit-play" data-yt="" data-title="Introduction to Blockchain" aria-label="Play video: Introduction to Blockchain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media"><svg viewBox="0 0 260 90"><g class="pb"><rect x="8" y="22" width="62" height="46" rx="6"/><rect x="99" y="22" width="62" height="46" rx="6"/><rect x="190" y="22" width="62" height="46" rx="6" class="new"/></g><path d="M70 45 H99 M161 45 H190" class="pl"/><text x="39" y="49">#1</text><text x="130" y="49">#2</text><text x="221" y="49">#3</text></svg></div><div class="pop-cap"><b>Coordination without a center.</b> The trilemma, six core ingredients, and Byzantine fault tolerance.</div></div></li>
+                <li><a href="/study.html#curriculum"><b>02</b><span>Cryptography<small>Wolfram U</small></span></a><button type="button" class="unit-play" data-yt="" data-title="Cryptography" aria-label="Play video: Cryptography"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media code"><code>SHA-256(<span class="s">"hello"</span>)<br><span class="g">2cf24dba5fb0a30e</span>26e83b2ac5…</code></div><div class="pop-cap"><b>Easy one way, infeasible the other.</b> Hashes, keys, and signatures.</div></div></li>
+                <li><a href="/study.html#architectures"><b>03</b><span>Blockchain Architecture<small>Wolfram U · Architectures lab</small></span></a><button type="button" class="unit-play" data-yt="" data-title="Blockchain Architecture" aria-label="Play video: Blockchain Architecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media img"><img src="Bitcoin.png" alt="" loading="lazy" onerror="this.parentElement.classList.add('noimg');this.remove()"><span class="pop-alt">Bitcoin UTXO architecture</span></div><div class="pop-cap"><b>Eight UTXO designs</b> side by side, from Bitcoin to Quai, in the Architectures lab.</div></div></li>
+                <li><a href="/study.html#curriculum"><b>04</b><span>Core Ingredients<small>Build it in the Playground</small></span></a><button type="button" class="unit-play" data-yt="_160oMzblY8" data-title="Core Ingredients · Blockchain 101: A Visual Demo (Anders Brownworth)" aria-label="Play video: Core Ingredients · Blockchain 101: A Visual Demo (Anders Brownworth)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media chips"><span>H</span><span>S</span><span>Tx</span><span>UTXO</span><span>B</span><span>&Pi;</span><span>N</span></div><div class="pop-cap"><b>The common recipe.</b> Hashes, signatures, transactions, the UTXO set, blocks, protocol, and network.</div></div></li>
+                <li><a href="/study.html#ergodicity-consensus"><b>05</b><span>Thermoeconomics<small>Lecture 1: Ergodicity &amp; Consensus</small></span></a><button type="button" class="unit-play" data-yt="04hgZYEnjQQ" data-title="Thermoeconomics · Lecture 1: Ergodicity & Consensus" aria-label="Play video: Thermoeconomics · Lecture 1: Ergodicity & Consensus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg></button><div class="unit-pop"><div class="pop-media vid"><img src="https://img.youtube.com/vi/04hgZYEnjQQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i></i></div><div class="pop-cap"><b>Lecture 1: Ergodicity &amp; Consensus.</b> Maximum entropy plus a rule becomes hierarchical sequencing.</div></div></li>
             </ol>
+        </div>
+        <div class="container">
+            <div class="study-player" id="studyPlayer" hidden>
+                <div class="sp-head">
+                    <span class="sp-now">Now playing</span>
+                    <span class="sp-title" id="spTitle"></span>
+                    <button type="button" class="sp-close" id="spClose" aria-label="Close video">✕</button>
+                </div>
+                <div class="sp-frame" id="spFrame"></div>
+            </div>
         </div>
     </section>
 
@@ -2729,6 +2860,38 @@
             btn.addEventListener('click', open);
             modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+        })();
+
+        // ---------- STUDY: tile hover videos + inline unit player ----------
+        (function () {
+            document.querySelectorAll('.kind').forEach(k => {
+                const v = k.querySelector('.kind-vid');
+                if (!v) return;
+                const on = () => { v.play().catch(() => {}); };
+                const off = () => { v.pause(); };
+                k.addEventListener('mouseenter', on); k.addEventListener('focus', on);
+                k.addEventListener('mouseleave', off); k.addEventListener('blur', off);
+            });
+
+            const box = document.getElementById('studyPlayer');
+            const frame = document.getElementById('spFrame');
+            const ttl = document.getElementById('spTitle');
+            if (!box) return;
+            const btns = document.querySelectorAll('.unit-play');
+            const close = () => { box.hidden = true; frame.innerHTML = ''; btns.forEach(b => b.classList.remove('on')); };
+            btns.forEach(btn => btn.addEventListener('click', () => {
+                if (btn.classList.contains('on')) { close(); return; }
+                btns.forEach(b => b.classList.remove('on'));
+                btn.classList.add('on');
+                const id = (btn.dataset.yt || '').trim();
+                ttl.textContent = btn.dataset.title;
+                frame.innerHTML = id
+                    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${btn.dataset.title.replace(/"/g, '&quot;')}"></iframe>`
+                    : `<div class="sp-soon"><b>Video coming soon</b><span>This unit's lesson video isn't published yet.</span><a href="/study.html#curriculum">Open the unit in the Study →</a></div>`;
+                box.hidden = false;
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }));
+            document.getElementById('spClose').addEventListener('click', close);
         })();
 
         // ---------- FOUNDATIONS TIMELINE ----------
