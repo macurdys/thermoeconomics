@@ -416,6 +416,7 @@ a{text-decoration:none;color:inherit}
 // ============================================================
 const SECTIONS = [
     { id: "welcome", label: "Orientation" },
+    { id: "course", label: "The Course" },
     { id: "series", label: "The Series" },
     { id: "info-theory", label: "Information & Entropy" },
     { id: "thermo", label: "Thermodynamics of Computation" },
@@ -478,6 +479,7 @@ slug: "route", section: "welcome", title: "The Route",
 body: `<p class="lead">One path, eleven shelves. The first six read in sequence — the <strong>← →</strong> buttons at the bottom of every page follow this order. The rest are surfaces you drop into.</p>
 <ol class="route">
 <li><span class="route-k">Start Here</span><span class="route-d">What, why, and this map.</span></li>
+<li><a data-goto="curriculum" class="route-k">The Course</a><span class="route-d">Units 00–06: orientation, blockchain fundamentals on Wolfram U, the architectures lab, and the first thermoeconomics lecture.</span></li>
 <li><a data-goto="series" class="route-k">Foundations</a><span class="route-d">The Economics of Information series, then the classic papers: Shannon, Jaynes, Landauer, Bennett — and cryptography from Diffie–Hellman to elliptic curves and zero-knowledge proofs.</span></li>
 <li><a data-goto="pow" class="route-k">I · Proof of Work</a><span class="route-d">Dwork–Naor to Nakamoto, the distributed-systems results behind it, the cryptography Bitcoin uses and the quantum debate, and Proof of Entropy Minima.</span></li>
 <li><a data-goto="active-inference" class="route-k">II · Active Inference</a><span class="route-d">The free energy principle, Markov blankets, and teleodynamics.</span></li>
@@ -1703,6 +1705,77 @@ body: `<p class="lead">Thermoeconomics did not appear from nowhere. Several thin
 <li><strong>Georgescu-Roegen’s pessimism.</strong> If every process degrades resources, is spending energy on consensus waste? The Synthesis addresses where work produces constraint rather than only heat.</li>
 </ul>`,
 connection: "These are the economic and philosophical neighbours of thermoeconomics. Read them before the Synthesis so the convergence is tested against its strongest alternatives."
+},
+
+// -------- THE COURSE --------
+{
+slug: "curriculum", section: "course", title: "The Curriculum",
+meta: "The Course · Start here",
+body: `<p class="lead">The Study is the course. It runs from blockchain fundamentals through cryptography to the thermoeconomic thesis, and every concept comes with something to read, watch, or run.</p>
+<p><span class="where">Primary track: Wolfram Language on Wolfram U · Open-source track: Python in the Playground</span></p>
+<h2>The units</h2>
+<ol class="route" style="counter-reset:r -1">
+<li><a data-goto="big-bang" class="route-k">Orientation</a><span class="route-d">From Big Bang to Blockchain: two conversations, with DrK and Jordan Hall, on why this subject exists at all.</span></li>
+<li><a href="https://www.wolfram.com/wolfram-u/courses/finance/blockchain-foundations-fin040/" target="_blank" rel="noopener" class="route-k">Introduction to Blockchain</a><span class="route-d">Coordination systems, the trilemma, six core ingredients, Byzantine fault tolerance, and the design space of blockchains.</span></li>
+<li><a href="https://www.bigmarker.com/wolfram-u/dsg26-cryptography-and-the-internet?show_live_page=true" target="_blank" rel="noopener" class="route-k">Blockchain Programming</a><span class="route-d">Reading blocks, transactions, and addresses. Writing and signing transactions. Hands-on with real blockchain data.</span></li>
+<li><a href="https://www.wolfram.com/wolfram-u/courses/mathematics/introduction-to-cryptography/" target="_blank" rel="noopener" class="route-k">Cryptography</a><span class="route-d">Hash functions, public/private keys, digital signatures, and how cryptographic primitives secure the chain. Companion pages: <a data-goto="crypto">Cryptography</a>.</span></li>
+<li><a href="https://www.wolfram.com/wolfram-u/courses/finance/overview-of-blockchain-design-fin041/" target="_blank" rel="noopener" class="route-k">Blockchain Architecture</a><span class="route-d">Fault tolerance, replicated state machines, consensus mechanisms, and the choices that define each network. Lab: <a data-goto="architectures">Blockchain Architectures</a>.</span></li>
+<li><a href="https://andersbrownworth.com/blockchain/" target="_blank" rel="noopener" class="route-k">Core Ingredients</a><span class="route-d">Encryption, UTXO models, transaction structures, network designs, and blockchain specifications. Build it yourself in the <a data-goto="tk-welcome">Playground</a>.</span></li>
+<li><a data-goto="ergodicity-consensus" class="route-k">Thermoeconomics</a><span class="route-d">Energy, entropy, and value. Lecture 1: Ergodicity &amp; Consensus. Then the <a data-goto="series">Economics of Information series</a> and the papers on the <a data-goto="relevant-futures">frontier</a>. More lectures coming soon.</span></li>
+</ol>
+<h2>How to use it</h2>
+<p>Take the units in order if you are new to blockchains. If you already know how a chain works, start at 06 and use the earlier units as reference. The <button class="inline-atlas" onclick="document.getElementById('atlasBtn').click()" style="all:unset;cursor:pointer;border-bottom:1px solid var(--green);">Atlas</button> shows how every page in the Study connects.</p>`,
+connection: "Units 01–05 teach the machinery. Unit 06 asks what that machinery means physically: what a proof reveals, what it costs, and why that cost can anchor economic value."
+},
+{
+slug: "architectures", section: "course", title: "Blockchain Architectures",
+meta: "The Course · Lab for Unit 04",
+body: `<p class="lead">From Bitcoin's original design to the variants powering modern chains. Every blockchain reduces to the same short list of ingredients; design variety comes from how they are combined.</p>
+<h2>The building blocks</h2>
+<div class="gallery">
+<figure><img src="https://raw.githubusercontent.com/UTXO-Alliance/handbooks/main/utxo-model-flavors-handbook/readme-assets/README-high-level-blockchain.png" alt="High-level blockchain architecture" loading="lazy"><figcaption>High-level architecture: how transactions flow from creation to consensus</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/UTXO-Alliance/handbooks/main/utxo-model-flavors-handbook/readme-assets/README-simple-blockchain.png" alt="Simple blockchain structure" loading="lazy"><figcaption>Transactions, blocks, and the chain that connects them</figcaption></figure>
+</div>
+<h2>Flavors of UTXO</h2>
+<div class="gallery">
+<figure><img src="Bitcoin.png" alt="Bitcoin architecture" loading="lazy"><figcaption><strong>Bitcoin</strong> — the original UTXO model: basic script locking, Proof of Work consensus, and the foundation every other variant builds on.</figcaption></figure>
+<figure><img src="Cardano.png" alt="Cardano architecture" loading="lazy"><figcaption><strong>Cardano</strong> — extended UTXO with datum and redeemer fields, enabling on-chain smart contracts via Ouroboros Proof of Stake.</figcaption></figure>
+<figure><img src="Ergo.png" alt="Ergo architecture" loading="lazy"><figcaption><strong>Ergo</strong> — extended UTXO with registers for rich data storage, with Non-Interactive Proofs of Proof of Work (NiPoPoW).</figcaption></figure>
+<figure><img src="Nervos.png" alt="Nervos architecture" loading="lazy"><figcaption><strong>Nervos</strong> — the cell model: smart contracts as type scripts attached to cells, with Proof of Work consensus.</figcaption></figure>
+<figure><img src="Alephium.png" alt="Alephium architecture" loading="lazy"><figcaption><strong>Alephium</strong> — stateful UTXO with sharding across groups, contract logic via the Alphred VM, and contract UTXOs.</figcaption></figure>
+<figure><img src="Quai.png" alt="Quai Network architecture" loading="lazy"><figcaption><strong>Quai Network</strong> — hierarchical UTXO across Prime, Regions, and Zones, with merged mining and Proof of Entropy Minima.</figcaption></figure>
+<figure><img src="Digibyte.png" alt="DigiByte architecture" loading="lazy"><figcaption><strong>DigiByte</strong> — classic UTXO with basic script support and five mining algorithms for decentralization.</figcaption></figure>
+<figure><img src="Hathor.png" alt="Hathor architecture" loading="lazy"><figcaption><strong>Hathor</strong> — UTXO on a DAG-based ledger, Proof of Work consensus, and nano contracts for lightweight scripting.</figcaption></figure>
+</div>
+<h2>The handbook</h2>
+<p>Ignacio Calderon de la Barca &amp; Steph Macurdy, <em>Core Ingredients of Blockchains: UTXO Handbook</em> (UTXO Alliance, Wolfram Blockchain Labs, January 2025, 30 pages). Chapter 1 builds the ingredients as a visual notation; Chapter 2 assembles them into working chains; supplementary material contrasts the account model with UTXO.</p>
+<p><a class="btn-pdf" href="UTXO-Model-Flavors-Menu-v2.2.pdf" target="_blank" rel="noopener">Read the Handbook →</a></p>`,
+connection: "Architecture is where the thermodynamic budget gets spent. How a chain structures state, orders blocks, and selects a fork decides what its proofs can reveal and what they cost."
+},
+{
+slug: "ergodicity-consensus", section: "course", title: "Ergodicity & Consensus",
+meta: "The Course · Unit 06, Lecture 1 · Steph Macurdy · Wolfram Blockchain Labs",
+body: `<p class="lead">A working tour of the four foundations a decentralized monetary system has to draw on: physics, information theory, distributed systems, and economics.</p>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/04hgZYEnjQQ?start=2" loading="lazy" allowfullscreen></iframe></div>
+<p>Multiway hypergraphs supply the model of branching and merging; SHA-256 supplies the maximum-entropy state space; the leading-zero rule supplies the constraint that turns that space into <strong>hierarchical sequencing</strong>.</p>
+<h2>Key ideas</h2>
+<p><strong>Ensemble averages.</strong> The same family of Poisson distributions plotted linear/linear, linear/log, log/linear, and log/log: the scaling you choose decides which structure in the ensemble you can see at all.</p>
+<p><strong>Maximum entropy plus a rule.</strong> SHA-256 outputs are uniform across a 2<sup>256</sup> state space. Counting consecutive leading zeros imposes a constraint on that space, and each zero is a bit of uncertainty removed.</p>
+<p><a class="btn-pdf" href="Ergodicity_in_Cryptocurrency_Presentation.pdf" target="_blank" rel="noopener">View the Deck →</a></p>`,
+connection: "Ergodicity asks whether time averages equal ensemble averages. A blockchain is a single history, not an ensemble, so how consensus samples the hash space decides what any one chain can tell you about the whole."
+},
+{
+slug: "relevant-futures", section: "course", title: "Relevant Futures",
+meta: "The Course · Unit 06 · 2023–2026",
+body: `<p class="lead">The foundational papers run from Shannon (1948) to Nakamoto (2008). These five point to where the thread continues: the physics of observers, consensus design, energy, and autonomous agents.</p>
+<div class="paper-cards">
+<div class="paper-card"><div class="pc-meta"><span class="chip">Consensus</span>2023 · arXiv</div><div class="pc-title"><a href="https://arxiv.org/abs/2303.04305" target="_blank" rel="noopener">POEM: Proof of Entropy Minima</a></div><p>Kreder &amp; Shastry. Weighs blocks by their intrinsic entropy reduction to cut orphan rates and speed finality. See <a data-goto="poem">Proof of Entropy Minima</a>.</p></div>
+<div class="paper-card"><div class="pc-meta"><span class="chip">Entropy</span>2023 · Interface Focus</div><div class="pc-title"><a href="https://arxiv.org/abs/2205.11543" target="_blank" rel="noopener">On Bayesian Mechanics: A Physics of and by Beliefs</a></div><p>Ramstead et al. A mechanics for systems that behave as if they hold beliefs. See <a data-goto="active-inference">Active Inference</a>.</p></div>
+<div class="paper-card"><div class="pc-meta"><span class="chip">Energy</span>2023 · Tesla</div><div class="pc-title"><a href="https://www.tesla.com/ns_videos/Tesla-Master-Plan-Part-3.pdf" target="_blank" rel="noopener">Master Plan Part 3: Sustainable Energy for All of Earth</a></div><p>A quantified path to a fully sustainable energy economy.</p></div>
+<div class="paper-card"><div class="pc-meta"><span class="chip">Entropy</span>2024 · Complex Systems</div><div class="pc-title"><a href="https://content.wolfram.com/sites/13/2024/10/33-2-1.pdf" target="_blank" rel="noopener">Computational Foundations for the Second Law of Thermodynamics</a></div><p>Stephen Wolfram. Irreversibility from computational irreducibility and bounded observers. See <a data-goto="wolfram-overview">Wolfram Physics</a>.</p></div>
+<div class="paper-card"><div class="pc-meta"><span class="chip">Computing</span>2026 · GitHub</div><div class="pc-title"><a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener">autoresearch</a></div><p>Andrej Karpathy. Autonomous AI agents running their own research loops: coordination among machines at machine speed.</p></div>
+</div>`,
+connection: "Each of these extends one of the four pillars past the foundations: entropy, distributed computing, energy, and proof of work."
 },
 
 // -------- DRAWINGS --------
@@ -4427,8 +4500,8 @@ const ALL_PAGES    = [...PAGES, ...ALT_PAGES, ...TOOLKIT_PAGES];
 
 const ATLAS = [
   { id:'start', label:'Start Here',
-    blurb:'What the Study is, why it exists, and the route through it. Four short pages.',
-    sections:['welcome'] },
+    blurb:'What the Study is, why it exists, and the route through it — then the course itself: the curriculum, the architectures lab, the first thermoeconomics lecture, and the frontier papers.',
+    sections:['welcome','course'] },
   { id:'foundations', label:'Foundations',
     blurb:'The Economics of Information series first, then the classic results it rests on: Shannon and Jaynes on entropy, Landauer and Bennett on the physical cost of computation, and the cryptography — hashes, Diffie–Hellman, RSA, Merkle trees, elliptic curves, and zero-knowledge proofs.',
     sections:['series','info-theory','thermo','crypto'] },
