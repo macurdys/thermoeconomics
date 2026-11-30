@@ -879,6 +879,8 @@
         .tl-tick { position: relative; height: 54px; text-align: center; margin-top: 18px; }
         .tl-tick::before { content: ""; position: absolute; left: calc(var(--gap, 16px) / -2 - 1px); right: calc(var(--gap, 16px) / -2 - 1px); top: 8px; height: 2px; background: #c9bd96; }
         .tl-item.u .tl-tick::before { background: #1F4E9C; }
+        .tl-item:last-child .tl-tick::before { right: 0; }
+        .tl-item:first-child .tl-tick::before { left: 0; }
         .tl-tick b { position: relative; display: block; width: 12px; height: 12px; border-radius: 50%; margin: 3px auto 8px; background: #c9bd96; border: 2px solid var(--bg); box-shadow: 0 0 0 1px #c9bd96; }
         .tl-item.u .tl-tick b { background: #1F4E9C; box-shadow: 0 0 0 1px #1F4E9C; }
         .tl-tick span { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text-primary); }
@@ -886,8 +888,8 @@
         .tl-cap .n { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8a7a52; }
         .tl-item.u .tl-cap .n { color: #1F4E9C; }
         .tl-cap .ti { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; line-height: 1.25; color: var(--text-primary); margin: 5px 0 6px; }
-        .tl-cap .de { font-size: 12.5px; font-weight: 300; line-height: 1.5; color: var(--text-muted); }
-        .tl-item:hover .tl-cap .ti { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
+        .tl-cap .de { font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--text-secondary); }
+        .tl-item:hover .tl-cap .de { color: var(--text-primary); }
 
         .tl-frontier { position: relative; scroll-snap-align: start; }
         .tl-frontier::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: 0; border-left: 1.5px dashed #bbb; }
@@ -2381,42 +2383,42 @@
                     <a class="tl-item f" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Bell System Technical Journal</div><div class="y">A Mathematical Theory of Communication</div><div class="a">Claude Shannon</div></div>
                         <div class="tl-tick"><b></b><span>1948</span></div>
-                        <div class="tl-cap"><div class="n">Shannon</div><div class="ti">A Mathematical Theory of Communication</div><div class="de">Information as measurable uncertainty: the bit, entropy, channel capacity.</div></div>
+                        <div class="tl-cap"><div class="de">Shannon defines information as a measurable reduction in uncertainty. He introduces the bit, the entropy of a source, and channel capacity, and proves that messages can cross a noisy channel reliably at any rate below that capacity.</div></div>
                     </a>
                     <a class="tl-item f" href="https://bayes.wustl.edu/etj/articles/theory.1.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Physical Review</div><div class="y">Information Theory and Statistical Mechanics</div><div class="a">E. T. Jaynes</div></div>
                         <div class="tl-tick"><b></b><span>1957</span></div>
-                        <div class="tl-cap"><div class="n">Jaynes</div><div class="ti">Information Theory and Statistical Mechanics</div><div class="de">Statistical mechanics as inference: maximize entropy given what you know.</div></div>
+                        <div class="tl-cap"><div class="de">Jaynes recasts statistical mechanics as inference. Given only what is known, such as an average energy, the least-biased distribution is the one with maximum entropy, and the familiar Gibbs ensembles follow from that single rule.</div></div>
                     </a>
                     <a class="tl-item f" href="https://worrydream.com/refs/Landauer_1961_-_Irreversibility_and_Heat_Generation_in_the_Computing_Process.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Irreversibility and Heat Generation in the Computing Process</div><div class="a">Rolf Landauer</div></div>
                         <div class="tl-tick"><b></b><span>1961</span></div>
-                        <div class="tl-cap"><div class="n">Landauer</div><div class="ti">Irreversibility and Heat Generation in the Computing Process</div><div class="de">Erasing a bit dissipates at least kT ln 2 of heat.</div></div>
+                        <div class="tl-cap"><div class="de">Landauer argues that logically irreversible operations, such as erasing a bit, must dissipate at least kT ln 2 of heat. Computation is physical, and forgetting carries an unavoidable thermodynamic cost.</div></div>
                     </a>
                     <a class="tl-item f" href="https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/Bennett_Reversibiity.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Logical Reversibility of Computation</div><div class="a">Charles Bennett</div></div>
                         <div class="tl-tick"><b></b><span>1973</span></div>
-                        <div class="tl-cap"><div class="n">Bennett</div><div class="ti">Logical Reversibility of Computation</div><div class="de">Computation can be made reversible, sidestepping the cost of erasure.</div></div>
+                        <div class="tl-cap"><div class="de">Bennett shows that any computation can be run in a logically reversible way: keep a history of each step, copy the answer, then uncompute. In principle this avoids erasure and Landauer's cost, paid for in time and memory instead.</div></div>
                     </a>
                     <a class="tl-item f" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Communications of the ACM</div><div class="y">Time, Clocks, and the Ordering of Events in a Distributed System</div><div class="a">Leslie Lamport</div></div>
                         <div class="tl-tick"><b></b><span>1978</span></div>
-                        <div class="tl-cap"><div class="n">Lamport</div><div class="ti">Time, Clocks, and the Ordering of Events in a Distributed System</div><div class="de">Without a global clock, order is logical: happened-before.</div></div>
+                        <div class="tl-cap"><div class="de">Lamport shows that without a shared clock, events in a distributed system can only be ordered by causality: one happened before another if information could have passed between them. Logical clocks give every process a consistent order.</div></div>
                     </a>
                     <a class="tl-item f" href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Journal of the ACM</div><div class="y">Impossibility of Distributed Consensus with One Faulty Process</div><div class="a">Fischer, Lynch &amp; Paterson</div></div>
                         <div class="tl-tick"><b></b><span>1985</span></div>
-                        <div class="tl-cap"><div class="n">FLP</div><div class="ti">Impossibility of Distributed Consensus with One Faulty Process</div><div class="de">One crash makes guaranteed asynchronous consensus impossible.</div></div>
+                        <div class="tl-cap"><div class="de">Fischer, Lynch, and Paterson prove that no deterministic protocol can guarantee consensus in a fully asynchronous network if even one process may crash. Practical systems escape by adding timing assumptions or randomness.</div></div>
                     </a>
                     <a class="tl-item f" href="http://www.hashcash.org/hashcash.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">hashcash.org</div><div class="y">Hashcash — A Denial of Service Counter-Measure</div><div class="a">Adam Back</div></div>
                         <div class="tl-tick"><b></b><span>2002</span></div>
-                        <div class="tl-cap"><div class="n">Back</div><div class="ti">Hashcash — A Denial of Service Counter-Measure</div><div class="de">A cost function: expensive to produce, cheap to verify.</div></div>
+                        <div class="tl-cap"><div class="de">Back proposes a cost function: to send a message, find a partial hash collision. The work is expensive to produce and cheap to check, a postage stamp of computation that later became the mining puzzle at the heart of Bitcoin.</div></div>
                     </a>
                     <a class="tl-item f" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">bitcoin.org</div><div class="y">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="a">Satoshi Nakamoto</div></div>
                         <div class="tl-tick"><b></b><span>2008</span></div>
-                        <div class="tl-cap"><div class="n">Nakamoto</div><div class="ti">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="de">Proof of work plus the most-work chain: consensus without trust.</div></div>
+                        <div class="tl-cap"><div class="de">Nakamoto combines proof of work, a chain of timestamped blocks, and the rule that nodes follow the chain with the most cumulative work. The result is peer-to-peer electronic cash that prevents double spending without a trusted third party.</div></div>
                     </a>
                 </div>
             </div>
@@ -2438,25 +2440,25 @@
                     <div class="shelf-cover">
                         <div class="cover-inner proof-cover"><div class="j">Paper · Part 1</div><div class="y">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy</div></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 1</div><div class="ti">The Logistics of Dispersed Knowledge</div><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
+                    <div class="shelf-cap"><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
                 </a>
                 <a class="shelf-item" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-pdf="From_Shannon_to_Gibbs_Part2A.pdf">
                     <div class="shelf-cover">
                         <div class="cover-inner proof-cover"><div class="j">Paper · Part 2A</div><div class="y">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 2A</div><div class="ti">From Shannon to Gibbs</div><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
+                    <div class="shelf-cap"><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
                 </a>
                 <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
                     <div class="shelf-cover draft">
                         <div class="cover-inner proof-cover"><div class="j">Paper · Part 2B</div><div class="y">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy</div></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 2B</div><div class="ti">What Can We Infer From Hashes?</div><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
+                    <div class="shelf-cap"><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
                 </a>
                 <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
                     <div class="shelf-cover draft">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information</div><div class="a">Steph Macurdy</div></div>
+                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information: Part 3</div><div class="a">Steph Macurdy</div></div>
                     </div>
-                    <div class="shelf-cap"><div class="meta">Paper · Part 3</div><div class="ti">The Economics of Information</div><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
+                    <div class="shelf-cap"><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
                 </a>
             </div>
         </div>
@@ -2470,7 +2472,7 @@
             <div>
                 <p class="overline animate">Course</p>
                 <h2 class="section-title animate animate-delay-1">The Study</h2>
-                <p class="section-subtitle animate animate-delay-2">Welcome to the most comprehensive educational resource on Thermoeconomics.</p>
+                <p class="section-subtitle animate animate-delay-2">The full resource: blockchains, cryptography, distributed architectures, and the thermoeconomic thesis.</p>
                 <div class="animate animate-delay-3" style="margin-top: 32px;">
                     <a href="/study.html#curriculum" class="btn btn-primary">Enter the Study →</a>
                 </div>
@@ -2729,20 +2731,27 @@
 
 
         // ---------- FIT THUMBNAIL TITLES ----------
+        // Shrink each title until it fits, then give every title in the same group the smallest size, so they match.
         (function () {
-            const fit = () => {
-                document.querySelectorAll('.tl-cover .y, .proof-cover .y, .thumb .t').forEach(el => {
-                    el.style.fontSize = '';
-                    let fs = parseFloat(getComputedStyle(el).fontSize);
-                    const box = el.closest('.thumb');
-                    const plain = box && !box.classList.contains('dark') && !box.classList.contains('green');
-                    const over = () => el.scrollWidth > el.clientWidth + 1 ||
-                        (el.classList.contains('y') && el.scrollHeight > el.clientHeight + 1) ||
-                        (plain && el.offsetTop + el.offsetHeight > box.clientHeight * 0.6);
-                    let guard = 40;
-                    while (over() && fs > 7 && guard--) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
-                });
+            const groups = ['.tl-cover .y', '.proof-cover .y', '.thumb .t'];
+            const fitOne = (el) => {
+                el.style.fontSize = '';
+                let fs = parseFloat(getComputedStyle(el).fontSize);
+                const box = el.closest('.thumb');
+                const plain = box && !box.classList.contains('dark') && !box.classList.contains('green');
+                const over = () => el.scrollWidth > el.clientWidth + 1 ||
+                    (el.classList.contains('y') && el.scrollHeight > el.clientHeight + 1) ||
+                    (plain && el.offsetTop + el.offsetHeight > box.clientHeight * 0.6);
+                let guard = 40;
+                while (over() && fs > 7 && guard--) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+                return fs;
             };
+            const fit = () => groups.forEach(sel => {
+                const els = Array.from(document.querySelectorAll(sel));
+                if (!els.length) return;
+                const min = Math.min(...els.map(fitOne));
+                els.forEach(el => { el.style.fontSize = min + 'px'; });
+            });
             fit();
             if (document.fonts) document.fonts.ready.then(fit);
             let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
