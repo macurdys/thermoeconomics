@@ -538,132 +538,67 @@
         }
 
         /* ============================================
-           HERO TRAILER
+           INTRO BUTTON + VIDEO MODAL
            ============================================ */
-        .hero-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-            gap: 56px;
-            align-items: center;
+        .intro-btn { font-family: var(--font-body); }
+
+        .intro-icon {
             position: relative;
-            z-index: 1;
-        }
-
-        .hero-layout .hero-content { max-width: none; }
-        .hero-layout .hero-subtitle { margin-bottom: 0; }
-
-        .trailer { animation: fadeUp 0.8s ease 0.35s both; }
-
-        .trailer-frame {
-            position: relative;
-            aspect-ratio: 16 / 9;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #070707;
-            border: 1px solid rgba(57,255,20,0.28);
-            box-shadow: 0 40px 80px rgba(0,0,0,0.28), 0 0 60px rgba(57,255,20,0.12);
-            background-image:
-                linear-gradient(rgba(57,255,20,0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(57,255,20,0.06) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-
-        .trailer-glow {
-            position: absolute;
-            left: 50%;
-            top: 45%;
-            width: 70%;
-            aspect-ratio: 1;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(57,255,20,0.28), rgba(57,255,20,0.06) 45%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .trailer-tag, .trailer-soon {
-            position: absolute;
-            top: 18px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            padding: 5px 10px;
-            border-radius: 4px;
-        }
-
-        .trailer-tag { left: 18px; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.2); }
-        .trailer-soon { right: 18px; color: var(--text-primary); background: var(--green); }
-
-        .trailer-play {
-            position: absolute;
-            left: 50%;
-            top: 45%;
-            width: 84px;
-            height: 84px;
-            transform: translate(-50%, -50%);
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
-            border: 2px solid var(--green);
-            background: rgba(10,10,10,0.6);
-            box-shadow: 0 0 40px rgba(57,255,20,0.35);
+            background: var(--text-primary);
+            flex-shrink: 0;
         }
 
-        .trailer-play::after {
+        .intro-icon::after {
             content: "";
-            position: absolute;
-            inset: -10px;
-            border-radius: 50%;
-            border: 1px solid rgba(57,255,20,0.45);
-            animation: trailerPulse 2.4s ease-out infinite;
-        }
-
-        .trailer-play span {
             position: absolute;
             left: 50%;
             top: 50%;
             transform: translate(-35%, -50%);
             border-style: solid;
-            border-width: 14px 0 14px 23px;
+            border-width: 5px 0 5px 8px;
             border-color: transparent transparent transparent var(--green);
         }
 
-        @keyframes trailerPulse {
-            0% { transform: scale(0.9); opacity: 1; }
-            100% { transform: scale(1.35); opacity: 0; }
+        .tmodal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .tmodal[hidden] { display: none; }
+        .tmodal-backdrop { position: absolute; inset: 0; background: rgba(5,5,5,0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadeIn 0.25s ease; }
+
+        .tmodal-box {
+            position: relative;
+            width: min(1100px, 100%);
+            aspect-ratio: 16 / 9;
+            max-height: calc(100vh - 48px);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(57,255,20,0.35);
+            box-shadow: 0 0 80px rgba(57,255,20,0.2);
+            animation: tmodalIn 0.3s ease;
         }
 
-        .trailer-cap { position: absolute; left: 22px; bottom: 30px; right: 22px; }
+        @keyframes tmodalIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 
-        .trailer-title {
-            font-family: var(--font-display);
-            font-size: clamp(18px, 2.2vw, 26px);
-            font-weight: 800;
+        .tmodal-player, .tmodal-player video, .tmodal-player iframe { width: 100%; height: 100%; display: block; border: 0; background: #000; }
+
+        .tmodal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(10,10,10,0.7);
             color: #fff;
-            line-height: 1.1;
+            font-size: 15px;
+            cursor: pointer;
         }
 
-        .trailer-title span { color: var(--green); }
-
-        .trailer-sub { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
-
-        .trailer-bar { position: absolute; left: 22px; right: 22px; bottom: 16px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.15); }
-        .trailer-bar i { display: block; width: 8%; height: 100%; border-radius: 2px; background: var(--green); }
-
-        @media (max-width: 900px) {
-            .hero-layout { grid-template-columns: 1fr; gap: 8px; }
-            .trailer { margin-bottom: 40px; }
-            .trailer-play { width: 64px; height: 64px; }
-            .trailer-play span { border-width: 11px 0 11px 18px; }
-        }
-
-        @media (max-width: 600px) {
-            .trailer-sub { display: none; }
-            .trailer-cap { bottom: 26px; }
-            .trailer-play { top: 42%; width: 54px; height: 54px; }
-            .trailer-play span { border-width: 9px 0 9px 15px; }
-            .trailer-tag, .trailer-soon { top: 12px; font-size: 9.5px; padding: 4px 8px; }
-            .trailer-tag { left: 12px; } .trailer-soon { right: 12px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) { .trailer-play::after { animation: none; } }
+        .tmodal-close:hover { border-color: var(--green); color: var(--green); }
 
         /* Foundations footnote, Proof shelf, Study promo */
         .tl-more { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
@@ -718,174 +653,7 @@
             .shelf.shelf-4 { grid-template-columns: none; grid-auto-columns: 150px; gap: 22px; }
         }
 
-        /* ---- Study demos ---- */
-        .course-section .study-promo { margin-bottom: 64px; }
-
-        .study-demos {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .demo-card {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-light);
-            border-radius: 14px;
-            background: var(--bg);
-            padding: 22px 22px 24px;
-            color: inherit;
-            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-        }
-
-        .demo-card:hover { border-color: var(--green); transform: translateY(-3px); box-shadow: 0 0 28px var(--green-glow); }
-
-        .demo-card.dark { background: #0A0A0A; border-color: #1c1c1c; color: #ddd; }
-
-        .demo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-
-        .demo-chip {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--green);
-            background: var(--text-primary);
-            padding: 3px 8px;
-            border-radius: 3px;
-        }
-
-        .demo-card.dark .demo-chip { border: 1px solid rgba(57,255,20,0.4); }
-
-        .demo-link { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
-        .demo-card.dark .demo-link { color: rgba(255,255,255,0.55); }
-        .demo-link:hover, .demo-card:hover .demo-link { color: var(--text-primary); }
-        .demo-card.dark .demo-link:hover { color: var(--green); }
-
-        .demo-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 14px; }
-        .demo-card.dark .demo-title { color: #fff; }
-
-        .demo-text { font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--text-muted); margin-top: 14px; }
-
-        /* architecture */
-        .demo-art.arch {
-            position: relative;
-            aspect-ratio: 16 / 10;
-            border: 1px solid var(--border-light);
-            border-radius: 10px;
-            background: #fff;
-            overflow: hidden;
-        }
-
-        .demo-art.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; background: #fff; }
-        .arch-fallback { width: 100%; height: 100%; }
-        .arch-fallback rect { fill: #fff; stroke: #0A0A0A; stroke-width: 1.2; }
-        .arch-fallback text { font: 500 9px var(--font-body); fill: #6B6B6B; }
-        .arch-fallback text.h { font: 700 10px var(--font-display); fill: #0A0A0A; }
-        .arch-fallback .newest rect { fill: rgba(57,255,20,0.12); stroke: #1FBF00; stroke-width: 1.6; animation: newBlock 3s ease-in-out infinite; }
-        .arch-fallback .link { stroke: #1FBF00; stroke-width: 2; fill: none; stroke-dasharray: 4 3; animation: dash 1.2s linear infinite; }
-        .arch-tree path { stroke: #9a9a9a; fill: none; stroke-width: 1; }
-        .arch-tree circle { fill: #1FBF00; }
-        .arch-tree rect { fill: #0A0A0A; stroke: none; }
-        .arch-utxo rect { fill: #FAFAFA; stroke: #cfcfcf; stroke-width: 1; }
-
-        @keyframes newBlock { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.35; } }
         @keyframes dash { to { stroke-dashoffset: -14; } }
-
-        /* hash */
-        .hash-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 4px 0 6px; }
-
-        .hash-in {
-            width: 100%;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 14px;
-            color: #fff;
-            background: #141414;
-            border: 1px solid #2a2a2a;
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .hash-in:focus { border-color: var(--green); }
-
-        .hash-out {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 13px;
-            line-height: 1.55;
-            letter-spacing: 0.5px;
-            word-break: break-all;
-            color: rgba(255,255,255,0.75);
-            background: #050505;
-            border: 1px solid #1f1f1f;
-            border-radius: 8px;
-            padding: 10px 12px;
-            min-height: 66px;
-        }
-
-        .hash-out span { transition: color 0.4s; }
-        .hash-out span.chg { color: var(--green); }
-        .hash-out span.zero { color: var(--green); font-weight: 700; }
-
-        .hash-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-
-        .hash-btn {
-            font-family: var(--font-body);
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-primary);
-            background: var(--green);
-            border: none;
-            border-radius: 6px;
-            padding: 9px 16px;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 0 20px rgba(57,255,20,0.25);
-        }
-
-        .hash-btn:disabled { opacity: 0.6; cursor: wait; }
-
-        .hash-stat { font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,0.55); }
-        .hash-stat b { color: var(--green); font-weight: 600; }
-
-        /* tetralemma */
-        .tetra { position: relative; aspect-ratio: 240 / 170; }
-        .tetra svg { width: 100%; height: 100%; }
-        .tetra-edge { fill: rgba(57,255,20,0.05); stroke: #0A0A0A; stroke-width: 1.4; }
-        .tetra-cross { stroke: #cfcfcf; stroke-width: 1; stroke-dasharray: 3 4; }
-        .tetra-core { fill: #0A0A0A; }
-        .tetra-core-t { font: 700 11px var(--font-display); fill: var(--green); }
-
-        .tetra-node {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            font-family: var(--font-body);
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text-primary);
-            background: #fff;
-            border: 1.5px solid var(--text-primary);
-            border-radius: 20px;
-            padding: 5px 10px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.25s, color 0.25s, box-shadow 0.25s;
-        }
-
-        .tetra-node.n0 { left: 50%; top: 8.2%; }
-        .tetra-node.n1 { left: 86%; top: 50%; }
-        .tetra-node.n2 { left: 50%; top: 91.8%; }
-        .tetra-node.n3 { left: 14%; top: 50%; }
-
-        .tetra-node.on { background: var(--text-primary); color: var(--green); box-shadow: 0 0 18px rgba(57,255,20,0.45); }
-
-        .demo-text b { color: var(--text-primary); font-weight: 600; }
-
-        @media (max-width: 1000px) {
-            .study-demos { grid-template-columns: 1fr; max-width: 520px; }
-        }
 
         /* ---- Study unit hover previews ---- */
         .study-units { overflow: visible; position: relative; }
@@ -2554,23 +2322,16 @@
         <div class="hero-glow-secondary"></div>
         <div class="hero-glow-diag"></div>
 
-        <div class="container hero-layout">
+        <div class="container">
             <div class="hero-content">
                 <p class="hero-overline">A New Science Is Emerging</p>
                 <h1 class="hero-title">Thermoeconomics<span class="dot">.</span></h1>
                 <p class="hero-subtitle">Where physics meets economics. A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
-            </div>
-            <div class="trailer" role="img" aria-label="Thermoeconomics video trailer, coming soon">
-                <div class="trailer-frame">
-                    <div class="trailer-glow"></div>
-                    <span class="trailer-tag">Trailer</span>
-                    <span class="trailer-soon">Coming Soon</span>
-                    <div class="trailer-play"><span></span></div>
-                    <div class="trailer-cap">
-                        <div class="trailer-title">Thermoeconomics<span>.</span></div>
-                        <div class="trailer-sub">Energy, information, and the physics of economic order</div>
-                    </div>
-                    <div class="trailer-bar"><i></i></div>
+                <div class="hero-ctas">
+                    <!-- INTRO VIDEO: set data-youtube="VIDEO_ID" to use YouTube, or leave it empty to play data-full (an .mp4) -->
+                    <button type="button" class="btn btn-primary intro-btn" id="trailerOpen" data-full="trailer.mp4" data-youtube="" aria-haspopup="dialog">
+                        <span class="intro-icon" aria-hidden="true"></span>Watch the intro
+                    </button>
                 </div>
             </div>
         </div>
@@ -2694,72 +2455,6 @@
                 <li><a href="/study.html#ergodicity-consensus"><b>06</b><span>Thermoeconomics<small>Lecture 1: Ergodicity &amp; Consensus</small></span></a><div class="unit-pop"><div class="pop-media vid"><img src="https://img.youtube.com/vi/04hgZYEnjQQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i></i></div><div class="pop-cap"><b>Lecture 1: Ergodicity &amp; Consensus.</b> Maximum entropy plus a rule becomes hierarchical sequencing.</div></div></li>
             </ol>
         </div>
-        <div class="container">
-            <div class="study-demos">
-
-                <!-- 1. Bitcoin architecture -->
-                <a class="demo-card animate" href="/study.html#architectures">
-                    <div class="demo-head"><span class="demo-chip">Lab · Unit 04</span><span class="demo-link">Open lab →</span></div>
-                    <div class="demo-title">Bitcoin's architecture</div>
-                    <div class="demo-art arch">
-                        <img src="Bitcoin.png" alt="Bitcoin UTXO architecture diagram from the UTXO Alliance Handbook" loading="lazy" onerror="this.remove()">
-                        <svg viewBox="0 0 320 200" class="arch-fallback" aria-hidden="true">
-                            <g class="arch-blocks">
-                                <g transform="translate(8,18)"><rect width="88" height="92" rx="6"/><text x="10" y="18" class="h">Block 1</text><text x="10" y="38">prev hash</text><text x="10" y="54">merkle root</text><text x="10" y="70">time · bits</text><text x="10" y="86">nonce</text></g>
-                                <g transform="translate(116,18)"><rect width="88" height="92" rx="6"/><text x="10" y="18" class="h">Block 2</text><text x="10" y="38">prev hash</text><text x="10" y="54">merkle root</text><text x="10" y="70">time · bits</text><text x="10" y="86">nonce</text></g>
-                                <g transform="translate(224,18)" class="newest"><rect width="88" height="92" rx="6"/><text x="10" y="18" class="h">Block 3</text><text x="10" y="38">prev hash</text><text x="10" y="54">merkle root</text><text x="10" y="70">time · bits</text><text x="10" y="86">nonce</text></g>
-                                <path d="M96 52 H116 M204 52 H224" class="link"/>
-                            </g>
-                            <g class="arch-tree" transform="translate(224,110)">
-                                <path d="M44 0 V14 M44 14 L22 30 M44 14 L66 30 M22 30 L12 46 M22 30 L32 46 M66 30 L56 46 M66 30 L76 46"/>
-                                <circle cx="44" cy="14" r="4"/><circle cx="22" cy="30" r="4"/><circle cx="66" cy="30" r="4"/>
-                                <rect x="6" y="46" width="12" height="10" rx="2"/><rect x="26" y="46" width="12" height="10" rx="2"/><rect x="50" y="46" width="12" height="10" rx="2"/><rect x="70" y="46" width="12" height="10" rx="2"/>
-                                <text x="-4" y="76">transactions · UTXOs</text>
-                            </g>
-                            <g class="arch-utxo" transform="translate(8,128)">
-                                <rect width="88" height="22" rx="4"/><text x="8" y="15">input → UTXO</text>
-                                <rect y="32" width="88" height="22" rx="4"/><text x="8" y="47">output · script</text>
-                            </g>
-                        </svg>
-                    </div>
-                    <p class="demo-text">Blocks chain by hash, transactions sit in a Merkle tree, and value lives in unspent outputs. Compare it with seven other UTXO designs in the lab.</p>
-                </a>
-
-                <!-- 2. Hash demo -->
-                <div class="demo-card dark animate animate-delay-1">
-                    <div class="demo-head"><span class="demo-chip">Try it · SHA-256</span><a class="demo-link" href="/study.html#tk-hash">Playground →</a></div>
-                    <div class="demo-title">Hash anything</div>
-                    <label class="hash-label" for="hashIn">Input</label>
-                    <input id="hashIn" class="hash-in" value="Energy becomes order." spellcheck="false" autocomplete="off">
-                    <div class="hash-label">SHA-256 digest</div>
-                    <div class="hash-out" id="hashOut">…</div>
-                    <div class="hash-row">
-                        <button class="hash-btn" id="hashMine">Mine it</button>
-                        <span class="hash-stat" id="hashStat">Change one letter and watch every digit move.</span>
-                    </div>
-                </div>
-
-                <!-- 3. Quai tetralemma -->
-                <div class="demo-card animate animate-delay-2" id="tetra">
-                    <div class="demo-head"><span class="demo-chip">Quai · Consensus</span><a class="demo-link" href="/study.html#poem">PoEM →</a></div>
-                    <div class="demo-title">The tetralemma</div>
-                    <div class="tetra">
-                        <svg viewBox="0 0 240 170" aria-hidden="true">
-                            <path d="M120 14 L220 85 L120 156 L20 85 Z" class="tetra-edge"/>
-                            <path d="M120 14 L120 156 M20 85 L220 85" class="tetra-cross"/>
-                            <circle cx="120" cy="85" r="22" class="tetra-core"/>
-                            <text x="120" y="89" text-anchor="middle" class="tetra-core-t">Quai</text>
-                        </svg>
-                        <button class="tetra-node n0" data-i="0">Decentralization</button>
-                        <button class="tetra-node n1" data-i="1">Security</button>
-                        <button class="tetra-node n2" data-i="2">Scalability</button>
-                        <button class="tetra-node n3" data-i="3">Stable money</button>
-                    </div>
-                    <p class="demo-text" id="tetraText">Most chains pick two or three of these. Quai's design aims at all four.</p>
-                </div>
-
-            </div>
-        </div>
     </section>
 
 
@@ -2837,6 +2532,15 @@
         </div>
     </section>
 
+
+    <!-- Intro video modal -->
+    <div class="tmodal" id="trailerModal" role="dialog" aria-modal="true" aria-label="Thermoeconomics intro video" hidden>
+        <div class="tmodal-backdrop" data-close></div>
+        <div class="tmodal-box">
+            <button type="button" class="tmodal-close" data-close aria-label="Close video">✕</button>
+            <div class="tmodal-player" id="trailerPlayer"></div>
+        </div>
+    </div>
 
     <!-- ============================================
          FOOTER
@@ -2955,72 +2659,32 @@
         });
 
 
-        // ---------- STUDY DEMOS ----------
+        // ---------- INTRO VIDEO ----------
         (function () {
-            // SHA-256 demo
-            const inp = document.getElementById('hashIn');
-            const out = document.getElementById('hashOut');
-            const stat = document.getElementById('hashStat');
-            const mine = document.getElementById('hashMine');
-            if (inp && out && window.crypto && crypto.subtle) {
-                const enc = new TextEncoder();
-                const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(t)))).map(b => b.toString(16).padStart(2, '0')).join('');
-                let prev = '';
-                const paint = (hex, zeros) => {
-                    out.innerHTML = hex.split('').map((c, i) => {
-                        const cls = i < zeros ? 'zero' : (prev && prev[i] !== c ? 'chg' : '');
-                        return `<span class="${cls}">${c}</span>`;
-                    }).join('');
-                    setTimeout(() => out.querySelectorAll('.chg').forEach(e => e.classList.remove('chg')), 500);
-                    prev = hex;
-                };
-                const update = async () => {
-                    const hex = await sha(inp.value);
-                    if (hex === prev) return;
-                    const changed = prev ? hex.split('').filter((c, i) => c !== prev[i]).length : 0;
-                    paint(hex, 0);
-                    if (changed) stat.innerHTML = `<b>${changed} of 64</b> hex digits changed.`;
-                };
-                inp.addEventListener('input', update);
-                mine.addEventListener('click', async () => {
-                    const base = inp.value.replace(/ · nonce \d+$/, '');
-                    const target = '000';
-                    mine.disabled = true; stat.textContent = 'Searching…';
-                    const t0 = performance.now();
-                    let n = 0, hex = '';
-                    while (true) {
-                        hex = await sha(base + ' · nonce ' + n);
-                        if (hex.startsWith(target)) break;
-                        n++;
-                        if (n % 400 === 0) { stat.textContent = `Searching… ${n.toLocaleString()} tries`; await new Promise(r => setTimeout(r)); }
-                    }
-                    inp.value = base + ' · nonce ' + n;
-                    paint(hex, target.length);
-                    stat.innerHTML = `<b>Found after ${(n + 1).toLocaleString()} tries</b> (${Math.round(performance.now() - t0)} ms). Twelve leading zero bits: expected 4,096.`;
-                    mine.disabled = false;
-                });
-                update();
-            } else if (out) {
-                out.textContent = 'Your browser blocks the hashing API here. Open the Playground to try it.';
-            }
-
-            // Tetralemma
-            const T = [
-                '<b>Decentralization.</b> Anyone can mine with commodity hardware, and every chain in the hierarchy is secured by open proof of work.',
-                '<b>Security.</b> Prime, Region, and Zone chains are merged-mined, so each block draws on the hashpower of the whole network.',
-                '<b>Scalability.</b> The network shards into a hierarchy of chains and adds more as demand grows, with PoEM choosing between forks.',
-                '<b>Stable money.</b> A second token, Qi, is issued against the work done, giving the network a unit of account tied to energy.'
-            ];
-            const box = document.getElementById('tetra');
-            if (box) {
-                const nodes = box.querySelectorAll('.tetra-node');
-                const txt = document.getElementById('tetraText');
-                let i = 0, timer;
-                const show = (k) => { nodes.forEach(n => n.classList.toggle('on', +n.dataset.i === k)); txt.innerHTML = T[k]; i = k; };
-                const cycle = () => { timer = setInterval(() => show((i + 1) % 4), 3200); };
-                nodes.forEach(n => n.addEventListener('click', () => { clearInterval(timer); show(+n.dataset.i); }));
-                show(0); cycle();
-            }
+            const btn = document.getElementById('trailerOpen');
+            const modal = document.getElementById('trailerModal');
+            const player = document.getElementById('trailerPlayer');
+            if (!btn || !modal) return;
+            let lastFocus = null;
+            const open = () => {
+                lastFocus = document.activeElement;
+                const yt = (btn.dataset.youtube || '').trim();
+                player.innerHTML = yt
+                    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Thermoeconomics intro"></iframe>`
+                    : `<video src="${btn.dataset.full}" controls autoplay playsinline></video>`;
+                modal.hidden = false;
+                document.body.style.overflow = 'hidden';
+                modal.querySelector('.tmodal-close').focus();
+            };
+            const close = () => {
+                modal.hidden = true;
+                player.innerHTML = '';
+                document.body.style.overflow = '';
+                if (lastFocus) lastFocus.focus();
+            };
+            btn.addEventListener('click', open);
+            modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
         })();
 
         // ---------- FOUNDATIONS TIMELINE ----------
