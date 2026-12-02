@@ -2256,6 +2256,7 @@
         .br-page .rule { width: 40px; height: 2px; background: #1FBF00; margin: 28px 0 32px; }
         .br-text { font-family: var(--font-serif); font-size: 19px; line-height: 1.8; color: #1f1d18; max-width: 660px; }
         .br-text p { margin-bottom: 1.1em; white-space: pre-line; }
+        .br-text strong { font-weight: 600; color: #0A0A0A; }
         .br-locked { font-size: 15.5px; line-height: 1.7; color: #6b6555; max-width: 520px; }
         .br-locked b { color: #0A0A0A; font-weight: 600; }
         .br-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 52px; padding-top: 22px; border-top: 1px solid #e3dac2; max-width: 660px; }
@@ -3065,7 +3066,17 @@
                 page.append(el('div', 'rule'));
                 if (c.text != null && c.text.trim()) {
                     const t = el('div', 'br-text');
-                    for (const para of c.text.trim().split(/\n\s*\n/)) t.append(el('p', '', para.trim()));
+                    for (const para of c.text.trim().split(/\n\s*\n/)) {
+                        const p = el('p');
+                        for (const bit of para.trim().split(/(\*\*\*[^*\n]+?\*\*\*|\*\*[^*\n]+?\*\*|\*[^*\s][^*\n]*?\*|_[^_\s][^_\n]*?_)/)) {
+                            if (!bit) continue;
+                            if (/^\*\*\*.+\*\*\*$/.test(bit)) { const b = el('strong'); b.append(el('em', '', bit.slice(3, -3))); p.append(b); }
+                            else if (/^\*\*.+\*\*$/.test(bit)) p.append(el('strong', '', bit.slice(2, -2)));
+                            else if (/^(\*.+\*|_.+_)$/.test(bit)) p.append(el('em', '', bit.slice(1, -1)));
+                            else p.append(document.createTextNode(bit));
+                        }
+                        t.append(p);
+                    }
                     page.append(t);
                 } else {
                     const p = el('p', 'br-locked');
