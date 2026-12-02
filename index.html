@@ -2219,6 +2219,59 @@
 
         .book-blurb strong { color: #fff; font-weight: 600; }
 
+        /* --- Book preview reader (reads book/preview.json, published by write.html) --- */
+        .book3d { cursor: pointer; }
+        .book3d:focus-visible { outline: 2px solid var(--green); outline-offset: 12px; }
+        button.book-chip { font-family: var(--font-body); background: transparent; cursor: pointer; }
+        .book-chip.read { color: var(--green); border-color: rgba(57,255,20,0.45); }
+        .book-chip.read:hover { border-color: var(--green); box-shadow: 0 0 20px var(--green-glow); }
+        .book-reader { margin-top: 72px; border: 1px solid rgba(57,255,20,0.25); border-radius: 14px; background: rgba(255,255,255,0.02); overflow: hidden; scroll-margin-top: 84px; animation: fadeUp 0.45s ease; }
+        .book-reader[hidden] { display: none; }
+        .br-head { position: relative; display: flex; align-items: center; gap: 28px; padding: 22px 76px 22px 26px; border-bottom: 1px solid var(--line-dark); flex-wrap: wrap; }
+        .br-kicker { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green); }
+        .br-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff; line-height: 1.15; margin-top: 4px; }
+        .br-title span { color: var(--green); }
+        .br-stats { margin-left: auto; width: min(340px, 100%); font-size: 13px; color: var(--on-dark-muted); }
+        .br-meter { height: 4px; border-radius: 2px; background: var(--line-dark); overflow: hidden; margin-bottom: 9px; }
+        .br-meter i { display: block; height: 100%; width: 0; background: var(--green); box-shadow: 0 0 12px rgba(57,255,20,0.6); transition: width 0.8s ease; }
+        .br-close { position: absolute; top: 50%; right: 22px; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #fff; font-size: 14px; cursor: pointer; }
+        .br-close:hover { border-color: var(--green); color: var(--green); }
+        .br-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; }
+        .br-toc { border-right: 1px solid var(--line-dark); padding: 10px 10px 24px; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; scrollbar-width: thin; }
+        .br-part { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--green); padding: 18px 12px 6px; }
+        .br-ch { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-radius: 7px; padding: 8px 12px; color: var(--on-dark-muted); font-family: var(--font-body); font-size: 14px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .br-ch:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        .br-ch.on { background: rgba(57,255,20,0.1); color: #fff; }
+        .br-ch .n { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.35); }
+        .br-ch.done .n { color: var(--green); }
+        .br-ch .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .br-ch.open .t { color: #fff; }
+        .br-ch .w { font-size: 11px; color: rgba(255,255,255,0.35); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .br-ch.open .w { color: var(--green); font-weight: 600; }
+        .br-page { background: var(--paper); color: #1a1a1a; padding: 56px clamp(24px, 6vw, 76px) 64px; min-height: 560px; }
+        .br-page .k { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--green); background: var(--ink); padding: 4px 10px; border-radius: 4px; }
+        .br-page .k em { font-style: normal; color: rgba(255,255,255,0.55); margin-left: 8px; }
+        .br-page h4 { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; line-height: 1.1; color: #0A0A0A; margin: 18px 0 12px; max-width: 660px; }
+        .br-page .beat { font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.5; color: #6b6555; max-width: 620px; }
+        .br-page .rule { width: 40px; height: 2px; background: #1FBF00; margin: 28px 0 32px; }
+        .br-text { font-family: var(--font-serif); font-size: 19px; line-height: 1.8; color: #1f1d18; max-width: 660px; }
+        .br-text p { margin-bottom: 1.1em; white-space: pre-line; }
+        .br-locked { font-size: 15.5px; line-height: 1.7; color: #6b6555; max-width: 520px; }
+        .br-locked b { color: #0A0A0A; font-weight: 600; }
+        .br-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 52px; padding-top: 22px; border-top: 1px solid #e3dac2; max-width: 660px; }
+        .br-nav button { font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1.5px solid #d9cfb6; background: transparent; color: #0A0A0A; cursor: pointer; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .br-nav button:hover { border-color: #0A0A0A; }
+        .br-nav button.next { background: #0A0A0A; color: var(--green); border-color: #0A0A0A; margin-left: auto; }
+        .br-empty { padding: 72px 28px; text-align: center; color: var(--on-dark-muted); font-size: 15px; line-height: 1.7; }
+        .br-empty b { display: block; font-family: var(--font-display); font-size: 20px; color: #fff; margin-bottom: 6px; }
+        @media (max-width: 860px) {
+            .br-body { grid-template-columns: 1fr; }
+            .br-toc { position: static; border-right: 0; border-bottom: 1px solid var(--line-dark); max-height: 300px; }
+            .br-stats { margin-left: 0; }
+            .br-close { top: 22px; transform: none; }
+            .br-page { padding-top: 40px; }
+        }
+
 
 
 
@@ -2645,7 +2698,7 @@
             <div class="book-hero">
                 <div class="book-stage animate">
                     <div class="book-float">
-                        <div class="book3d" aria-label="Book cover: Thermoeconomics by Steph Macurdy">
+                        <div class="book3d" id="bookOpen" role="button" tabindex="0" aria-controls="bookReader" aria-label="Open the book preview: Thermoeconomics by Steph Macurdy">
                             <div class="book-face book-back"></div>
                             <div class="book-pages"></div>
                             <div class="book-spine">
@@ -2699,8 +2752,27 @@
                     <div class="book-status animate animate-delay-4">
                         <!-- TODO: replace href with the live preorder URL -->
                         <a href="#book" class="book-chip live">Preorder now</a>
+                        <button type="button" class="book-chip read" id="bookPreviewBtn" aria-controls="bookReader">Read the preview</button>
                         <span class="book-chip">Expected June 2027</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- Book preview. The writing app (write.html) publishes book/preview.json to this site's GitHub repo.
+                 If the site is not deployed from that repo, point data-src at the raw file instead, e.g.
+                 https://raw.githubusercontent.com/OWNER/REPO/main/book/preview.json -->
+            <div class="book-reader" id="bookReader" data-src="book/preview.json" hidden>
+                <div class="br-head">
+                    <div>
+                        <p class="br-kicker">Preview · Work in progress</p>
+                        <h3 class="br-title" id="brTitle">Thermoeconomics<span>.</span></h3>
+                    </div>
+                    <div class="br-stats"><div class="br-meter"><i id="brMeter"></i></div><span id="brStats">Loading the manuscript…</span></div>
+                    <button type="button" class="br-close" id="brClose" aria-label="Close the preview">✕</button>
+                </div>
+                <div class="br-body" id="brBody">
+                    <nav class="br-toc" id="brToc" aria-label="Chapters"></nav>
+                    <article class="br-page" id="brPage" aria-live="polite"></article>
                 </div>
             </div>
 
@@ -2950,6 +3022,102 @@
                 g.innerHTML = out;
             }
 
+        })();
+
+
+        // ---------- BOOK PREVIEW: loads book/preview.json, refreshes every minute while open ----------
+        (function () {
+            const box = document.getElementById('bookReader');
+            if (!box) return;
+            const src = box.dataset.src;
+            const toc = document.getElementById('brToc'), page = document.getElementById('brPage'), body = document.getElementById('brBody');
+            const ST = ['Idea', 'Drafting', 'Done'];
+            let data = null, cur = 0, timer = null, sig = '';
+            const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+            const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
+            const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return !isFinite(m) ? '' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+            const chs = () => data.outline.filter(x => x.k === 'c');
+
+            function stats() {
+                const c = chs(), drafting = c.filter(x => x.st === 1).length;
+                document.getElementById('brStats').textContent = (data.words || 0).toLocaleString('en-US') + ' words · ' + (data.done || 0) + ' of ' + c.length + ' chapters done' + (data.updated ? ' · updated ' + ago(data.updated) : '');
+                document.getElementById('brMeter').style.width = (c.length ? ((data.done || 0) + drafting * 0.5) / c.length * 100 : 0) + '%';
+            }
+            function renderToc() {
+                toc.textContent = '';
+                for (const it of data.outline) {
+                    if (it.k === 'p') { toc.append(el('div', 'br-part', it.title)); continue; }
+                    const b = el('button', 'br-ch' + (it.text != null ? ' open' : '') + (it.st === 2 ? ' done' : '') + (it.n === cur ? ' on' : ''));
+                    b.type = 'button'; b.dataset.n = it.n;
+                    b.append(el('span', 'n', String(it.n).padStart(2, '0')), el('span', 't', it.title), el('span', 'w', it.text != null ? 'Read' : it.words ? fmt(it.words) : ST[it.st || 0]));
+                    b.addEventListener('click', () => show(it.n, true));
+                    toc.append(b);
+                }
+            }
+            function show(n, jump) {
+                const list = chs(), i = list.findIndex(x => x.n === n), c = list[i];
+                if (!c) return;
+                cur = n;
+                toc.querySelectorAll('.br-ch').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
+                page.textContent = '';
+                const k = el('span', 'k', 'Chapter ' + n); k.append(el('em', '', ST[c.st || 0])); page.append(k, el('h4', '', c.title));
+                if (c.beat) page.append(el('p', 'beat', c.beat));
+                page.append(el('div', 'rule'));
+                if (c.text != null && c.text.trim()) {
+                    const t = el('div', 'br-text');
+                    for (const para of c.text.trim().split(/\n\s*\n/)) t.append(el('p', '', para.trim()));
+                    page.append(t);
+                } else {
+                    const p = el('p', 'br-locked');
+                    p.append(el('b', '', c.text != null ? 'This chapter is open, but nothing is written yet. ' : 'Still being written. '),
+                        document.createTextNode(c.words ? c.words.toLocaleString('en-US') + ' words so far. ' + (c.text == null ? 'It will appear here when it’s ready to share.' : '') : 'Check back soon.'));
+                    page.append(p);
+                }
+                const nav = el('div', 'br-nav'), prev = list[i - 1], next = list[i + 1];
+                if (prev) { const b = el('button', '', '← ' + prev.title); b.type = 'button'; b.onclick = () => show(prev.n, true); nav.append(b); }
+                if (next) { const b = el('button', 'next', next.title + ' →'); b.type = 'button'; b.onclick = () => show(next.n, true); nav.append(b); }
+                page.append(nav);
+                if (jump && body.getBoundingClientRect().top < 0) body.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            function empty() {
+                body.textContent = '';
+                const e = el('div', 'br-empty'); e.append(el('b', '', 'The manuscript preview is on its way.'), document.createTextNode('Chapters will appear here as they’re written.'));
+                body.append(e); document.getElementById('brStats').textContent = 'Not published yet';
+            }
+            async function load() {
+                try {
+                    const r = await fetch(src + (src.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+                    if (!r.ok) throw 0;
+                    const d = await r.json();
+                    if (!d || !Array.isArray(d.outline) || !d.outline.some(x => x.k === 'c')) throw 0;
+                    if (!toc.isConnected) { body.textContent = ''; body.append(toc, page); }
+                    const s = JSON.stringify(d);
+                    if (s === sig) { stats(); return; }
+                    sig = s; data = d; stats(); renderToc();
+                    const list = chs();
+                    if (!list.some(x => x.n === cur)) cur = (list.find(x => x.text != null && x.text.trim()) || list[0]).n;
+                    show(cur, false);
+                } catch (e) { if (!data) empty(); }
+            }
+            function open() {
+                if (box.hidden) { box.hidden = false; load(); clearInterval(timer); timer = setInterval(load, 60000); }
+                box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (location.hash !== '#book-preview') history.replaceState(null, '', '#book-preview');
+            }
+            function close() {
+                box.hidden = true; clearInterval(timer);
+                if (location.hash === '#book-preview') history.replaceState(null, '', '#book');
+                document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            const book = document.getElementById('bookOpen');
+            if (book) {
+                book.addEventListener('click', open);
+                book.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            }
+            document.getElementById('bookPreviewBtn')?.addEventListener('click', open);
+            document.getElementById('brClose').addEventListener('click', close);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden && !box.hidden) load(); });
+            if (location.hash === '#book-preview') setTimeout(open, 300);
         })();
 
         // Auto-display first chain (Bitcoin) on load so users know tags are clickable
