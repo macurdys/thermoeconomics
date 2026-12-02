@@ -78,6 +78,20 @@ body.no-side .side,body.focus .side{display:none}
 .pubst.busy::before{animation:pulse 1s ease-in-out infinite}
 .pubst.err::before{background:#e5484d;box-shadow:none}
 .pubst[hidden]{display:none}
+.vlist{max-height:min(46vh,420px);overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0 4px}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.vrow:first-child{border-top:0}
+.vrow .vn{flex:1;min-width:180px}
+.vrow .vn b{display:block;font-weight:500;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrow .vn small{display:block;font-size:12px;color:var(--mute)}
+.vrow .tag{font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g);background:#0A0A0A;padding:2px 7px;border-radius:3px;margin-right:6px}
+.vrow button{border:1.5px solid var(--line);background:none;border-radius:6px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.vrow button:hover{border-color:var(--gd)}
+.vrow button.pri{background:var(--g);color:#0A0A0A;border-color:transparent}
+.vempty{padding:18px 14px;font-size:13.5px;color:var(--mute)}
+.vfolder{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:12px}
+.vfolder code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px}
+dialog h3{font:700 15px var(--disp);margin:18px 0 4px;color:var(--ink)}
 @keyframes pulse{50%{opacity:.25}}
 .pill{border:0;background:var(--g);color:#0A0A0A;border-radius:5px;padding:8px 16px;font-size:13px;font-weight:600;flex:none;transition:box-shadow .2s,transform .2s}
 .pill:hover{box-shadow:0 0 20px var(--glow);transform:translateY(-1px)}
@@ -202,6 +216,7 @@ body.scrim-on .scrim{display:block}
       <button class="ib" id="tSide" title="Outline (⌘\)" aria-label="Show or hide the outline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg><span class="lbl">Outline</span></button>
       <button class="ib" id="tFocus" title="Focus mode (⌘.)" aria-label="Focus mode"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <span class="grow"></span>
+      <button class="pubst" id="vaultState" hidden></button>
       <button class="pubst" id="pubState" hidden></button>
       <span class="save" id="saveState" aria-live="polite"></span>
       <button class="pill" id="tClaude" title="Claude (⌘J on a word)">Claude</button>
@@ -209,6 +224,7 @@ body.scrim-on .scrim{display:block}
       <div class="menu" id="menu" hidden role="menu">
         <button id="mOutline">Edit outline as text</button>
         <button id="mPub">Website preview…</button>
+        <button id="mVault">Obsidian…</button>
         <hr>
         <button id="mExport">Export manuscript (.md)</button>
         <button id="mCopy">Copy manuscript</button>
@@ -296,6 +312,15 @@ body.scrim-on .scrim{display:block}
   <div class="pubmsg" id="pubMsg" role="status"></div>
   <div class="dlg-ft"><button class="btn" id="pOff">Disconnect</button><span class="grow"></span><button class="btn" id="pClose">Close</button><button class="btn pri" id="pSave">Save and publish now</button></div>
 </dialog>
+<dialog id="dlgVault">
+  <h2>Obsidian</h2>
+  <p>Your chapters are copied into a folder in your Obsidian vault as you write: one note per chapter, plus <b>_Outline</b> and <b>_Book notes</b>. It only goes one way. Anything you add or change in Obsidian waits below until you bring it in.</p>
+  <div class="vfolder" id="vFolder"></div>
+  <h3>Bring in from Obsidian</h3>
+  <div class="vlist" id="vList"></div>
+  <input type="file" id="vPick" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden>
+  <div class="dlg-ft"><button class="btn" id="vAny">Choose notes from anywhere…</button><span class="grow"></span><button class="btn" id="vClose">Close</button></div>
+</dialog>
 <dialog id="dlgAsk" style="width:min(440px,92vw)">
   <h2 id="askT"></h2><p id="askB"></p>
   <div class="dlg-ft"><button class="btn" id="askNo">Cancel</button><button class="btn danger" id="askYes"></button></div>
@@ -337,9 +362,9 @@ async function writeFile(){fileT=null;if(!fh)return;if(fileBusy){schedFile();ret
   catch(e){toast('Lost access to '+fh.name+' — choose “Save to a file” again.');fh=null}
   fileBusy=false;updSave()}
 let tB=null;const tC={};
-function saveBook(){schedPub();book.t=Date.now();if(!LS.set('book',book))toast('This browser is out of space — download a backup.');dirty.add('book');clearTimeout(tB);tB=setTimeout(flushBook,800);updSave()}
+function saveBook(){schedPub();schedVault();book.t=Date.now();if(!LS.set('book',book))toast('This browser is out of space — download a backup.');dirty.add('book');clearTimeout(tB);tB=setTimeout(flushBook,800);updSave()}
 function flushBook(){clearTimeout(tB);if(!dirty.has('book'))return;dirty.delete('book');schedFile();updSave()}
-function saveCh(id){schedPub();texts[id].t=Date.now();dirty.add(id);clearTimeout(tC[id]);tC[id]=setTimeout(()=>flushCh(id),700);updSave()}
+function saveCh(id){schedPub();schedVault();texts[id].t=Date.now();dirty.add(id);clearTimeout(tC[id]);tC[id]=setTimeout(()=>flushCh(id),700);updSave()}
 function flushCh(id){clearTimeout(tC[id]);if(!dirty.has(id))return;dirty.delete(id);const x=texts[id];if(!x)return;if(!LS.set('ch:'+id,x))toast('This browser is out of space — download a backup.');schedFile();updSave()}
 function flushAll(){flushBook();for(const id of[...dirty])flushCh(id)}
 addEventListener('visibilitychange',()=>{if(document.hidden)flushAll()});addEventListener('pagehide',flushAll);
@@ -608,6 +633,87 @@ $('#pSave').onclick=async()=>{const v=id=>$(id).value.trim();let owner=v('#pOwne
   pubMsg(ok?'Published to '+p.owner+'/'+p.repo+' › '+p.path+'. Your site picks it up on its next deploy.':pubErr,ok?'ok':'err')};
 $('#chPub').addEventListener('change',e=>{cur().pub=e.target.checked;saveBook();renderOutline();
   toast(e.target.checked?(pub?'This chapter will be readable in the website preview.':'Marked for the preview. Connect your site in ⋯ › Website preview.'):'This chapter is private again. It leaves the preview at the next update.')});
+
+/* ---------- Obsidian: mirror chapters into a vault folder; bring notes back only on request ---------- */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('quire',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
+  return{get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',s=>s.put(v,k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+let vault=null,vaultOK=false,vT=null,vBusy=false,vErr='',vMap=LS.get('vmap')||{};const vConf=new Set();
+const yq=v=>JSON.stringify(String(v));
+const vName=(c,n)=>String(n).padStart(2,'0')+' '+((c.title||'Untitled chapter').replace(/[\\/:*?"<>|#^\[\]]/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Untitled chapter')+'.md';
+function chapterMd(c,n,part){return['---','quire_id: '+c.id,'book: '+yq(book.title||'Untitled book'),'part: '+yq(part||''),'chapter: '+n,'status: '+ST[c.st||0].toLowerCase(),...(c.beat?['purpose: '+yq(c.beat)]:[]),'words: '+(counts[c.id]||0),'---',''].join('\n')+(texts[c.id]?.text||'')+'\n'}
+function outlineMd(){let n=0,s='# '+(book.title||'Untitled book')+'\n\n*Kept up to date by write.html. Edits here are overwritten.*\n';
+  for(const it of book.outline){if(it.k==='p'){s+='\n## '+it.title+'\n\n';continue}n++;s+='- [['+vName(it,n).slice(0,-3)+'|'+(it.title||'Untitled chapter')+']] · '+ST[it.st||0]+' · '+(counts[it.id]||0)+' words'+(it.beat?' — '+it.beat:'')+'\n'}return s}
+function notesMd(){let n=0,s='# Book notes\n\n*Kept up to date by write.html. Edits here are overwritten.*\n\n'+(book.notes||'').trim()+'\n';
+  for(const it of book.outline){if(it.k!=='c')continue;n++;if((it.notes||'').trim())s+='\n## [['+vName(it,n).slice(0,-3)+'|'+(it.title||'Untitled chapter')+']]\n\n'+it.notes.trim()+'\n'}return s}
+const fmBody=t=>{t=t.replace(/^﻿/,'');if(t.startsWith('---')){const i=t.indexOf('\n---',3);if(i>0)return t.slice(t.indexOf('\n',i+1)+1||t.length)}return t};
+const fmId=t=>(t.match(/^---[\s\S]*?\nquire_id:\s*([A-Za-z0-9]+)/)||[])[1]||'';
+async function vGet(name){try{return await vault.getFileHandle(name)}catch(e){return null}}
+async function vWrite(key,name,body){const h=await vault.getFileHandle(name,{create:true}),w=await h.createWritable();await w.write(body);await w.close();vMap[key]={name,sig:fnv(body),at:(await h.getFile()).lastModified}}
+async function vEdited(m){const h=m&&await vGet(m.name);if(!h)return false;const f=await h.getFile();return f.lastModified>m.at&&fnv(await f.text())!==m.sig}
+function schedVault(){if(!vault||!vaultOK)return;clearTimeout(vT);vT=setTimeout(syncVault,2500)}
+async function syncVault(){
+  if(!vault||!vaultOK)return;if(vBusy){schedVault();return}vBusy=true;clearTimeout(vT);vT=null;updVault();
+  try{let n=0,part='';const seen=new Set(['_outline','_notes']);
+    for(const it of book.outline){
+      if(it.k==='p'){part=it.title;continue}n++;seen.add(it.id);
+      const name=vName(it,n),body=chapterMd(it,n,part),m=vMap[it.id];
+      if(m){if(await vEdited(m)){vConf.add(it.id);continue}}
+      else{const h=await vGet(name);if(h){const t=await(await h.getFile()).text();if(fmId(t)!==it.id&&t.trim()){vConf.add(it.id);continue}}}
+      vConf.delete(it.id);
+      if(m&&m.sig===fnv(body)&&m.name===name)continue;
+      if(m&&m.name!==name)try{await vault.removeEntry(m.name)}catch(e){}
+      await vWrite(it.id,name,body)}
+    for(const id of Object.keys(vMap))if(!seen.has(id)){if(!await vEdited(vMap[id]))try{await vault.removeEntry(vMap[id].name)}catch(e){}delete vMap[id];vConf.delete(id)}
+    for(const[k,name,body]of[['_outline','_Outline.md',outlineMd()],['_notes','_Book notes.md',notesMd()]])if(vMap[k]?.sig!==fnv(body))await vWrite(k,name,body);
+    LS.set('vmap',vMap);vErr=''}
+  catch(e){if(e&&e.name==='NotAllowedError')vaultOK=false;else vErr='Couldn’t write to the Obsidian folder.'}
+  vBusy=false;updVault()}
+function updVault(){const b=$('#vaultState');if(!vault){b.hidden=true;return}b.hidden=false;
+  b.className='pubst'+(!vaultOK||vErr?' err':vBusy||vT?' wait':vConf.size?' wait':'');
+  b.textContent=!vaultOK?'Obsidian: reconnect':vErr?'Obsidian not updated':vConf.size?'Obsidian: '+vConf.size+' to review':vBusy||vT?'Obsidian syncing…':'Obsidian synced';
+  b.title=!vaultOK?'Click to let write.html use your Obsidian folder again.':vErr||'Your chapters are mirrored into '+vault.name+'. Click to bring notes in.'}
+async function vConnect(){
+  if(!window.showDirectoryPicker){toast('Syncing with Obsidian needs Chrome or Edge.');return false}
+  let h;try{h=await showDirectoryPicker({id:'quire-obsidian',mode:'readwrite'})}catch(e){return false}
+  if(!vault||!(await vault.isSameEntry(h))){vMap={};LS.set('vmap',vMap)}
+  vault=h;vaultOK=true;vConf.clear();try{await idb.set('vault',h)}catch(e){}await syncVault();toast('Your book is now mirrored into “'+h.name+'”.');return true}
+async function vReconnect(){if(!vault)return vConnect();try{vaultOK=(await vault.requestPermission({mode:'readwrite'}))==='granted'}catch(e){vaultOK=false}updVault();if(vaultOK)await syncVault();return vaultOK}
+function chapterAfterCur(title,text){const c={id:uid(),k:'c',title,beat:'',st:0,notes:''};insertAfterCur(c);texts[c.id]={text,t:0};counts[c.id]=wc(text);saveCh(c.id);flushCh(c.id);saveBook();return c}
+const baseName=n=>n.replace(/\.(md|markdown|txt)$/i,'').replace(/^\d+\s+/,'').trim()||'Untitled chapter';
+function vRow(list,title,sub,tag,acts){const r=el('div','vrow'),n=el('div','vn'),b=el('b');if(tag)b.append(el('span','tag',tag));b.append(document.createTextNode(title));n.append(b,el('small','',sub));r.append(n);
+  for(const[label,fn,pri]of acts){const x=el('button',pri?'pri':'',label);x.type='button';x.onclick=async()=>{x.disabled=true;await fn();renderVault()};r.append(x)}list.append(r)}
+function importActions(name,getText,stamp){const done=()=>{if(stamp){const m=LS.get('vimp')||{};m[name]=stamp;LS.set('vimp',m)}};return[
+  ['New chapter',async()=>{const c=chapterAfterCur(baseName(name),fmBody(await getText()).trim());openChapter(c.id,true);done();toast('Added “'+c.title+'” as a chapter.')},true],
+  ['Add to this chapter’s notes',async()=>{const c=cur();c.notes=(c.notes?c.notes.replace(/\s*$/,'')+'\n\n':'')+'From Obsidian — '+baseName(name)+'\n'+fmBody(await getText()).trim();saveBook();renderNotes();done();toast('Added to the notes for “'+(c.title||'this chapter')+'”.')}]]}
+async function renderVault(){
+  const f=$('#vFolder'),list=$('#vList');f.textContent='';list.textContent='';
+  if(!vault){f.append(el('span','','Not connected. Pick or create an empty folder inside your Obsidian vault, such as Book.'));const b=el('button','btn pri','Choose folder…');b.onclick=async()=>{if(await vConnect())renderVault()};f.append(b);list.append(el('div','vempty','Connect a folder first. You can still bring in notes from anywhere with the button below.'));return}
+  f.append(el('span','','Mirroring into'),el('code','',vault.name));
+  if(!vaultOK){const b=el('button','btn pri','Reconnect');b.onclick=async()=>{await vReconnect();renderVault()};f.append(b)}
+  const ch=el('button','btn','Change folder');ch.onclick=async()=>{if(await vConnect())renderVault()};const off=el('button','btn','Stop syncing');
+  off.onclick=async()=>{vault=null;vaultOK=false;vMap={};LS.set('vmap',vMap);vConf.clear();try{await idb.del('vault')}catch(e){}updVault();renderVault();toast('Stopped syncing. Your notes in Obsidian stay where they are.')};f.append(ch,off);
+  if(!vaultOK){list.append(el('div','vempty','Reconnect to see notes waiting in the folder.'));return}
+  let n=0;
+  for(const it of book.outline){if(it.k!=='c')continue;n++;if(!vConf.has(it.id))continue;const c=it,name=vMap[c.id]?.name||vName(c,n);
+    vRow(list,c.title||'Untitled chapter','Changed in Obsidian. Which version should the book keep?','Edited',[
+      ['Use Obsidian version',async()=>{const h=await vGet(name);if(!h)return;const fl=await h.getFile();texts[c.id].text=fmBody(await fl.text()).replace(/\n$/,'');counts[c.id]=wc(texts[c.id].text);saveCh(c.id);flushCh(c.id);
+        vMap[c.id]={name,sig:'',at:fl.lastModified};vConf.delete(c.id);if(c.id===book.cur)openChapter(c.id);await syncVault();toast('Took the Obsidian version of “'+(c.title||'chapter')+'”.')},true],
+      ['Keep write.html version',async()=>{const h=await vGet(name);vMap[c.id]={name,sig:'',at:h?(await h.getFile()).lastModified:0};vConf.delete(c.id);await syncVault()}]])}
+  const ours=new Set(Object.values(vMap).map(m=>m.name)),files=[];
+  try{for await(const[nm,h]of vault.entries())if(h.kind==='file'&&/\.(md|markdown)$/i.test(nm)&&!ours.has(nm)&&!nm.startsWith('_'))files.push([nm,h])}catch(e){}
+  files.sort((a,b)=>a[0].localeCompare(b[0]));
+  const imp=LS.get('vimp')||{};for(const[nm,h]of files){const fl=await h.getFile();if(imp[nm]===fl.lastModified||fmId(await fl.text()))continue;
+    vRow(list,baseName(nm),'New note in '+vault.name+' · '+wc(fmBody(await fl.text()))+' words','New',importActions(nm,async()=>(await h.getFile()).text(),fl.lastModified))}
+  if(!list.childElementCount)list.append(el('div','vempty','Nothing waiting. Add a note to “'+vault.name+'” in Obsidian and it will show up here.'))}
+async function openVault(){closeMenu();$('#dlgVault').showModal();await renderVault()}
+$('#mVault').onclick=openVault;$('#vClose').onclick=()=>$('#dlgVault').close();
+$('#vaultState').onclick=async()=>{if(vault&&!vaultOK&&!(await vReconnect()))return;openVault()};
+$('#vAny').onclick=()=>$('#vPick').click();
+$('#vPick').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const list=$('#vList');list.textContent='';
+  for(const f of fs){const t=await f.text();vRow(list,baseName(f.name),'Picked from your computer · '+wc(fmBody(t))+' words','Pick',importActions(f.name,async()=>t))}});
+(async()=>{try{const h=await idb.get('vault');if(!h)return;vault=h;vaultOK=(await h.queryPermission({mode:'readwrite'}))==='granted';updVault();if(vaultOK)syncVault()}catch(e){}})();
+addEventListener('focus',()=>{if(vault&&vaultOK)schedVault()});
 
 /* ---------- dialogs & toast ---------- */
 function confirmBox(t,b,ok){return new Promise(res=>{const d=$('#dlgAsk');$('#askT').textContent=t;$('#askB').textContent=b;$('#askYes').textContent=ok;
