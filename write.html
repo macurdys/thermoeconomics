@@ -246,7 +246,7 @@ body.scrim-on .scrim{display:block}
         <input id="chTitle" class="ch-title" placeholder="Chapter title" aria-label="Chapter title" autocomplete="off">
         <textarea id="chBeat" class="ch-beat" rows="1" placeholder="What does this chapter do? One line to steer by." aria-label="Chapter purpose"></textarea>
         <div class="rule"></div>
-        <textarea id="ed" class="ed" placeholder="Begin anywhere. Don’t fix — just keep going." aria-label="Chapter text" spellcheck="true"></textarea>
+        <textarea id="ed" class="ed" placeholder="Begin anywhere. Don’t fix — just keep going.  (⌘B bold · ⌘I italic)" aria-label="Chapter text" spellcheck="true"></textarea>
       </article>
     </div>
 
@@ -464,10 +464,20 @@ for(const b of document.querySelectorAll('.tab'))b.onclick=()=>setTab(b.dataset.
 $('#exitF').onclick=()=>{body.classList.remove('focus');ed.focus()};$('#tFocus').onclick=()=>{body.classList.toggle('focus');ed.focus()};
 addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
   if(m&&k==='.'){e.preventDefault();body.classList.toggle('focus');ed.focus()}
+  else if(m&&(k==='b'||k==='i')&&document.activeElement===ed){e.preventDefault();wrapMark(k==='b'?'**':'*')}
   else if(m&&k==='j'){e.preventDefault();if(document.activeElement===ed)captureSel();toggleAI(true);setTab('claude');run('syn')}
   else if(m&&k==='\\'){e.preventDefault();toggleSide()}
   else if(m&&k==='s'){e.preventDefault();flushAll()}
   else if(e.key==='Escape'){if(!$('#menu').hidden)closeMenu();else if(body.classList.contains('focus'))body.classList.remove('focus')}});
+
+function wrapMark(mk){let s=ed.selectionStart,e=ed.selectionEnd;const v=ed.value;
+  if(s===e){while(s>0&&WORD.test(v[s-1]))s--;while(e<v.length&&WORD.test(v[e]))e++;if(s===e)return}
+  while(s<e&&/\s/.test(v[s]))s++;while(e>s&&/\s/.test(v[e-1]))e--;
+  const t=v.slice(s,e),L=mk.length,inside=t.startsWith(mk)&&t.endsWith(mk)&&t.length>2*L&&(mk!=='*'||!t.startsWith('**')||t.startsWith('***')),around=v.slice(s-L,s)===mk&&v.slice(e,e+L)===mk&&(mk!=='*'||(v[s-L-1]!=='*'||v.slice(s-3,s)==='***')&&(v[e+1]!=='*'||v.slice(e,e+3)==='***'));
+  let a,z,r;if(inside){a=s;z=e;r=t.slice(L,-L)}else if(around){a=s-L;z=e+L;r=t}else{a=s;z=e;r=mk+t+mk}
+  ed.focus();ed.setSelectionRange(a,z);let ok=false;try{ok=document.execCommand('insertText',false,r)}catch(_){}
+  if(!ok){ed.setRangeText(r,a,z,'end');ed.dispatchEvent(new Event('input'))}
+  const st=inside||around?a:a+L;ed.setSelectionRange(st,st+(inside||around?r.length:t.length))}
 
 /* ---------- notes ---------- */
 let notesScope='ch';
