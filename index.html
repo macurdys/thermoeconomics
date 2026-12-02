@@ -999,6 +999,12 @@
         .tl-cap .ti { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; line-height: 1.25; color: var(--text-primary); margin: 5px 0 6px; }
         .tl-cap .de { font-size: 13px; font-weight: 400; line-height: 1.55; color: var(--text-secondary); }
         .tl-item:hover .tl-cap .de { color: var(--text-primary); }
+        /* descriptions read in one wide strip under the timeline instead of a tall column under each paper */
+        .tl-cap .de { display: none; }
+        .tl-detail { min-height: calc(4.8em + 24px); margin: 2px 0 18px; padding: 12px 0 12px 18px; border-left: 2px solid var(--green); font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--text-muted); max-width: 860px; transition: opacity 0.25s ease; }
+        .tl-detail b { font-family: var(--font-display); font-weight: 700; color: var(--text-primary); margin-right: 6px; }
+        .tl-detail.on { color: var(--text-secondary); }
+        @media (hover: none) { .tl-cap .de { display: block; } .tl-detail { display: none; } }
 
         /* spotlight: hovering one paper fades the others */
         .tl-cap, .tl-cover { transition: opacity 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease; }
@@ -2553,45 +2559,46 @@
                     <a class="tl-item f" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Bell System Technical Journal</div><div class="y">A Mathematical Theory of Communication</div><div class="a">Claude Shannon</div></div>
                         <div class="tl-tick"><b></b><span>1948</span></div>
-                        <div class="tl-cap"><div class="de">Shannon defines information as a measurable reduction in uncertainty. He introduces the bit, the entropy of a source, and channel capacity, and proves that messages can cross a noisy channel reliably at any rate below that capacity.</div></div>
+                        <div class="tl-cap"><div class="ti">Information is measurable</div><div class="de">Shannon defines information as a measurable reduction in uncertainty. He introduces the bit, the entropy of a source, and channel capacity, and proves that messages can cross a noisy channel reliably at any rate below that capacity.</div></div>
                     </a>
                     <a class="tl-item f" href="https://bayes.wustl.edu/etj/articles/theory.1.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Physical Review</div><div class="y">Information Theory and Statistical Mechanics</div><div class="a">E. T. Jaynes</div></div>
                         <div class="tl-tick"><b></b><span>1957</span></div>
-                        <div class="tl-cap"><div class="de">Jaynes recasts statistical mechanics as inference. Given only what is known, such as an average energy, the least-biased distribution is the one with maximum entropy, and the familiar Gibbs ensembles follow from that single rule.</div></div>
+                        <div class="tl-cap"><div class="ti">Physics as inference</div><div class="de">Jaynes recasts statistical mechanics as inference. Given only what is known, such as an average energy, the least-biased distribution is the one with maximum entropy, and the familiar Gibbs ensembles follow from that single rule.</div></div>
                     </a>
                     <a class="tl-item f" href="https://worrydream.com/refs/Landauer_1961_-_Irreversibility_and_Heat_Generation_in_the_Computing_Process.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Irreversibility and Heat Generation in the Computing Process</div><div class="a">Rolf Landauer</div></div>
                         <div class="tl-tick"><b></b><span>1961</span></div>
-                        <div class="tl-cap"><div class="de">Landauer argues that logically irreversible operations, such as erasing a bit, must dissipate at least kT ln 2 of heat. Computation is physical, and forgetting carries an unavoidable thermodynamic cost.</div></div>
+                        <div class="tl-cap"><div class="ti">Forgetting costs heat</div><div class="de">Landauer argues that logically irreversible operations, such as erasing a bit, must dissipate at least kT ln 2 of heat. Computation is physical, and forgetting carries an unavoidable thermodynamic cost.</div></div>
                     </a>
                     <a class="tl-item f" href="https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2013W/Bennett_Reversibiity.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">IBM Journal of R&amp;D</div><div class="y">Logical Reversibility of Computation</div><div class="a">Charles Bennett</div></div>
                         <div class="tl-tick"><b></b><span>1973</span></div>
-                        <div class="tl-cap"><div class="de">Bennett shows that any computation can be run in a logically reversible way: keep a history of each step, copy the answer, then uncompute. In principle this avoids erasure and Landauer's cost, paid for in time and memory instead.</div></div>
+                        <div class="tl-cap"><div class="ti">Computing without erasure</div><div class="de">Bennett shows that any computation can be run in a logically reversible way: keep a history of each step, copy the answer, then uncompute. In principle this avoids erasure and Landauer's cost, paid for in time and memory instead.</div></div>
                     </a>
                     <a class="tl-item f" href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Communications of the ACM</div><div class="y">Time, Clocks, and the Ordering of Events in a Distributed System</div><div class="a">Leslie Lamport</div></div>
                         <div class="tl-tick"><b></b><span>1978</span></div>
-                        <div class="tl-cap"><div class="de">Lamport shows that without a shared clock, events in a distributed system can only be ordered by causality: one happened before another if information could have passed between them. Logical clocks give every process a consistent order.</div></div>
+                        <div class="tl-cap"><div class="ti">Order without a shared clock</div><div class="de">Lamport shows that without a shared clock, events in a distributed system can only be ordered by causality: one happened before another if information could have passed between them. Logical clocks give every process a consistent order.</div></div>
                     </a>
                     <a class="tl-item f" href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">Journal of the ACM</div><div class="y">Impossibility of Distributed Consensus with One Faulty Process</div><div class="a">Fischer, Lynch &amp; Paterson</div></div>
                         <div class="tl-tick"><b></b><span>1985</span></div>
-                        <div class="tl-cap"><div class="de">Fischer, Lynch, and Paterson prove that no deterministic protocol can guarantee consensus in a fully asynchronous network if even one process may crash. Practical systems escape by adding timing assumptions or randomness.</div></div>
+                        <div class="tl-cap"><div class="ti">Consensus has limits</div><div class="de">Fischer, Lynch, and Paterson prove that no deterministic protocol can guarantee consensus in a fully asynchronous network if even one process may crash. Practical systems escape by adding timing assumptions or randomness.</div></div>
                     </a>
                     <a class="tl-item f" href="http://www.hashcash.org/hashcash.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">hashcash.org</div><div class="y">Hashcash — A Denial of Service Counter-Measure</div><div class="a">Adam Back</div></div>
                         <div class="tl-tick"><b></b><span>2002</span></div>
-                        <div class="tl-cap"><div class="de">Back proposes a cost function: to send a message, find a partial hash collision. The work is expensive to produce and cheap to check, a postage stamp of computation that later became the mining puzzle at the heart of Bitcoin.</div></div>
+                        <div class="tl-cap"><div class="ti">Work as postage</div><div class="de">Back proposes a cost function: to send a message, find a partial hash collision. The work is expensive to produce and cheap to check, a postage stamp of computation that later became the mining puzzle at the heart of Bitcoin.</div></div>
                     </a>
                     <a class="tl-item f" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">
                         <div class="tl-cover"><div class="j">bitcoin.org</div><div class="y">Bitcoin: A Peer-to-Peer Electronic Cash System</div><div class="a">Satoshi Nakamoto</div></div>
                         <div class="tl-tick"><b></b><span>2008</span></div>
-                        <div class="tl-cap"><div class="de">Nakamoto combines proof of work, a chain of timestamped blocks, and the rule that nodes follow the chain with the most cumulative work. The result is peer-to-peer electronic cash that prevents double spending without a trusted third party.</div></div>
+                        <div class="tl-cap"><div class="ti">Cash secured by work</div><div class="de">Nakamoto combines proof of work, a chain of timestamped blocks, and the rule that nodes follow the chain with the most cumulative work. The result is peer-to-peer electronic cash that prevents double spending without a trusted third party.</div></div>
                     </a>
                 </div>
             </div>
+            <p class="tl-detail animate" id="tlDetail" aria-live="polite">Hover over a paper to see what it showed.</p>
             <p class="tl-more animate">Where it is heading: <a href="/study.html#relevant-futures">Relevant Futures, in the Study →</a></p>
         </div>
     </section>
@@ -2965,6 +2972,28 @@
                 box.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }));
             document.getElementById('spClose').addEventListener('click', close);
+        })();
+
+        // ---------- FOUNDATIONS: one wide description strip ----------
+        (function () {
+            const sc = document.getElementById('tlScroll'), box = document.getElementById('tlDetail');
+            if (!sc || !box) return;
+            const hint = box.textContent;
+            const show = it => {
+                const y = it.querySelector('.tl-tick span'), t = it.querySelector('.tl-cap .ti'), d = it.querySelector('.tl-cap .de');
+                const b = document.createElement('b');
+                b.textContent = (y ? y.textContent + ' · ' : '') + (t ? t.textContent : '');
+                box.textContent = '';
+                box.append(b, document.createTextNode(d ? d.textContent : ''));
+                box.classList.add('on');
+            };
+            sc.querySelectorAll('.tl-item').forEach(it => {
+                it.addEventListener('mouseenter', () => show(it));
+                it.addEventListener('focus', () => show(it));
+            });
+            const reset = () => { box.textContent = hint; box.classList.remove('on'); };
+            sc.addEventListener('mouseleave', reset);
+            sc.addEventListener('focusout', e => { if (!sc.contains(e.relatedTarget)) reset(); });
         })();
 
         // ---------- FOUNDATIONS TIMELINE ----------
