@@ -71,6 +71,16 @@ a{text-decoration:none;color:inherit}
 .stratum{margin-bottom:22px}
 .stratum-label{display:flex;align-items:baseline;gap:8px;padding:0 22px 8px;font-family:var(--font-body);font-size:10.5px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--green-ink)}
 .stratum-label .n{color:var(--text-muted);font-weight:500;letter-spacing:1px}
+button.stratum-label{width:100%;background:none;border:0;cursor:pointer;text-align:left;padding-top:6px;padding-bottom:8px;transition:background .15s}
+button.stratum-label:hover{background:var(--green-subtle)}
+button.stratum-label:focus-visible{outline:2px solid var(--green-ink);outline-offset:-2px}
+.st-chev{margin-left:auto;font-size:9px;color:var(--text-muted);transition:transform .2s;transform:rotate(90deg)}
+.stratum.shut .st-chev{transform:none}
+.stratum.shut{margin-bottom:2px}
+.stratum.shut .sb-sec{display:none}
+.sb-tools{display:flex;gap:4px;padding:0 16px 12px;margin-bottom:6px;border-bottom:1px solid var(--border-light)}
+.sb-tools button{background:none;border:0;cursor:pointer;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--text-muted);padding:5px 6px;border-radius:4px}
+.sb-tools button:hover{color:var(--text-primary);background:var(--green-subtle)}
 .sb-sec{margin-bottom:1px}
 .sb-head{display:flex;align-items:center;gap:8px;padding:7px 22px;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--text-secondary);user-select:none;transition:color .15s,background .15s}
 .sb-head:hover{color:var(--text-primary);background:var(--green-subtle)}
@@ -4553,9 +4563,13 @@ const stCount = st => st.sections.reduce((n,id) => n + (PAGES_BY_SEC[id] || []).
 // SIDEBAR
 // ============================================================
 function buildSidebar() {
-  let html = '';
+  let shut;
+  try { shut = JSON.parse(localStorage.getItem('study:shut')); } catch (e) {}
+  if (!Array.isArray(shut)) shut = ATLAS.map(st => st.id);   // first visit: whole index collapsed
+  let html = '<div class="sb-tools"><button type="button" data-all="shut">Collapse all</button><button type="button" data-all="open">Expand all</button></div>';
   ATLAS.forEach(st => {
-    html += `<div class="stratum"><div class="stratum-label">${st.label}<span class="n">${stCount(st)}</span></div>`;
+    const isShut = shut.includes(st.id);
+    html += `<div class="stratum${isShut ? ' shut' : ''}" data-st="${st.id}"><button type="button" class="stratum-label" aria-expanded="${!isShut}">${st.label}<span class="n">${stCount(st)}</span><span class="st-chev" aria-hidden="true">&#9654;</span></button>`;
     st.sections.forEach(id => {
       const pages = PAGES_BY_SEC[id] || [];
       if (!pages.length) return;
@@ -4570,6 +4584,12 @@ function buildSidebar() {
   sb.innerHTML = html;
   sb.querySelectorAll('.sb-head').forEach(h =>
     h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+  const saveShut = () => { try { localStorage.setItem('study:shut', JSON.stringify([...sb.querySelectorAll('.stratum.shut')].map(x => x.dataset.st))); } catch (e) {} };
+  const setShut = (st, on) => { st.classList.toggle('shut', on); st.querySelector('.stratum-label').setAttribute('aria-expanded', String(!on)); };
+  sb.querySelectorAll('button.stratum-label').forEach(b =>
+    b.addEventListener('click', () => { const st = b.parentElement; setShut(st, !st.classList.contains('shut')); saveShut(); }));
+  sb.querySelectorAll('.sb-tools button').forEach(b =>
+    b.addEventListener('click', () => { sb.querySelectorAll('.stratum').forEach(st => setShut(st, b.dataset.all === 'shut')); saveShut(); }));
   sb.querySelectorAll('.sb-link').forEach(l =>
     l.addEventListener('click', () => {
       location.hash = l.dataset.slug;
@@ -4634,7 +4654,7 @@ function renderPage(slug) {
   if (link) {
     link.classList.add('active');
     const secEl = link.closest('.sb-sec');
-    if (secEl) { secEl.classList.add('open','here'); }
+    if (secEl) { secEl.classList.add('open','here'); const stEl = secEl.closest('.stratum'); if (stEl && stEl.classList.contains('shut')) { stEl.classList.remove('shut'); stEl.querySelector('.stratum-label').setAttribute('aria-expanded', 'true'); } }
     if (link.offsetParent) {
       const sb = document.getElementById('sidebar');
       const top = link.offsetTop - sb.clientHeight / 2;
