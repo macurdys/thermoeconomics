@@ -612,6 +612,48 @@
         #proof .shelf.shelf-4 { margin-left: auto; margin-right: auto; text-align: left; }
         #proof .shelf-cap { text-align: center; }
 
+        /* Proof DAG: one collected volume that breaks out into its four parts */
+        .pdag { position: relative; max-width: 960px; margin: 0 auto; height: 440px; transition: height 0.5s ease, opacity 0.7s ease, transform 0.7s ease; }
+        @media (hover: none) { #dagDetail { display: block; } }
+        .pdag-edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+        .pdag-edges .e { fill: none; stroke: #1FBF00; stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 0.55s ease, opacity 0.3s ease; }
+        .pdag-edges .ah { fill: #1FBF00; opacity: 0; transition: opacity 0.2s ease, fill-opacity 0.3s ease; }
+        .pdag.open .pdag-edges .ah { opacity: 1; }
+        .pdag-edges .dim { opacity: 0.12 !important; }
+        .pdag-node { position: absolute; display: block; color: inherit; z-index: 1; transition: left 0.6s cubic-bezier(.2,.8,.2,1), top 0.6s cubic-bezier(.2,.8,.2,1), width 0.6s cubic-bezier(.2,.8,.2,1), height 0.6s cubic-bezier(.2,.8,.2,1), font-size 0.6s cubic-bezier(.2,.8,.2,1), transform 0.6s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease; }
+        .pdag-main { z-index: 5; }
+        .pdag-node.dim { opacity: 0.28; }
+        .pdag-cover { position: absolute; inset: 0; border-radius: 2px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 22px rgba(0,0,0,0.12); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .pdag:not(.open) .pdag-main .pdag-cover { box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 18px 40px rgba(0,0,0,0.2), 0 0 50px rgba(57,255,20,0.22); cursor: pointer; }
+        .pdag.open .pdag-node:hover .pdag-cover, .pdag.open .pdag-node:focus-visible .pdag-cover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 18px 32px rgba(0,0,0,0.16), 0 0 0 1.5px #1FBF00; }
+        .pdag-node:focus-visible { outline: none; }
+
+        .pdag-paper { background: #fff; border: 1px solid #ececec; padding: 17% 11% 11%; display: flex; flex-direction: column; }
+        .pdag-paper::before { content: ""; position: absolute; left: 11%; right: 11%; top: 8%; height: 2px; background: #1FBF00; }
+        .pdag-paper .j { font-size: 0.56em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.35; color: #8a7a52; }
+        .pdag-paper .y { font-family: 'Newsreader', Georgia, serif; font-size: 1.1em; font-weight: 500; line-height: 1.18; color: #111; margin: 0.7em 0 0.5em; flex: 1; min-height: 0; overflow-wrap: normal; }
+        .pdag-paper .a { font-size: 0.54em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.35; color: #111; }
+        .pdag-draft { position: absolute; right: 0; bottom: 9%; background: var(--text-primary); color: var(--green); font-size: 0.48em; font-weight: 700; letter-spacing: 0.14em; padding: 0.25em 0.65em; border-radius: 2px 0 0 2px; }
+
+        .pdag-vol { background: radial-gradient(circle at 74% 24%, rgba(57,255,20,0.42), rgba(57,255,20,0.09) 30%, transparent 56%), #0A0A0A; border: 1px solid rgba(57,255,20,0.25); padding: 12% 10% 10%; display: flex; flex-direction: column; color: #fff; }
+        .pdag-vol::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(57,255,20,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,20,0.07) 1px, transparent 1px); background-size: 1em 1em; pointer-events: none; }
+        .pdag-vol > * { position: relative; }
+        .pdag-vol .k { font-size: 0.4em; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--green); }
+        .pdag-vol .t { margin-top: auto; font-family: var(--font-display); font-weight: 800; font-size: 1.02em; line-height: 1.08; }
+        .pdag-vol .t span { color: var(--green); }
+        .pdag-vol .s { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 0.52em; line-height: 1.35; color: rgba(255,255,255,0.75); margin-top: 0.6em; }
+        .pdag-vol .a { margin-top: 1.3em; font-size: 0.42em; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; display: flex; align-items: center; gap: 0.7em; }
+        .pdag-vol .a::before { content: ""; width: 1.6em; height: 1px; background: var(--green); }
+        .pdag-vol .m { font-size: 0.4em; color: rgba(255,255,255,0.55); margin-top: 0.6em; letter-spacing: 0.06em; }
+
+        .pdag-lab { position: absolute; transform: translate(-50%, -50%); font-size: 11.5px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-muted); background: var(--bg); padding: 2px 7px; border-radius: 3px; white-space: nowrap; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; z-index: 2; }
+        .pdag.open .pdag-lab { opacity: 1; transition: opacity 0.35s ease 0.75s; }
+        .pdag.open .pdag-lab.dim { opacity: 0.15; transition-delay: 0s; }
+        #dagDetail { margin: 6px auto 0; }
+        .pdag-hint { text-align: center; margin-top: 6px; font-size: 14px; color: var(--text-muted); }
+        .pdag-hint a { color: var(--text-primary); font-weight: 600; border-bottom: 1.5px solid var(--green); }
+        @media (prefers-reduced-motion: reduce) { .pdag, .pdag-node, .pdag-edges .e { transition-duration: 0.01s !important; } }
+
         .study-promo {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -2614,32 +2656,27 @@
             <p class="proof-lede animate animate-delay-2">The Economics of Energy &amp; Information.</p>
             <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 56px;">A four-part thesis articulating the scientific details underpinning the field of Thermoeconomics. The main idea is to demonstrate how dispersed knowledge is aggregated, incentivized, and made available to the benefit of the public in increasingly useful ways; denominated in terms of energy. The pinnacle of the proof are the microeconomic details of "Proof of Work," a mechanism for aggregating, normalizing, and standardizing the cost of compute in terms of energy. Ultimately, when Proof of Work is coupled with and emitted proportional to its thermodynamic cost of production, then the emitted symbolic token becomes the reference for exchange. The following four papers (Parts 1, 2a/2b, and 3) address the substantial set of constraints and establishes the boundaries necessary to see the proof in explicit detail.</p>
 
-            <div class="shelf shelf-4 animate animate-delay-3">
-                <a class="shelf-item" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-pdf="Logistics_of_Dispersed_Knowledge.pdf">
-                    <div class="shelf-cover">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 1</div><div class="y">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="de">Seven questions from Hayek to proof of work as verifiable evidence.</div></div>
+            <!-- One collected volume; hover (tap on touch) breaks it into its four parts as a DAG -->
+            <div class="pdag animate" id="proofDag">
+                <svg class="pdag-edges" id="dagEdges" aria-hidden="true"></svg>
+                <a class="pdag-node pdag-main" data-node="all" href="Economics_of_Energy_and_Information.pdf" target="_blank" rel="noopener" data-title="Collected edition · The Economics of Energy &amp; Information" data-desc="All four parts in one volume, with an overview, a dependency map, linked contents, and bookmarks for every section. 53 pages.">
+                    <div class="pdag-cover pdag-vol"><div class="k">Collected Edition</div><div class="t">The Economics of Energy &amp; Information<span>.</span></div><div class="s">A Four-Part Thesis in Thermoeconomics</div><div class="a">Steph Macurdy</div><div class="m">4 papers · 53 pages</div></div>
                 </a>
-                <a class="shelf-item" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-pdf="From_Shannon_to_Gibbs_Part2A.pdf">
-                    <div class="shelf-cover">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 2A</div><div class="y">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="de">When information entropy carries a physical cost — and how to bound it.</div></div>
+                <a class="pdag-node" data-node="p1" href="Logistics_of_Dispersed_Knowledge.pdf" target="_blank" rel="noopener" data-title="Part 1 · The Logistics of Dispersed Knowledge" data-desc="Seven questions from Hayek to proof of work as verifiable evidence.">
+                    <div class="pdag-cover pdag-paper"><div class="j">Paper · Part 1</div><div class="y">The Logistics of Dispersed Knowledge</div><div class="a">Steph Macurdy</div></div>
                 </a>
-                <a class="shelf-item" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-pdf="What_Can_We_Infer_From_Hashes_Part2B.pdf">
-                    <div class="shelf-cover draft">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 2B</div><div class="y">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="de">Estimating hashrate and energy from proof counts, with exact bounds.</div></div>
+                <a class="pdag-node" data-node="p2a" href="From_Shannon_to_Gibbs_Part2A.pdf" target="_blank" rel="noopener" data-title="Part 2A · From Shannon to Gibbs" data-desc="When information entropy carries a physical cost, and how to bound it. With Karl Kreder.">
+                    <div class="pdag-cover pdag-paper"><div class="j">Paper · Part 2A</div><div class="y">From Shannon to Gibbs</div><div class="a">Macurdy &amp; Kreder</div></div>
                 </a>
-                <a class="shelf-item" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-pdf="Economics_of_Information_Part3.pdf">
-                    <div class="shelf-cover draft">
-                        <div class="cover-inner proof-cover"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information</div><div class="a">Steph Macurdy</div></div>
-                    </div>
-                    <div class="shelf-cap"><div class="de">How private knowledge becomes public evidence through costly action.</div></div>
+                <a class="pdag-node" data-node="p2b" href="What_Can_We_Infer_From_Hashes_Part2B.pdf" target="_blank" rel="noopener" data-title="Part 2B · What Can We Infer From Hashes?" data-desc="Estimating hashrate and energy from proof counts, with exact bounds. Working draft.">
+                    <div class="pdag-cover pdag-paper"><div class="j">Paper · Part 2B</div><div class="y">What Can We Infer From Hashes?</div><div class="a">Steph Macurdy</div><span class="pdag-draft">DRAFT</span></div>
+                </a>
+                <a class="pdag-node" data-node="p3" href="Economics_of_Information_Part3.pdf" target="_blank" rel="noopener" data-title="Part 3 · The Economics of Information" data-desc="How private knowledge becomes public evidence through costly action. Working draft.">
+                    <div class="pdag-cover pdag-paper"><div class="j">Paper · Part 3</div><div class="y">The Economics of Information</div><div class="a">Steph Macurdy</div><span class="pdag-draft">DRAFT</span></div>
                 </a>
             </div>
+            <p class="tl-detail" id="dagDetail" aria-live="polite">Hover the volume to break it into its four parts.</p>
+            <p class="pdag-hint"><a href="Economics_of_Energy_and_Information.pdf" target="_blank" rel="noopener">Download the collected edition (PDF, 53 pages) →</a></p>
         </div>
     </section>
 
@@ -3160,6 +3197,115 @@
             document.getElementById('brClose').addEventListener('click', close);
             document.addEventListener('visibilitychange', () => { if (!document.hidden && !box.hidden) load(); });
             if (location.hash === '#book-preview') setTimeout(open, 300);
+        })();
+
+        // ---------- PROOF: collected volume breaks out into a DAG ----------
+        (function () {
+            const st = document.getElementById('proofDag');
+            if (!st) return;
+            const svg = document.getElementById('dagEdges'), detail = document.getElementById('dagDetail');
+            const NS = 'http://www.w3.org/2000/svg', R = 11 / 8.5;
+            const nodes = {}; st.querySelectorAll('.pdag-node').forEach(n => { nodes[n.dataset.node] = n; });
+            // edges: [from, to, label, side] — side 'h' = left/right ports, 'v' = top/bottom ports
+            const EDGES = [['p1','p2a','information → physics'], ['p1','p2b','claims → evidence'], ['p2a','p2b','micro → macro'],
+                           ['p2a','p3','heat bound'], ['p2b','p3','inferred work'], ['p3','all','collected']];
+            // design coordinates (centers); w = cover width
+            const LAYOUT = {
+                wide: { W: 960, H: 440, Hc: 440, cw: 128, dir: 'h', ports: { 'p2a>p2b': 'v' },
+                        closed: { x: 480, y: 220, w: 200 },
+                        open: { p1: [96, 220], p2a: [356, 108], p2b: [356, 332], p3: [616, 220], all: [862, 220, 150] } },
+                narrow: { W: 360, H: 760, Hc: 300, cw: 104, dir: 'v', ports: { 'p2a>p2b': 'h' },
+                          closed: { x: 180, y: 150, w: 180 },
+                          open: { p1: [180, 78], p2a: [92, 262], p2b: [268, 262], p3: [180, 446], all: [180, 652, 132] } }
+            };
+            const STACK = { p1: [-14, -8, -7], p2a: [12, -10, 5], p2b: [-9, 8, -3], p3: [10, 9, 8] }; // dx, dy, rotate
+            const ORDER = ['p1', 'p2a', 'p2b', 'p3', 'all'];
+            let open = false, L, s, labels = [], hideT;
+
+            const adj = {}; ORDER.forEach(k => adj[k] = { up: [], down: [] });
+            EDGES.forEach(([a, b]) => { adj[a].down.push(b); adj[b].up.push(a); });
+            const reach = (k, dir, seen = new Set()) => { adj[k][dir].forEach(n => { if (!seen.has(n)) { seen.add(n); reach(n, dir, seen); } }); return seen; };
+
+            function place(n, x, y, w, rot) {
+                const h = w * R;
+                Object.assign(n.style, { left: (x - w / 2) * s + 'px', top: (y - h / 2) * s + 'px', width: w * s + 'px', height: h * s + 'px', fontSize: w * s / 10 + 'px', transform: rot ? `rotate(${rot}deg)` : '' });
+            }
+            function box(k) { const o = L.open[k], w = o[2] || L.cw; return { x: o[0], y: o[1], w, h: w * R }; }
+            function port(b, side) {
+                return { r: [b.x + b.w / 2, b.y], l: [b.x - b.w / 2, b.y], b: [b.x, b.y + b.h / 2], t: [b.x, b.y - b.h / 2] }[side];
+            }
+            function drawEdges() {
+                svg.textContent = ''; labels.forEach(l => l.remove()); labels = [];
+                svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
+                svg.setAttribute('width', L.W * s); svg.setAttribute('height', L.H * s);
+                EDGES.forEach(([a, b, lab], i) => {
+                    const A = box(a), B = box(b), d = L.ports[a + '>' + b] || L.dir;
+                    const [p, q] = d === 'h' ? [port(A, 'r'), port(B, 'l')] : [port(A, 'b'), port(B, 't')];
+                    const q2 = d === 'h' ? [q[0] - 8, q[1]] : [q[0], q[1] - 8];
+                    const k = d === 'h' ? (q2[0] - p[0]) * 0.5 : (q2[1] - p[1]) * 0.5;
+                    const c1 = d === 'h' ? [p[0] + k, p[1]] : [p[0], p[1] + k], c2 = d === 'h' ? [q2[0] - k, q2[1]] : [q2[0], q2[1] - k];
+                    const path = document.createElementNS(NS, 'path');
+                    path.setAttribute('d', `M${p} C${c1} ${c2} ${q2}`); path.setAttribute('class', 'e');
+                    path.dataset.a = a; path.dataset.b = b; svg.append(path);
+                    const len = path.getTotalLength();
+                    path.style.strokeDasharray = len; path.style.strokeDashoffset = open ? 0 : len;
+                    path.style.transitionDelay = open ? (0.35 + i * 0.07) + 's' : '0s';
+                    const ah = document.createElementNS(NS, 'path');
+                    ah.setAttribute('d', d === 'h' ? `M${q[0]},${q[1]} l-10,-5 l0,10z` : `M${q[0]},${q[1]} l-5,-10 l10,0z`);
+                    ah.setAttribute('class', 'ah'); ah.dataset.a = a; ah.dataset.b = b;
+                    ah.style.transitionDelay = open ? (0.8 + i * 0.07) + 's' : '0s'; svg.append(ah);
+                    const m = path.getPointAtLength(len / 2), sp = document.createElement('span');
+                    sp.className = 'pdag-lab'; sp.textContent = lab; sp.dataset.a = a; sp.dataset.b = b;
+                    sp.style.left = m.x * s + 'px'; sp.style.top = m.y * s + 'px';
+                    if (L === LAYOUT.narrow) sp.hidden = true;
+                    st.append(sp); labels.push(sp);
+                });
+            }
+            function layout() {
+                L = st.clientWidth < 640 ? LAYOUT.narrow : LAYOUT.wide;
+                s = Math.min(1, st.clientWidth / L.W);
+                st.style.height = (open ? L.H : L.Hc) * s + 'px';
+                ORDER.forEach((k, i) => {
+                    const n = nodes[k];
+                    n.style.transitionDelay = open ? (k === 'all' ? 0 : i * 0.05) + 's' : '0s';
+                    if (open) { const b = box(k); place(n, b.x, b.y, b.w, 0); }
+                    else if (k === 'all') place(n, L.closed.x, L.closed.y, L.closed.w, 0);
+                    else { const [dx, dy, r] = STACK[k]; place(n, L.closed.x + dx, L.closed.y + dy, L.closed.w * 0.96, r); }
+                    n.tabIndex = open || k === 'all' ? 0 : -1;
+                });
+                drawEdges();
+            }
+            let hint = detail.textContent;
+            const OPEN_MSG = 'Collected edition · four papers, one thesis. ' + (matchMedia('(hover: none)').matches ? 'Tap a paper to open it; tap the volume for the full PDF.' : 'Hover a paper to trace what it builds on and what builds on it.');
+            function setOpen(v) {
+                if (v === open) return;
+                open = v; st.classList.toggle('open', v); clear(); layout();
+                detail.textContent = v ? OPEN_MSG : hint;
+            }
+            function clear() { st.querySelectorAll('.dim').forEach(e => e.classList.remove('dim')); detail.classList.remove('on'); }
+            function focusNode(k) {
+                if (!open) return;
+                const keep = k === 'all' ? new Set(ORDER) : new Set([k, ...reach(k, 'up'), ...reach(k, 'down')]);
+                ORDER.forEach(o => nodes[o].classList.toggle('dim', !keep.has(o)));
+                st.querySelectorAll('[data-a]').forEach(e => e.classList.toggle('dim', !(keep.has(e.dataset.a) && keep.has(e.dataset.b))));
+                const n = nodes[k], b = document.createElement('b');
+                b.textContent = n.dataset.title; detail.textContent = ''; detail.append(b, document.createTextNode(n.dataset.desc)); detail.classList.add('on');
+            }
+            const touch = matchMedia('(hover: none)').matches;
+            ORDER.forEach(k => {
+                const n = nodes[k];
+                n.addEventListener('mouseenter', () => { clearTimeout(hideT); if (!touch) setOpen(true); focusNode(k); });
+                n.addEventListener('mouseleave', () => { if (open) { clear(); detail.textContent = OPEN_MSG; } });
+                n.addEventListener('focus', () => { setOpen(true); focusNode(k); });
+                n.addEventListener('click', e => { if (!open) { e.preventDefault(); setOpen(true); } });
+            });
+            st.addEventListener('mouseleave', () => { if (!touch) hideT = setTimeout(() => setOpen(false), 280); });
+            st.addEventListener('mouseenter', () => clearTimeout(hideT));
+            st.addEventListener('focusout', e => { if (!st.contains(e.relatedTarget)) setOpen(false); });
+            document.addEventListener('click', e => { if (open && touch && !st.contains(e.target)) setOpen(false); });
+            if (touch) detail.textContent = hint = hint.replace('Hover', 'Tap');
+            layout();
+            let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
         })();
 
         // Auto-display first chain (Bitcoin) on load so users know tags are clickable
