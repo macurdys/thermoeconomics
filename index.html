@@ -2384,22 +2384,22 @@
             background: var(--bg);
             color: var(--text-muted);
             border-top: 1px solid var(--border-light);
-            padding: 80px 0 40px;
+            padding: 28px 0;
         }
 
         .footer-top {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 60px;
-            margin-bottom: 60px;
+            gap: 40px;
+            align-items: start;
         }
 
         .footer-brand-name {
             font-family: var(--font-display);
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 16px;
+            margin-bottom: 8px;
         }
 
         .footer-brand-name span {
@@ -2410,19 +2410,19 @@
         }
 
         .footer-brand-desc {
-            font-size: 14px;
-            line-height: 1.7;
-            max-width: 320px;
+            font-size: 13px;
+            line-height: 1.55;
+            max-width: 340px;
         }
 
         .footer-col-title {
             font-family: var(--font-display);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
             color: var(--text-primary);
-            margin-bottom: 20px;
+            margin-bottom: 8px;
         }
 
         .footer-col ul {
@@ -2430,42 +2430,17 @@
         }
 
         .footer-col li {
-            margin-bottom: 12px;
+            margin-bottom: 4px;
         }
 
         .footer-col a {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-muted);
             transition: color 0.2s;
         }
 
         .footer-col a:hover {
             color: var(--text-primary);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .footer-copy {
-            font-size: 13px;
-        }
-
-        .footer-author {
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-author-line {
-            width: 20px;
-            height: 1px;
-            background: var(--green);
         }
 
         /* ============================================
@@ -2577,17 +2552,22 @@
             }
         }
         /* ============================================
-           DARK TOP: the nav bar is black
+           NAV TONE: white at the top of the page, black at the bottom.
+           The script sets --nb/--nf/--nm/--nl from the scroll position.
            ============================================ */
-        .nav { background: #0A0A0A; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .nav.scrolled { box-shadow: 0 1px 24px rgba(0, 0, 0, 0.35); }
-        .nav-logo { color: #fff; }
-        .nav-links a { color: rgba(255, 255, 255, 0.62); }
-        .nav-links a:hover { color: #fff; }
+        .nav { --nb: 250, 250, 250; --na: 0.85; --nf: 10, 10, 10; --nm: 107, 107, 107; --nl: 240, 240, 240; --nla: 1;
+               background: rgba(var(--nb), var(--na)); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        .nav-logo { color: rgb(var(--nf)); }
+        .nav-links a { color: rgb(var(--nm)); }
+        .nav-links a:hover { color: rgb(var(--nf)); }
         .nav-cta { color: #0A0A0A !important; }
-        .nav-mobile-toggle span { background: #fff; }
+        .nav-mobile-toggle span { background: rgb(var(--nf)); }
         @media (max-width: 768px) {
-            .nav-links { background: rgba(10, 10, 10, 0.97); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+            .nav-links { background: rgba(var(--nb), 0.98); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        }
+        @media (max-width: 1024px) {
+            .footer-top { grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
+            .footer-top > div:first-child { grid-column: 1 / -1; }
         }
     </style>
 </head>
@@ -2898,7 +2878,7 @@
             <div class="footer-top">
                 <div>
                     <div class="footer-brand-name">thermoeconomics<span>.info</span></div>
-                    <p class="footer-brand-desc">A computational framework connecting energy, entropy, and proof of work to the foundations of economic value. An emerging science at the intersection of physics and money.</p>
+                    <p class="footer-brand-desc">A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
                 </div>
                 <div class="footer-col">
                     <div class="footer-col-title">Learn</div>
@@ -2922,9 +2902,6 @@
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <span class="footer-copy">© 2026 thermoeconomics.info</span>
-            </div>
         </div>
     </footer>
 
@@ -2934,9 +2911,23 @@
     <script>
         // Nav scroll effect
         const nav = document.getElementById('nav');
+        function navTone() {   // white at the top, black at the bottom, in step with the scroll (both ways)
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const f = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            const u = Math.min(1, Math.max(0, (f - 0.15) / 0.5)), p = u * u * (3 - 2 * u);   // white to 15% of the page, easing to black by 65%
+            const mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(', ');
+            nav.style.setProperty('--nb', mix([250, 250, 250], [10, 10, 10]));
+            nav.style.setProperty('--na', (0.85 + 0.15 * p).toFixed(3));
+            nav.style.setProperty('--nf', mix([10, 10, 10], [255, 255, 255]));
+            nav.style.setProperty('--nm', mix([107, 107, 107], [170, 170, 170]));
+            nav.style.setProperty('--nl', mix([240, 240, 240], [40, 40, 40]));
+        }
         window.addEventListener('scroll', () => {
             nav.classList.toggle('scrolled', window.scrollY > 20);
-        });
+            navTone();
+        }, { passive: true });
+        window.addEventListener('resize', navTone);
+        navTone();
 
         // Mobile nav toggle
         const navToggle = document.getElementById('navToggle');
@@ -3295,7 +3286,8 @@
                     const mk = (cls, dAttr) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', dAttr); e.setAttribute('class', cls); e.dataset.a = a; e.dataset.b = b; svg.append(e); return e; };
                     const base = mk('e', dd), len = base.getTotalLength();
                     base.style.strokeDasharray = len; base.style.strokeDashoffset = open ? 0 : len;
-                    if (animate && open) base.style.transitionDelay = (0.35 + i * 0.07) + 's, 0s';
+                    if (animate && open && base.animate)   // hidden until the papers have landed, then each line draws in, in order
+                        base.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 450, delay: 850 + i * 60, easing: 'ease', fill: 'backwards' });
                     mk('f', dd);
                     mk('ah', d === 'h' ? `M${q[0]},${q[1]} l-10,-5 l0,10z` : `M${q[0]},${q[1]} l-5,-10 l10,0z`);
                     if (L === LAYOUT.narrow) return;
@@ -3374,17 +3366,17 @@
                 mark(null); pop.classList.remove('on');
                 layout(true);
                 if (v) {
-                    readyT = setTimeout(() => { ready = true; st.classList.add('drawn'); setFocus('p1'); }, 720);
+                    readyT = setTimeout(() => { ready = true; st.classList.add('drawn'); setFocus('p1'); }, 1380);
                     settleT = setTimeout(() => {
                         ORDER.forEach(k => { nodes[k].style.transitionDelay = ''; });
                         svg.querySelectorAll('.e').forEach(e => { e.style.transitionDelay = ''; });
-                    }, 1400);
+                    }, 2000);
                 }
             }
             ORDER.forEach(k => {
                 const n = nodes[k];
                 n.addEventListener('mouseenter', () => { if (touch) return; clearTimeout(hideT); if (!open) setOpen(true); else if (ready) setFocus(k); });
-                n.addEventListener('focus', () => { setOpen(true); if (ready) setFocus(k); else setTimeout(() => setFocus(k), 760); });
+                n.addEventListener('focus', () => { setOpen(true); if (ready) setFocus(k); else setTimeout(() => setFocus(k), 1420); });
                 n.addEventListener('click', e => {
                     if (!open) { e.preventDefault(); setOpen(true); return; }
                     if (touch && focus !== k) { e.preventDefault(); setFocus(k); }
