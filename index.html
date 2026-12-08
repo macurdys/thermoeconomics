@@ -621,6 +621,7 @@
         .pdag-edges .ah { fill: #1FBF00; opacity: 0; transition: opacity 0.35s ease; }
         @keyframes pflow { to { stroke-dashoffset: -28; } }
         .pdag.drawn .pdag-edges .ah { opacity: 1; }
+        .pdag:not(.open) .pdag-edges, .pdag:not(.open) .pdag-lab { visibility: hidden; }   /* no lines while condensed or condensing */
         .pdag.has-focus .pdag-edges .e, .pdag.has-focus .pdag-edges .ah { opacity: 0.1; }
         .pdag.has-focus .pdag-edges .is-in { opacity: 0.4; }
         .pdag.has-focus .pdag-edges .e.is-out { opacity: 0.22; }
@@ -3358,19 +3359,25 @@
                 if (!open || !k || k === focus) return;
                 focus = k; mark(k); renderPop(k); placePop(k); pop.classList.add('on');
             }
+            let closeT;
             function setOpen(v) {
                 if (v === open) return;
                 open = v; ready = false; focus = null;
-                clearTimeout(readyT); clearTimeout(settleT);
-                wrap.classList.toggle('is-open', v); st.classList.toggle('open', v); st.classList.remove('drawn');
+                clearTimeout(readyT); clearTimeout(settleT); clearTimeout(closeT);
+                wrap.classList.toggle('is-open', v); st.classList.remove('drawn');
                 mark(null); pop.classList.remove('on');
-                layout(true);
-                if (v) {
+                if (v) {   // expand first; the lines draw in only after the papers land (see drawEdges)
+                    st.classList.add('open'); layout(true);
                     readyT = setTimeout(() => { ready = true; st.classList.add('drawn'); setFocus('p1'); }, 1380);
                     settleT = setTimeout(() => {
                         ORDER.forEach(k => { nodes[k].style.transitionDelay = ''; });
                         svg.querySelectorAll('.e').forEach(e => { e.style.transitionDelay = ''; });
                     }, 2000);
+                } else {   // retract the lines first, last edge first; only then condense the papers
+                    const es = [...svg.querySelectorAll('.e')].reverse();
+                    labels.forEach(l => { l.style.opacity = 0; });
+                    es.forEach((e, i) => { if (e.animate) e.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: e.getTotalLength() }], { duration: 200, delay: i * 25, easing: 'ease-in', fill: 'forwards' }); });
+                    closeT = setTimeout(() => { st.classList.remove('open'); layout(true); }, 200 + 25 * Math.max(0, es.length - 1) + 40);
                 }
             }
             ORDER.forEach(k => {
