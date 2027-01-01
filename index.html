@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1555,18 +1541,18 @@
         }
 
         /* ============================================
-           COURSE
+           LEARN
            ============================================ */
-        .course-section {
+        .learn-section {
             background: var(--bg-white);
             border-top: 1px solid var(--border-light);
         }
 
-        .course-header {
+        .learn-header {
             margin-bottom: 60px;
         }
 
-        .course-note {
+        .learn-note {
             margin-top: 12px;
             font-size: 14px;
             font-weight: 400;
@@ -1659,13 +1645,13 @@
             border: none;
         }
 
-        .course-cta-row {
+        .learn-cta-row {
             display: flex;
             align-items: center;
             gap: 24px;
         }
 
-        .course-cta-note {
+        .learn-cta-note {
             font-size: 14px;
             color: var(--text-muted);
         }
@@ -2572,6 +2558,26 @@
             .footer-top { grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
             .footer-top > div:first-child { grid-column: 1 / -1; }
         }
+#learn{scroll-margin-top:72px}
+/* certification dialog */
+.wb-btn{font-family:var(--font-body);cursor:pointer;font-size:14px;font-weight:600;padding:11px 18px;border-radius:6px;border:1.5px solid var(--border);background:#fff;color:var(--text-primary);white-space:nowrap}
+.wb-btn:hover{border-color:var(--text-primary)}
+.wb-btn.go{background:var(--green);border-color:var(--green)}
+.wb-btn:disabled{opacity:.6;cursor:wait}
+.wb-d{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:12px;padding:26px;color:var(--text-primary)}
+.wb-d::backdrop{background:rgba(10,10,10,.55)}
+.wb-d h3{font:700 20px/1.25 var(--font-display)}
+.wb-d p{font-size:14px;line-height:1.5;color:var(--text-secondary);margin-top:8px}
+.wb-d .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+/* Learn tiles: Watch, Read, Certify, Live */
+.study-kinds{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+@media(min-width:601px){button.kind{display:flex;flex-direction:column;align-items:flex-start}}
+#cert ol{margin:14px 0 0 20px;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+#cert li{margin-bottom:8px}
+@media(max-width:1100px) and (min-width:601px){.study-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.study-kinds{grid-template-columns:1fr}}
+@media(max-width:980px){.nav-links{gap:15px}.nav-logo{font-size:15px}}
     </style>
 </head>
 <body>
@@ -2585,7 +2591,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#foundations">Foundations</a></li>
                 <li><a href="#proof">Proof</a></li>
-                <li><a href="#course">Course</a></li>
+                <li><a href="#learn">Learn</a></li>
                 <li><a href="#book">Book</a></li>
             </ul>
             <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
@@ -2674,7 +2680,7 @@
                 </div>
             </div>
             <p class="tl-detail animate" id="tlDetail" aria-live="polite">Foundational papers of Thermoeconomics.</p>
-            <p class="tl-more animate">Where it is heading: <a href="/study.html#relevant-futures">Relevant Futures, in the Study →</a></p>
+            <p class="tl-more animate">Where it is heading: <a href="/study.html#relevant-futures">Learn about emerging research →</a></p>
         </div>
     </section>
 
@@ -2718,16 +2724,16 @@
     </section>
 
     <!-- ============================================
-         COURSE
+         LEARN
          ============================================ -->
-    <section class="course-section section" id="course">
+<section class="learn-section section" id="learn">
         <div class="container study-promo">
             <div>
-                <p class="overline animate">Course</p>
-                <h2 class="section-title animate animate-delay-1">The Study</h2>
-                <p class="section-subtitle animate animate-delay-2">The full resource: blockchains, cryptography, distributed architectures, and the thermoeconomic thesis.</p>
+                <p class="overline animate">Learning resources</p>
+                <h2 class="section-title animate animate-delay-1">Learn</h2>
+                <p class="section-subtitle animate animate-delay-2">Explore blockchains, cryptography and thermoeconomics through papers, conversations and hands-on experiments. Start with any topic.</p>
                 <div class="animate animate-delay-3" style="margin-top: 32px;">
-                    <a href="/study.html#curriculum" class="btn btn-primary">Enter the Study →</a>
+                    <a href="/study.html#curriculum" class="btn btn-primary">Learn →</a>
                 </div>
                 <!-- Tile hover videos: replace tile-watch.mp4 / tile-read.mp4 / tile-live.mp4 with your own short loops -->
                 <div class="study-kinds animate animate-delay-4">
@@ -2739,8 +2745,12 @@
                     <a class="kind" href="/study.html#curriculum">
                         <video class="kind-vid" src="tile-read.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                         <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V18c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z M12 6.5V18" fill="none"/></svg></span>
-                        <b>Read</b><small>Courses, papers, and the Study</small>
+                        <b>Read</b><small>Papers and research guides</small>
                     </a>
+                    <button type="button" class="kind" id="certOpen" aria-haspopup="dialog">
+                        <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9.500 9l2 2 3.200-3.500M8.500 14L7 21l5-2.500 5 2.500-1.500-7" fill="none"/></svg></span>
+                        <b>Certify</b><small>Become a WorkBench Evaluator</small>
+                    </button>
                     <a class="kind" href="https://x.com/Qi_Network_TV" target="_blank" rel="noopener">
                         <video class="kind-vid" src="tile-live.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                         <span class="kind-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" fill="none"/></svg></span>
@@ -2767,7 +2777,7 @@
                 <div class="sp-frame" id="spFrame"></div>
             </div>
         </div>
-    </section>
+</section>
 
 
 
@@ -2886,7 +2896,7 @@
                 <div class="footer-col">
                     <div class="footer-col-title">Learn</div>
                     <ul>
-                        <li><a href="/study.html">The Study</a></li>
+                        <li><a href="#learn">Learn</a></li><li><a href="/workbench.html">WorkBench</a></li>
                         <li><a href="#book">The Book</a></li>
                     </ul>
                 </div>
@@ -2912,6 +2922,8 @@
          JAVASCRIPT
          ============================================ -->
     <script>
+        if(location.hash==='#course')location.replace('#learn');
+        if(location.hash==='#workbench')location.replace('/workbench.html');
         // Nav scroll effect
         const nav = document.getElementById('nav');
         function navTone() {}   // the header is black at every scroll position
@@ -3044,7 +3056,7 @@
                 ttl.textContent = btn.dataset.title;
                 frame.innerHTML = id
                     ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${btn.dataset.title.replace(/"/g, '&quot;')}"></iframe>`
-                    : `<div class="sp-soon"><b>Video coming soon</b><span>This unit's lesson video isn't published yet.</span><a href="/study.html#curriculum">Open the unit in the Study →</a></div>`;
+                    : `<div class="sp-soon"><b>Video coming soon</b><span>This unit's lesson video isn't published yet.</span><a href="/study.html#curriculum">Open in Learn →</a></div>`;
                 box.hidden = false;
                 box.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }));
@@ -3423,5 +3435,11 @@
       })();
     </script>
 
+<dialog class="wb-d" id="cert" aria-labelledby="certTitle"><h3 id="certTitle">WorkBench Evaluator certification</h3>
+<p>A proposed credential from the Institute of Thermoeconomics for people who evaluate work-based blockchains. It is not being issued yet.</p>
+<ol><li><b>Run a comparison.</b> Test two protocols and submit your data, scripts and uncertainty.</li><li><b>Audit a claim.</b> Find a planted error in another analysis and measure its effect.</li><li><b>Defend the result.</b> Predict, then retest, what changes when a reviewer alters one assumption.</li></ol>
+<p>Two independent reviewers must reproduce your result.</p>
+<div class="acts"><button type="button" class="wb-btn" id="certClose">Close</button></div></dialog>
+<script>(()=>{const d=document.getElementById('cert'),x=()=>d.close();document.getElementById('certOpen').onclick=()=>d.showModal();document.getElementById('certClose').onclick=x})()</script>
 </body>
 </html>
