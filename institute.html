@@ -315,17 +315,17 @@ body{overflow-x:clip;background:#fff}
 .inst h2{font:700 clamp(24px,3vw,32px)/1.15 var(--font-display);color:var(--text-primary);margin-bottom:18px}
 .inst p{font-size:17px;line-height:1.65}
 .inst .intro{max-width:42em;margin-bottom:22px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.why>p,.why>ol{max-width:42em}
+.why ol{list-style:none;counter-reset:n;margin-top:28px;padding-left:48px}
+.why li{counter-increment:n;position:relative;padding:0 0 20px 60px;min-height:60px;font-size:17px;line-height:1.55}
+.why li::before{content:counter(n);position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:#0a0a0a;color:var(--green);font:700 18px/40px var(--font-display);text-align:center}
+.why li b{display:block;font:700 18px/1.35 var(--font-display);color:var(--text-primary)}
 .scroll{overflow-x:auto}
 .inst table{width:100%;min-width:760px;border-collapse:collapse;font-size:16px;line-height:1.45}
 .inst thead th{background:#0a0a0a;color:#fff;font-size:14px;font-weight:600;text-align:left;padding:12px 16px}
 .inst tbody :is(th,td){text-align:left;vertical-align:top;padding:15px 16px;border-bottom:1px solid var(--border)}
 .inst tbody th{font:700 17px/1.35 var(--font-display);color:var(--text-primary);width:130px}
 .inst td:nth-child(3){width:210px}.inst td:nth-child(4){width:270px;color:var(--text-primary)}
-.loop{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 28px;font-size:16px;line-height:1.5}
-.loop li{position:relative;border-top:2px solid #1FBF00;padding:18px 24px 0 0}
-.loop li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#1FBF00}
-.loop b{display:block;font:700 18px/1.3 var(--font-display);color:var(--text-primary);margin-bottom:5px}
 .inst dl>div{display:grid;grid-template-columns:300px 1fr;gap:6px 40px;padding:20px 0;border-top:1px solid var(--border)}
 .inst dt{font:700 18px/1.35 var(--font-display);color:var(--text-primary)}
 .inst dd{font-size:17px;line-height:1.6;max-width:42em}
@@ -333,7 +333,7 @@ body{overflow-x:clip;background:#fff}
 .inst a:focus-visible,.scroll:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
 .inst .status{display:inline-block;margin-top:20px;padding:6px 12px;border-radius:4px;background:#e3fadd;color:#14420d;font-size:16px;font-weight:600;line-height:1.4}
 .inst h3{font:700 20px/1.3 var(--font-display);color:var(--text-primary)}
-#sponsor,#legal,#spForm{scroll-margin-top:88px}
+#sponsor,#legal,#crypto,#record{scroll-margin-top:88px}
 .tiers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:10px}
 .tier{display:flex;flex-direction:column;padding:24px 22px}
 .tier+.tier{border-left:1px solid var(--border)}
@@ -344,15 +344,8 @@ body{overflow-x:clip;background:#fff}
 .tier li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:5px;border:solid #1a8a05;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .btn2{display:inline-block;text-align:center;font:600 15px/1.2 var(--font-body);color:var(--text-primary);background:#fff;border:1.5px solid #b9bfb8;border-radius:6px;padding:12px 18px;cursor:pointer}
 .btn2:hover{border-color:#0a0a0a}.btn2.go{background:var(--green);border-color:var(--green)}.btn2.go:hover{border-color:#0a0a0a}
+.btn2:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}.btn2:disabled{opacity:.6}.btn2.sm{padding:8px 14px;font-size:14px}
 .inst .tax{margin-top:18px;font-size:15px;color:var(--text-primary)}
-.apply{display:grid;grid-template-columns:300px 1fr;gap:24px 40px;margin:44px 0;padding:32px;border-radius:10px;background:#f4f6f3}
-.apply p{font-size:16px;margin-top:8px}
-#spForm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#spForm .w{grid-column:1/-1}#spForm button{justify-self:start}
-#spForm label{font-size:14px;font-weight:600;color:var(--text-primary)}
-#spForm :is(input,select,textarea){display:block;width:100%;margin-top:6px;padding:11px 12px;font:400 16px/1.35 var(--font-body);color:var(--text-primary);background:#fff;border:1px solid #aeb5ac;border-radius:6px}
-#spForm textarea{resize:vertical}#spForm :is(input,select,textarea):focus-visible,.btn2:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}
-#spForm .err{margin:0;font-size:15px;color:var(--text-primary);font-weight:500}#spForm .err:empty{display:none}
 #wall h4{font-size:15px;font-weight:600;margin-top:22px}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:14px}.logos.big{grid-template-columns:repeat(4,1fr)}
 .slot,.logo{display:flex;align-items:center;justify-content:center;height:84px;border:1px solid var(--border);border-radius:8px;padding:14px}.big :is(.slot,.logo),.big.logos .slot{height:120px}
@@ -360,10 +353,32 @@ body{overflow-x:clip;background:#fff}
 .logo img{max-height:100%;object-fit:contain}.logos figcaption{font-size:14px;line-height:1.45;margin-top:8px}
 .inst .muted{font-size:15px;margin-top:12px;color:#5f655f}
 .inst .join{margin-top:28px;font-size:20px;color:var(--text-primary)}.inst .join a{font-weight:600;border-bottom:2px solid var(--green)}
-@media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}.tier:nth-child(3){border-left:0}.tier:nth-child(n+3){border-top:1px solid var(--border)}.apply{grid-template-columns:1fr}}
-@media(max-width:600px){.tiers,#spForm{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--border)}.apply{padding:22px 18px}.logos.big{grid-template-columns:1fr 1fr}}
-@media(max-width:768px){.inst{padding:104px 0 48px}.inst section{margin-top:52px}.cols,.inst dl>div{grid-template-columns:1fr}.loop{grid-template-columns:1fr;border-left:2px solid #1FBF00;margin-left:6px}.loop li{border:0;padding:0 0 20px 22px}.loop li::before{top:5px;left:-7px}}
+@media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}.tier:nth-child(3){border-left:0}.tier:nth-child(n+3){border-top:1px solid var(--border)}}
+@media(max-width:600px){.tiers{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--border)}.logos.big{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.inst{padding:104px 0 48px}.inst section{margin-top:52px}.inst dl>div{grid-template-columns:1fr}}
 @media(max-width:768px){.inst table{min-width:0}.inst thead{display:none}.inst :is(table,tbody,tr,th,td){display:block;width:auto!important}.inst tbody tr{padding:16px 0;border-bottom:1px solid var(--border)}.inst tbody :is(th,td){padding:2px 0;border:0}.inst td[data-l]{margin-top:6px}.inst td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--text-muted)}}
+.gap{margin:48px 0 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inst table.plain{min-width:0;font-size:16px}
+.inst .plain thead th{background:none;color:var(--text-muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--border)}
+.inst .plain tbody :is(th,td){padding:12px 12px 12px 0;width:auto;vertical-align:middle;color:var(--text-secondary)}
+.inst .plain tbody th{font:600 16px/1.4 var(--font-body);color:var(--text-primary)}
+.plain th small{font-weight:400;font-size:14px;color:var(--text-muted);margin-left:8px}
+#addr tbody th{width:210px;white-space:nowrap}#addr td:last-child{text-align:right;width:90px}
+.plain .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;color:var(--text-primary)!important}
+.plain .soon{color:#5f655f!important}
+.plain a{color:var(--text-primary);font-weight:600;border-bottom:2px solid var(--green)}
+.rechead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:4px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 64px;margin-bottom:36px;font-size:15px;color:#5f655f}
+.stats b{display:block;font:700 34px/1.15 var(--font-display);color:var(--text-primary)}
+#docs td{text-align:right}
+@media(max-width:768px){.why ol{padding-left:16px}.rechead{flex-direction:column;gap:0;margin-bottom:18px}
+.inst .plain thead{display:none}.inst .plain tbody tr{padding:10px 0}.inst .plain tbody :is(th,td){padding:1px 0}#docs td,#addr td:last-child{text-align:left}#addr td:last-child:not(:empty){padding-top:8px}}
+.more{display:flex;flex-wrap:wrap;gap:12px}
+.btn2.off{color:#5f655f;background:#f4f6f3;border-color:#d5dad3;cursor:default}
+.inst.sub section{margin-top:0}.inst.sub{min-height:70vh}
+.inst .crumb{font-size:15px;margin-bottom:10px}.crumb a{border-bottom:2px solid var(--green);color:var(--text-primary);font-weight:600}
+.inst.sub .rechead{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -388,7 +403,7 @@ body{overflow-x:clip;background:#fff}
 <h1>The Institute of Thermoeconomics</h1>
 <p class="status">Seeking 501(c)(6) legal status in 2027.</p>
 <h2 class="label" id="i-mission">Our mission</h2>
-<p class="lede">To establish and advance the science of Thermoeconomics. Our foundational research and engineering begins the mechanism known as "proof-of-work." We create the standards, benchmarks, evaluations, technologies, professionals, and economies who seek a decentralized internet.</p>
+<p class="lede">To establish and advance the science of Thermoeconomics. Our foundational research and engineering begins with the mechanism known as "proof-of-work." We create the standards, benchmarks, evaluations, technologies, professionals, and economies who seek a decentralized internet.</p>
 </header>
 
 <section class="container" aria-labelledby="i-do">
@@ -403,12 +418,14 @@ body{overflow-x:clip;background:#fff}
 </dl>
 </section>
 
-<section class="container" aria-labelledby="i-def">
+<section class="container why" aria-labelledby="i-def">
 <h2 id="i-def">Why proof of work</h2>
-<div class="cols">
-<p>Proof of work makes evidence costly to produce and cheap to check. Thermoeconomics starts here because three things meet in one act: a physical cost, a piece of public information, and an economic choice. A producer commits resources before knowing the outcome, and the market responds to what that commitment reveals. Anyone can then verify the result without trusting who made it.</p>
-<p>Thermoeconomics starts here because three things meet in one act: a physical cost, a piece of public information, and an economic choice. A producer commits resources before knowing the outcome, and the market responds to what that commitment reveals.</p>
-</div>
+<p>Proof of work makes evidence costly to produce and cheap to check. Thermoeconomics starts here because three things meet in one act:</p>
+<ol>
+<li><b>A physical cost.</b> A producer commits energy and equipment before knowing the outcome.</li>
+<li><b>A piece of public information.</b> Anyone can verify the result without trusting who made it.</li>
+<li><b>An economic choice.</b> The market responds to what that commitment reveals.</li>
+</ol>
 </section>
 
 <section class="container" aria-labelledby="i-scale">
@@ -426,98 +443,68 @@ body{overflow-x:clip;background:#fff}
 </tbody></table></div>
 </section>
 
-<section class="container" aria-labelledby="i-dyn">
-<h2 id="i-dyn">How the system moves</h2>
-<ol class="loop">
-<li><b>Judgment</b>A producer privately weighs expected reward against cost.</li>
-<li><b>Action</b>It commits energy and equipment, or it leaves.</li>
-<li><b>Evidence</b>Proofs arrive, and anyone can estimate the work behind them.</li>
-<li><b>Response</b>Difficulty and prices adjust, which changes the next judgment.</li>
-</ol>
-<div class="cols">
-<p>Competition drives this loop. Efficient producers can stay when rewards fall, and others leave. Better hardware lowers the energy each hash needs, but it also draws in more hashing, so a more efficient machine does not by itself mean a network that uses less energy.</p>
-<p>The limits matter as much as the signal. A proof shows that a rule was met, at a known expected amount of computation. It does not reveal the exact energy used or the producer’s costs, and it does not make any other claim true.</p>
-</div>
-</section>
-
-
 <section class="container" id="sponsor" aria-labelledby="i-sp">
 <h2 id="i-sp">Sponsor the work</h2>
 <p class="intro">We want steady support rather than one-time gifts, so every tier is a subscription that renews until you cancel. Sponsors have no say in benchmark results, rankings or certification.</p>
 <div class="tiers" id="tiers"></div>
 <p class="tax"><b>Contributions or gifts to the Institute of Thermoeconomics are not deductible as charitable contributions for federal income tax purposes.</b></p>
 
-<div class="apply">
-<div><h3>Request a tier</h3><p id="applyNote"></p></div>
-<form id="spForm" novalidate>
-<label>Name<input name="name" autocomplete="name" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>Organization (optional)<input name="org" autocomplete="organization"></label>
-<label>Tier<select name="tier"></select></label>
-<label class="w">Link to your logo and website (optional)<input name="link"></label>
-<label class="w">Message (optional)<textarea name="msg" rows="3"></textarea></label>
-<p class="w err" id="spMsg" role="alert"></p>
-<button class="btn2 go" type="submit">Email this request</button>
-</form>
-</div>
+<h3 class="gap" id="crypto">Donate crypto</h3>
+<p class="intro" id="cryptoIntro"></p>
+<div class="scroll"><table class="plain" id="addr"><thead><tr><th scope="col">Coin</th><th scope="col">Address</th><th scope="col"><span class="sr">Copy</span></th></tr></thead><tbody></tbody></table></div>
 
-<h3 id="wallTitle">Our sponsors</h3>
+<h3 class="gap" id="wallTitle">Our sponsors</h3>
 <div id="wall"></div>
 </section>
 
-<section class="container" id="legal" aria-labelledby="i-legal">
-<h2 id="i-legal">Legal status and administration</h2>
-<dl>
-<div><dt>Status</dt><dd>The Institute is in formation and is seeking 501(c)(6) legal status in 2027. That is the federal tax category for business leagues and trade associations. It does not have this status yet.</dd></div>
-<div><dt>Steps to launch</dt><dd>Incorporate as a nonprofit corporation, adopt bylaws, seat a board, sign the first member agreements, then apply to the IRS.</dd></div>
-<div><dt>Governance</dt><dd>Members elect the board, with one vote for each member organization. Founding sponsors are members and have the same single vote.</dd></div>
-<div><dt>Payments</dt><dd id="payNote"></dd></div>
-</dl>
+<section class="container" id="more" aria-label="Records and contact">
+<!-- To link these later, replace each <span ...> with <a class="btn2" href="/donations.html"> or <a class="btn2" href="/governance.html">, and close with </a>. -->
+<div class="more"><span class="btn2 off">Donation history</span><span class="btn2 off">Governance</span></div>
 <p class="join">If you want to help build the Institute, send an email to <a href="mailto:team@thermoeconomics.info">team@thermoeconomics.info</a>.</p>
 </section>
 </main>
+<script src="/institute-data.js"></script>
 <script>
 // ---------------- EDIT HERE ----------------
 // pay:      a recurring Stripe Payment Link (https://buy.stripe.com/...). Leave '' until the Institute has its own account.
-//           While it is empty, the tier's button goes to the request form. Once it is set, the button opens a renewing subscription.
+//           While it is empty, the tier's button writes an email to the team. Once it is set, the button opens a renewing subscription.
 // portal:   your Stripe customer portal link, where sponsors change or cancel a subscription.
 // sponsors: { name:'Example', tier:'Founding sponsor', logo:'sponsors/example.svg', url:'https://example.com', shout:'One line of thanks.' }
 const EMAIL='team@thermoeconomics.info', PORTAL='';
 const TIERS=[
- {name:'Supporter',price:'$25',per:'month',pay:'',gets:['Your name on this page','Quarterly progress update']},
- {name:'Builder',price:'$250',per:'month',pay:'',gets:['Your logo and link on this page','A thank-you in each quarterly update','Quarterly progress update']},
- {name:'Member',price:'$10,000',per:'year',pay:'',gets:['One vote in board elections','A seat in working groups, and the right to propose studies','Your logo in the member row']},
- {name:'Founding sponsor',price:'$60,000',per:'year',pay:'',gets:['Everything in Member, with dues included','Your logo first and largest on this page','Named in every published report','May suggest reviewers for independent selection']}
+ {name:'Supporter',price:'$25',per:'month',pay:'',gets:['Access to working meetings','Your name on this page']},
+ {name:'Builder',price:'$250',per:'month',pay:'',gets:['Developer support','Weekly calendar access','Your logo and link on this page']},
+ {name:'Member',price:'$10,000',per:'year',pay:'',gets:['Premier branding access','Sponsorship slots in our media','Lead on the steering committee']},
+ {name:'Founding sponsor',price:'$60,000',per:'year',pay:'',gets:['Everything in Member','A vote in board elections','Developer recruiting and placement','Your logo first and largest on this page']}
 ];
 const SPONSORS=[];
 // -------------------------------------------
 (()=>{
-const $=i=>document.getElementById(i),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},safe=u=>/^https:\/\//.test(u||''),form=$('spForm'),F=form.elements,open=TIERS.some(t=>safe(t.pay));
+const $=i=>document.getElementById(i),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},safe=u=>/^https:\/\//.test(u||''),mail=n=>'mailto:'+EMAIL+'?subject='+encodeURIComponent(n+' tier'),open=TIERS.some(t=>safe(t.pay));
 for(const t of TIERS){
- const live=safe(t.pay),b=el('a',{className:'btn2'+(t.name==='Founding sponsor'?' go':''),href:live?t.pay:'#spForm',textContent:live?'Subscribe':'Request'});b.setAttribute('aria-label',(live?'Subscribe as ':'Request ')+t.name);
- if(!live)b.onclick=()=>{F.tier.value=t.name;setTimeout(()=>F.name.focus({preventScroll:true}),350)};
+ const live=safe(t.pay),b=el('a',{className:'btn2'+(t.name==='Founding sponsor'?' go':''),href:live?t.pay:mail(t.name),textContent:live?'Subscribe':'Email us'});b.setAttribute('aria-label',(live?'Subscribe as ':'Email us about ')+t.name);
  $('tiers').append(el('div',{className:'tier'},el('h3',{textContent:t.name}),el('p',{className:'price'},t.price,el('span',{textContent:' a '+t.per})),el('ul',{},...t.gets.map(g=>el('li',{textContent:g}))),b));
- F.tier.append(new Option(`${t.name}, ${t.price} a ${t.per}`,t.name));
 }
-$('applyNote').textContent=open?'Have a question first, or want to pay by invoice? Send us a note.':'We are not taking payments until the Institute is formed. Tell us which tier you want and we will write to you when it opens. This is not a commitment.';
-$('payNote').append(open?'Subscriptions renew automatically each month or year until you cancel. ':'No payment is taken before the Institute is formed. Subscriptions will then renew automatically each month or year until you cancel.');
-if(open)$('payNote').append(safe(PORTAL)?el('a',{href:PORTAL,textContent:'Change or cancel a subscription'}):'To change or cancel, email '+EMAIL+'.');
-form.onsubmit=e=>{
- e.preventDefault();const v=n=>F[n].value.trim();
- if(!v('name')){$('spMsg').textContent='Enter your name.';F.name.focus();return}
- if(!F.email.value||!F.email.checkValidity()){$('spMsg').textContent='Enter a valid email address.';F.email.focus();return}
- const body=[['Name','name'],['Email','email'],['Organization','org'],['Tier','tier'],['Logo and website','link'],['Message','msg']].filter(([,n])=>v(n)).map(([l,n])=>l+': '+v(n)).join('\r\n');
- $('spMsg').textContent='Your email app should open with the request filled in. Press send there. If nothing opens, write to '+EMAIL+'.';
- location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Sponsorship request: '+v('tier'))+'&body='+encodeURIComponent(body);
-};
+if(open)$('tiers').after(el('p',{className:'muted'},'Subscriptions renew automatically until you cancel. ',safe(PORTAL)?el('a',{href:PORTAL,textContent:'Change or cancel a subscription'}):'To change or cancel, email '+EMAIL+'.'));
 const wall=$('wall'),order=[...TIERS].reverse();
-if(!SPONSORS.length){wall.append(el('div',{className:'logos big'},...Array.from({length:4},()=>el('a',{className:'slot',href:'#spForm',textContent:'Your logo here',onclick:()=>{F.tier.value='Founding sponsor'}}))),el('p',{className:'muted',textContent:'The first four founding sponsors will appear here.'}))}
+if(!SPONSORS.length){wall.append(el('div',{className:'logos big'},...Array.from({length:4},()=>el('a',{className:'slot',href:mail('Founding sponsor'),textContent:'Your logo here'}))),el('p',{className:'muted',textContent:'The first four founding sponsors will appear here.'}))}
 else for(const t of order){
  const l=SPONSORS.filter(s=>s.tier===t.name);if(!l.length)continue;
  wall.append(el('h4',{textContent:t.name+(l.length>1?'s':'')}),t.name==='Supporter'?el('p',{textContent:l.map(s=>s.name).join(', ')}):el('div',{className:'logos'+(t.name==='Founding sponsor'?' big':'')},...l.map(s=>{
   const k=s.logo?el('img',{src:s.logo,alt:s.name,loading:'lazy'}):el('b',{textContent:s.name}),c=safe(s.url)?el('a',{className:'logo',href:s.url,target:'_blank',rel:'noopener sponsored'},k):el('div',{className:'logo'},k);
   return el('figure',{},c,...(s.shout?[el('figcaption',{textContent:s.shout})]:[]))})));
 }
+
+// ---- crypto addresses, from institute-data.js
+const D=window.INSTITUTE||{addresses:[],donations:[],statements:[]},B58='[1-9A-HJ-NP-Za-km-z]',B32='[02-9ac-hj-np-z]';
+const LOOKS={BTC:`([13]${B58}{25,34}|bc1${B32}{39,59})`,QUAI:'0x[0-9a-fA-F]{40}',QI:'0x[0-9a-fA-F]{40}',ETC:'0x[0-9a-fA-F]{40}',LTC:`([LM3]${B58}{25,34}|ltc1${B32}{39,59})`,BCH:`((bitcoincash:)?[qp]${B32}{41}|[13]${B58}{25,34})`,DOGE:`[DA9]${B58}{25,34}`,XMR:`[48]${B58}{94}(${B58}{11})?`,ZEC:`(t[13]${B58}{33}|zs1${B32}{75}|u1${B32}{50,500})`,KAS:`kaspa:${B32}{61,63}`};
+let live=0;
+for(const a of D.addresses){
+ const v=(a.address||'').trim(),good=v&&(!LOOKS[a.symbol]||new RegExp('^'+LOOKS[a.symbol]+'$').test(v));if(v&&!good)console.warn(a.coin+' address does not look right, so it is not shown: '+v);if(good)live++;
+ const b=el('button',{type:'button',className:'btn2 sm',textContent:'Copy'});b.setAttribute('aria-label','Copy '+a.coin+' address');b.onclick=async()=>{try{await navigator.clipboard.writeText(v);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>{b.textContent='Copy'},1600)};
+ $('addr').tBodies[0].append(el('tr',{},el('th',{scope:'row'},a.coin,el('small',{textContent:a.symbol})),el('td',{className:good?'mono':'soon',textContent:good?v:'Address coming soon'}),el('td',{},...(good?[b]:[]))));
+}
+$('cryptoIntro').textContent='Crypto donations are the lifeblood of the Institute. '+(live?'They can’t be reversed, so check the first and last characters of the address before you send, and send only the coin named beside it.':'These are the coins we plan to accept. Please wait for an address to appear here before you send anything.');
 })();
 </script>
     <footer class="footer">
