@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkBench — Thermoeconomics</title>
+    <meta name="description" content="18 work-based protocols evaluated against the same 35 benchmarks, toward a shared standard.">
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thermoeconomics.info/workbench.html">
+    <meta property="og:title" content="WorkBench — Thermoeconomics">
+    <meta property="og:description" content="18 work-based protocols evaluated against the same 35 benchmarks, toward a shared standard.">
+    <meta property="og:image" content="https://thermoeconomics.info/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WorkBench — Thermoeconomics">
+    <meta name="twitter:description" content="18 work-based protocols evaluated against the same 35 benchmarks, toward a shared standard.">
+    <meta name="twitter:image" content="https://thermoeconomics.info/og-image.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+/* ============================================
+           RESET & DESIGN SYSTEM
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #39FF14;
+            --green-glow: rgba(57, 255, 20, 0.15);
+            --green-subtle: rgba(57, 255, 20, 0.06);
+            --bg: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #0A0A0A;
+            --text-secondary: #3A3A3A;
+            --text-muted: #6B6B6B;
+            --border: #E0E0E0;
+            --border-light: #F0F0F0;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --max-width: 1120px;
+            --section-padding: 120px 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img, iframe, video, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================
+           UTILITY
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .overline {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 20px;
+            background: var(--text-primary);
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 42px;
+            overflow-wrap: anywhere;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           NAV
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            background: var(--green);
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            box-shadow: 0 0 20px var(--green-glow);
+            transform: translateY(-1px);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-mobile-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            position: relative;
+            z-index: 2;
+            background: #000000;
+            color: #A8A8A8;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.03);   /* a small shadow cast upward, so the footer sits out in front of the page */
+            padding: 28px 0;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-brand-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand-name span {
+            color: var(--green);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .footer-brand-desc {
+            font-size: 13px;
+            line-height: 1.55;
+            max-width: 340px;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 4px;
+        }
+
+        .footer-col a {
+            font-size: 13px;
+            color: #A8A8A8;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ============================================
+           NAV: black, at every scroll position
+           ============================================ */
+        .nav { --nb: 10, 10, 10; --na: 1; --nf: 255, 255, 255; --nm: 170, 170, 170; --nl: 40, 40, 40; --nla: 1;
+               background: rgba(var(--nb), var(--na)); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        .nav-logo { color: rgb(var(--nf)); }
+        .nav-links a { color: rgb(var(--nm)); }
+        .nav-links a:hover { color: rgb(var(--nf)); }
+        .nav-cta { color: #0A0A0A !important; }
+        .nav-mobile-toggle span { background: rgb(var(--nf)); }
+        @media (max-width: 768px) {
+            .nav-links { background: rgba(var(--nb), 0.98); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        }
+        @media (max-width: 1024px) {
+            .footer-top { grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
+            .footer-top > div:first-child { grid-column: 1 / -1; }
+        }
+
+@media(max-width:980px){.nav-links{gap:15px}}
+@media(max-width:900px){.container{padding:0 24px}.section-title{font-size:32px}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:24px;gap:20px;background:#0a0a0a}.nav-links.open{display:flex}.nav-mobile-toggle{display:block}}
+@media(max-width:600px){.container{padding:0 20px}.section-title{font-size:26px}.footer-top{grid-template-columns:1fr}}
+/* ---- WorkBench: every benchmark (rows) against every blockchain (columns) ---- */
+body{overflow-x:clip}
+#workbench{scroll-margin-top:64px}
+#workbench{background:var(--bg-white);padding:128px 0 88px}
+.wb-wrap{width:100%;max-width:1480px;margin:0 auto;padding:0 32px}
+.wb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}
+.wb-head .section-title{margin:0 0 14px}
+.wb-intro{max-width:720px}
+.wb-intro p{font-size:16px;line-height:1.65;color:var(--text-secondary);margin-bottom:12px}
+.wb-intro summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--text-primary)}
+.wb-intro details p{font-size:15px;margin:10px 0 0}
+.wb-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding-top:6px}
+#workbench button,.wb-d button{font-family:var(--font-body);cursor:pointer}
+.wb-btn{font-size:14px;font-weight:600;padding:11px 18px;border-radius:6px;border:1.5px solid var(--border);background:#fff;color:var(--text-primary);white-space:nowrap}
+.wb-btn:hover{border-color:var(--text-primary)}
+.wb-btn.go{background:var(--green);border-color:var(--green)}
+.wb-btn:disabled{opacity:.6;cursor:wait}
+#wb-table{width:100%;min-width:1330px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;color:var(--text-primary);font-variant-numeric:tabular-nums}
+#wb-table col.m{width:210px}
+#wb-table th,#wb-table td{border-bottom:1px solid #e6e8e5;padding:0;text-align:center}
+#wb-table thead th{position:sticky;top:64px;z-index:2;height:54px;background:#0a0a0a;color:#fff;font-size:11.5px;font-weight:600;line-height:1.2;padding:4px 3px;border:0}
+#wb-table tbody th[scope=row]{position:sticky;left:0;z-index:1;background:#fff;text-align:left;font-weight:500;line-height:1.25;padding:7px 10px 7px 12px}
+#wb-table th small{display:block;font-size:11.5px;font-weight:400;color:#5f655f}
+#wb-table thead th:first-child{left:0;z-index:3;text-align:left;padding-left:12px}
+#wb-table .cat th{background:#eef1ed;text-align:left;border-bottom:1px solid #fff}
+#wb-table .cat button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;border:0;background:none;color:inherit;font-family:var(--font-display);font-size:14px;font-weight:700;text-align:left;padding:0 12px}
+#wb-table .cat button:hover{background:#e1e7df}
+#wb-table .cat button>span{position:sticky;left:12px;display:flex;align-items:center;gap:10px}
+#wb-table .cat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#wb-table .cat [aria-expanded=true] svg{transform:rotate(90deg)}
+#wb-table .cat em{font:400 13px var(--font-body);color:#5f655f}
+#wb-table .cat button:focus-visible{outline:2px solid #0a0a0a;outline-offset:-2px}
+#wb-table td{border-left:1px solid #f0f2ef;height:46px}
+#wb-table td button{display:block;width:100%;height:46px;border:0;background:none;color:inherit;font-size:13px;padding:0 2px;overflow:hidden;text-overflow:ellipsis}
+#wb-table td button.has{font-weight:600;line-height:1.25}
+#wb-table td button small{display:block;font-size:11px;font-weight:400;color:#5f655f}
+#wb-table td.top{background:#e3fadd}
+#wb-table td.top small{color:#1d5c14}
+#wb-table td button.note{color:#5f655f;font-size:12px}
+#wb-table td button.none::before{content:"+";color:#b9bfb8}
+#wb-table tbody tr:hover :is(th[scope=row],td){background:#f4faf2}
+#wb-table td button:hover{background:#d9f7d2}
+#wb-table td button.none:hover::before{color:#0a0a0a}
+#wb-table td button:focus-visible{outline:2px solid #0a0a0a;outline-offset:-2px}
+#wb-status{min-height:22px;margin-top:14px;font-size:14px;color:var(--text-muted)}
+.wb-d{margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:12px;padding:26px;color:var(--text-primary)}
+.wb-d::backdrop{background:rgba(10,10,10,.55)}
+.wb-d h3{font:700 20px/1.25 var(--font-display)}
+.wb-d p{font-size:14px;line-height:1.5;color:var(--text-secondary);margin-top:8px}
+.wb-d .now{margin-top:10px;border-left:2px solid var(--green);padding-left:12px;overflow-wrap:anywhere}
+.wb-d .now.wait{border-color:#c9a227}
+.wb-d .now small{display:block;font-size:12.5px;color:#5f655f}
+.wb-d .now .acts{justify-content:flex-start;margin-top:8px}
+.wb-d h4{font-size:13px;font-weight:600;margin-top:16px}
+#wb-wl{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#wb-wl .wb-btn{display:flex;align-items:center;gap:10px;text-align:left}
+#wb-wl img{width:22px;height:22px}
+[hidden]{display:none!important}
+.wb-d label{display:block;font-size:13px;font-weight:600;margin-top:16px}
+.wb-d :is(input,select,textarea){display:block;width:100%;margin-top:5px;padding:10px 12px;font:400 16px/1.35 var(--font-body);color:inherit;background:#fff;border:1px solid #c9cec8;border-radius:6px}
+.wb-d input:disabled{background:#f1f2f0}
+.wb-d textarea{height:76px;resize:vertical}
+.wb-d .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#wb-msg{color:#a3260f!important}
+#wb-msg:empty{display:none}
+#wb-proof{display:none}
+@media(max-width:1393px){
+ .wb-scroll{overflow:auto;max-height:calc(100vh - 110px);border:1px solid #e6e8e5;border-radius:8px}
+ #wb-table thead th{top:0}
+}
+@media(max-width:768px){#workbench{padding:100px 0 60px}.wb-wrap{padding:0 16px}.wb-head{flex-direction:column}.wb-acts{justify-content:flex-start}#wb-table{min-width:1290px}#wb-table col.m{width:136px}#wb-table tbody th[scope=row]{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="/index.html#hero" class="nav-logo">thermoeconomics<span>.info</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/index.html#foundations">Foundations</a></li>
+                <li><a href="/index.html#proof">Proof</a></li>
+                <li><a href="/index.html#learn">Learn</a></li>
+                <li><a href="/index.html#book">Book</a></li>
+            </ul>
+            <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+<main>
+    <section id="workbench" aria-labelledby="wb-title">
+<div class="wb-wrap">
+<div class="wb-head"><div class="wb-intro"><h1 class="section-title" id="wb-title">WorkBench</h1>
+<p>There is no shared standard for comparing protocols that run on work. The Institute of Thermoeconomics is beginning to build one. We are evaluating 18 work-based protocols against the same 35 benchmarks, with the same units and methods, so that a result for one can be fairly compared with a result for another.</p>
+<p>This is a first draft of that standard. Methods will change as people reproduce results and challenge them.</p>
+<details><summary>How results are ranked</summary><p>Anyone can sign in with a wallet and add a result. A reviewer checks the source before it appears. When several people report the same benchmark, the table shows the median, and measured results replace estimates and simulations. Protocols are ranked where a benchmark has a clear better direction. Energy efficiency, proof surprisal, fee share and algorithm activation are not ranked.</p></details></div>
+<div class="wb-acts"><button type="button" class="wb-btn go" id="wb-sign" hidden>Sign in with wallet</button><button type="button" class="wb-btn" id="wb-all">Open all</button><button type="button" class="wb-btn" id="wb-csv">Download CSV</button></div></div>
+<div class="wb-scroll" id="wb-scroll"><table id="wb-table" aria-labelledby="wb-title"></table></div>
+<p id="wb-status" role="status"></p>
+</div>
+<dialog class="wb-d" id="wb-dialog" aria-labelledby="wb-name"><form novalidate>
+<h3 id="wb-name"></h3><p id="wb-method"></p><div id="wb-results"></div><div id="wb-review"></div>
+<div id="wb-fields">
+<label>Evidence type<select name="kind"></select></label>
+<label><span id="wb-unit"></span><input name="value" type="text" inputmode="decimal" autocomplete="off"></label>
+<label>Source, date, sample, uncertainty<textarea name="notes" maxlength="1000"></textarea></label>
+</div><div id="wb-proof"></div><p id="wb-msg" role="alert"></p>
+<div class="acts"><button type="button" class="wb-btn" id="wb-cancel">Cancel</button><button type="submit" class="wb-btn go">Add result</button></div>
+</form></dialog>
+<dialog class="wb-d" id="wb-wallets" aria-labelledby="wb-wt"><h3 id="wb-wt">Choose a wallet</h3><p id="wb-wp"></p><div id="wb-wl"></div><div class="acts"><button type="button" class="wb-btn" id="wb-wc">Cancel</button></div></dialog>
+<script type="application/json" id="wb-catalog">{"groups": ["Thermodynamic efficiency", "Information geometry", "Consensus security", "Scalability & verification", "Decentralization & economics", "Privacy & confidentiality", "Cryptographic agility"], "protocols": [{"id": "bitcoin", "name": "Bitcoin", "work": "SHA-256d", "traits": "M", "full": "Bitcoin"}, {"id": "bitcoin-cash", "name": "BCH", "work": "SHA-256d", "traits": "M", "full": "Bitcoin Cash"}, {"id": "litecoin", "name": "Litecoin", "work": "Scrypt", "traits": "M", "full": "Litecoin"}, {"id": "dogecoin", "name": "Dogecoin", "work": "AuxPoW", "traits": "M", "full": "Dogecoin"}, {"id": "monero", "name": "Monero", "work": "RandomX", "traits": "P", "full": "Monero"}, {"id": "zcash", "name": "Zcash", "work": "Equihash", "traits": "P", "full": "Zcash"}, {"id": "kaspa", "name": "Kaspa", "work": "BlockDAG", "traits": "D", "full": "Kaspa"}, {"id": "quai", "name": "Quai", "work": "PoEM & workshares", "traits": "MA", "full": "Quai Network"}, {"id": "ethereum-classic", "name": "ETC", "work": "Etchash", "traits": "", "full": "Ethereum Classic"}, {"id": "nervos-network", "name": "Nervos", "work": "Eaglesong", "traits": "", "full": "Nervos Network"}, {"id": "ergo", "name": "Ergo", "work": "Autolykos", "traits": "", "full": "Ergo"}, {"id": "dash", "name": "Dash", "work": "X11", "traits": "", "full": "Dash"}, {"id": "hathor", "name": "Hathor", "work": "Transaction DAG", "traits": "MD", "full": "Hathor"}, {"id": "digibyte", "name": "DigiByte", "work": "Five algorithms", "traits": "A", "full": "DigiByte"}, {"id": "starknet", "name": "Starknet", "work": "Bitcoin AuxPoW", "traits": "M", "full": "Starknet L1 (lab)"}, {"id": "ravencoin", "name": "Ravencoin", "work": "KAWPOW", "traits": "M", "full": "Ravencoin"}, {"id": "pearl", "name": "Pearl", "work": "AI matrix products", "traits": "C", "full": "Pearl"}, {"id": "nockchain", "name": "Nockchain", "work": "ZK proof generation", "traits": "C", "full": "Nockchain"}], "tests": [{"name": "Energy efficiency", "unit": "work units/J", "method": "Meter wall power at a fixed workload. Define the algorithm and unit of work."}, {"name": "Settlement energy", "unit": "J/payment", "method": "Divide allocated network energy by settled payments at the same load and confidence.", "better": "low"}, {"name": "Security efficiency", "unit": "USD/MWh", "method": "Divide modeled reversal cost by mining energy over the same interval.", "better": "high"}, {"name": "Work utilization", "unit": "%", "method": "Estimate the share of sampled mining effort credited by consensus.", "better": "high"}, {"name": "Useful computation", "unit": "tasks/J", "method": "Count independently validated external tasks per joule at fixed output quality.", "better": "high"}, {"name": "Proof surprisal", "unit": "bits/J", "method": "Divide −log₂ of proof success probability by mean joules per proof."}, {"name": "Fisher information", "unit": "1/J", "method": "Estimate Fisher information about log work rate per joule under a stated arrival model.", "better": "high"}, {"name": "Estimation error", "unit": "%", "method": "Compare inferred work rate with metered ground truth using mean absolute percentage error.", "better": "low"}, {"name": "Information retained", "unit": "%", "method": "Compare Fisher information in public consensus data with full observations of the same parameter.", "better": "high"}, {"name": "Difficulty recovery", "unit": "minutes", "method": "After a 20% work rate step in simulation, time recovery to within 5% of target over a specified window.", "better": "low"}, {"name": "Settlement latency", "unit": "seconds", "method": "Model time to one in a million reversal risk under a common adversary and delay model.", "better": "low"}, {"name": "Reversal cost", "unit": "USD", "method": "Model net cost to reverse the same settled transfer over a fixed horizon.", "better": "high"}, {"name": "Inclusion rate", "unit": "%", "method": "Measure valid test payments included within a fixed deadline under a simulated censorship scenario.", "better": "high"}, {"name": "Partition recovery", "unit": "seconds", "method": "Time convergence after a controlled split in a private test network. Record divergence in notes.", "better": "low"}, {"name": "Reorganizations", "unit": "per 10k blocks", "method": "Count observed reorganizations per 10,000 blocks and record depths.", "better": "low"}, {"name": "Secure throughput", "unit": "payments/s", "method": "Sustain a common payment workload for one hour at the settlement target.", "better": "high"}, {"name": "Scaling elasticity", "unit": "ratio", "method": "Divide log throughput change by log resource change across two controlled runs.", "signed": true, "better": "high"}, {"name": "Verification asymmetry", "unit": "ratio", "method": "Divide mean proof generation energy by independent verification energy.", "better": "high"}, {"name": "Node cost", "unit": "USD/month", "method": "Price the least expensive full node that keeps up under the reference load.", "better": "low"}, {"name": "State growth", "unit": "MB/million", "method": "Measure persistent state growth per million transfers under identical retention rules.", "signed": true, "better": "low"}, {"name": "Control threshold", "unit": "entities", "method": "Count independent controllers needed to exceed a specified share. Disclose ownership assumptions.", "better": "high"}, {"name": "Mining entropy", "unit": "effective entities", "method": "Exponentiate Shannon entropy of mining shares in nats, grouping common ownership.", "better": "high"}, {"name": "Mining entry cost", "unit": "USD", "method": "Price the smallest competitive mining setup at fixed power prices and payback horizon.", "better": "low"}, {"name": "Fee share", "unit": "%", "method": "Divide fees by total miner compensation over a common period."}, {"name": "Purchasing power", "unit": "% annualized", "method": "Measure volatility of daily log returns against the same published basket.", "better": "low"}, {"name": "Linkability", "unit": "% correct", "method": "Score sender and recipient matches on labeled synthetic transfers with equal candidate counts.", "better": "low"}, {"name": "Anonymity set", "unit": "effective users", "method": "Raise two to the conditional entropy in bits of synthetic sender identities.", "better": "high"}, {"name": "Amount leakage", "unit": "bits", "method": "Estimate mutual information between synthetic amounts and public observations.", "better": "low"}, {"name": "Origin privacy", "unit": "% correct", "method": "Score source attribution on simulated network traces against a fixed baseline.", "better": "low"}, {"name": "Privacy overhead", "unit": "% extra energy", "method": "Compare private and public transfers at equal load. Record size and latency differences.", "signed": true, "better": "low"}, {"name": "Crypto inventory", "unit": "% covered", "method": "Audit which signature, hash, proof and key dependencies have a documented version and replacement path.", "better": "high"}, {"name": "Algorithm activation", "unit": "hours", "method": "Time a rehearsed upgrade from approved release to activation across a controlled node fleet."}, {"name": "Version compatibility", "unit": "% passed", "method": "Run published legacy and new transaction vectors across the transition. Check expected acceptance and rejection.", "better": "high"}, {"name": "Key migration", "unit": "% migrated", "method": "Measure test balances moved to the new key scheme by a fixed deadline and reconcile ownership.", "better": "high"}, {"name": "Retirement readiness", "unit": "% passed", "method": "After retirement, check rejection of new deprecated signatures and successful replay of valid historical blocks.", "better": "high"}]}</script>
+<script>
+(()=>{
+const $=s=>document.getElementById('wb-'+s),C=JSON.parse($('catalog').textContent),P=C.protocols,T=C.tests,G=C.groups,table=$('table'),dialog=$('dialog'),form=dialog.querySelector('form'),F=form.elements,go=form.querySelector('.go');
+const KINDS=['Lab measurement','Mainnet observation','Estimate','Simulation','Unavailable','Unsupported'];
+// Results come from the site's own database. On a static host they stay as drafts on this device.
+let online=false,tag='',live=new Map(),waiting={},gated=null,cur=null,busy=false,me=null;
+const store={get(){try{return JSON.parse(localStorage.getItem('wb-drafts'))||{}}catch{return{}}},set(v){try{localStorage.setItem('wb-drafts',JSON.stringify(v));return true}catch{return false}}};
+const drafts=store.get(),id=(p,t)=>P[p].id+'-'+(t+1);
+const gate=()=>gated||(gated=import('/__hashgate/widget.js').catch(e=>{gated=null;throw e}));
+const num=v=>v&&(Math.abs(v)>=1e6||Math.abs(v)<1e-3)?Number(v).toExponential(1):Number(v).toLocaleString('en-US',{maximumSignificantDigits:5});
+const el=(t,o={},...kids)=>{const e=Object.assign(document.createElement(t),o);e.append(...kids);return e};
+
+const cells=[],groups=[];
+table.append(el('colgroup',{},el('col',{className:'m'}),...P.map(()=>el('col'))),el('thead',{},el('tr',{},el('th',{scope:'col',textContent:'Benchmark'}),...P.map(p=>el('th',{scope:'col',title:`${p.full}, ${p.work}`,textContent:p.name})))));
+G.forEach((g,i)=>{
+ const label=el('span'),count=el('em'),btn=el('button',{type:'button'},label);label.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>';label.append(g,count);
+ const body=el('tbody',{},el('tr',{className:'cat'},el('th',{colSpan:P.length+1,scope:'rowgroup'},btn)));groups.push({btn,count,rows:[]});btn.onclick=()=>{toggle(i,btn.getAttribute('aria-expanded')!=='true')};
+ T.slice(i*5,i*5+5).forEach((t,j)=>{const n=i*5+j;cells[n]=[];const row=el('tr',{},el('th',{scope:'row',title:t.method},t.name,el('small',{textContent:t.unit})),...P.map((_,p)=>{
+  const b=el('button',{type:'button',tabIndex:n||p?-1:0});b.onclick=()=>edit(p,n);b.onfocus=()=>{table.querySelector('td button[tabindex="0"]').tabIndex=-1;b.tabIndex=0};
+  b.onkeydown=e=>{const m={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!m)return;e.preventDefault();let y=n+m[1];while(cells[y]&&cells[y][0].closest('tr').hidden)y+=m[1];cells[y]?.[p+m[0]]?.focus()};
+  cells[n][p]=b;return el('td',{},b)}));body.append(row);groups[i].rows.push(row)});
+ table.append(body);
+});
+function toggle(i,on){groups[i].btn.setAttribute('aria-expanded',on);groups[i].rows.forEach(r=>{r.hidden=!on});
+ const f=table.querySelector('td button[tabindex="0"]');if(f.closest('tr').hidden){const b=table.querySelector('tr:not([hidden]) td button');if(b){f.tabIndex=-1;b.tabIndex=0}}
+ $('all').textContent=groups.every(g=>g.btn.getAttribute('aria-expanded')==='true')?'Close all':'Open all'}
+$('all').onclick=()=>{const on=$('all').textContent==='Open all';groups.forEach((_,i)=>toggle(i,on))};
+// rank 1 is best. A benchmark is ranked only if it has a clear better direction and at least two results.
+function ranks(n){const d=T[n].better,v=P.map((_,i)=>live.get(id(i,n))?.value??null),has=v.filter(x=>x!=null);return!d||has.length<2?[]:v.map(x=>x==null?0:1+has.filter(y=>d==='high'?y>x:y<x).length)}
+function draw(){
+ groups.forEach((g,i)=>{const c=T.slice(i*5,i*5+5).reduce((s,_,j)=>s+P.filter((_,p)=>live.has(id(p,i*5+j))).length,0);g.count.textContent=c+' of '+P.length*5});
+ T.forEach((t,n)=>{const rk=ranks(n);P.forEach((p,i)=>{
+  const k=id(i,n),e=live.get(k),b=cells[n][i];let text='',cls='none',say='empty, add a result';
+  if(e){text=e.value!=null?num(e.value):e.kind==='Unavailable'?'N/A':'Unsup.';cls=e.value!=null?'has':'note';say=e.value!=null?text+' '+t.unit:e.kind}
+  else if(drafts[k]){text='Draft';cls='note';say='draft on this device'}
+  else if(waiting[k]){text='Review';cls='note';say='waiting for review'}
+  b.textContent=text;if(rk[i]){b.append(el('small',{textContent:'#'+rk[i]}));say+=`, rank ${rk[i]}`}b.parentElement.className=rk[i]===1?'top':'';b.className=cls;b.setAttribute('aria-label',`${p.full}, ${t.name}: ${say}`);
+ })});
+}
+async function pull(){
+ const opt={headers:tag?{'if-none-match':tag}:{},cache:'no-store'};
+ try{
+  let r=await fetch('/api/workbench',opt);
+  if(r.status===402)r=await (await gate()).hashGateFetch('/api/workbench',opt);
+  if(!r.ok||!/json/.test(r.headers.get('content-type')||''))return;
+  const d=await r.json();online=true;tag=r.headers.get('etag')||'';live=new Map(d.entries.map(e=>[e.cell,e]));waiting=d.waiting||{};draw();if($('sign').hidden)whoami();
+ }catch{}
+}
+const noVal=()=>KINDS.indexOf(F.kind.value)>3,msg=t=>{$('msg').textContent=t};
+F.kind.append(...KINDS.map(k=>new Option(k)));F.kind.onchange=()=>{F.value.disabled=noVal()};
+function unlock(){ // start the proof when the form opens, so it is ready by the time someone has typed
+ $('proof').replaceChildren();
+ return gate().then(()=>{if(!dialog.open)return;const w=document.createElement('hashgate-verify');w.setAttribute('field-name','x402_verify');w.setAttribute('auto','false');$('proof').replaceChildren(w);w.minted=0;w.job=w.verify().then(()=>{w.minted=Date.now()}).catch(()=>{});return w});
+}
+const result=(e,t,wait)=>el('div',{className:'now'+(wait?' wait':'')},el('p',{style:'margin:0',textContent:(e.value!=null?num(e.value)+' '+t.unit:e.kind)+'. '+e.notes}),el('small',{textContent:`${e.value!=null?e.kind+', ':''}${e.author}, ${e.created.slice(0,10)}`}));
+function mode(){ // what the dialog offers depends on who is looking
+ $('fields').hidden=online&&!me;go.textContent=!online?'Save draft':me?'Add result':'Sign in to add a result';
+}
+function edit(p,t){
+ cur=[p,t];const k=id(p,t),e=live.get(k),d=drafts[k];form.reset();if(d)for(const f of['kind','value','notes'])F[f].value=d[f]||'';
+ $('name').textContent=`${P[p].full}: ${T[t].name}`;$('method').textContent=T[t].method;$('unit').textContent=`Result (${T[t].unit})`;
+ $('results').replaceChildren();if(e){if(e.used>1)$('results').append(el('h4',{textContent:`Median of ${e.used} ${e.kind} results: ${num(e.value)} ${T[t].unit}`}));$('results').append(...e.results.map(x=>result(x,T[t])))}
+ $('review').replaceChildren();mode();msg('');F.kind.onchange();if(!dialog.open)dialog.showModal();if(online&&me){unlock().catch(()=>{});review(k,T[t])}
+}
+async function review(k,t){
+ if(me.role!=='reviewer')return;const r=await call('/api/workbench/'+k),d=await r.json().catch(()=>({}));if(!d.waiting?.length||id(...cur)!==k)return;
+ $('review').replaceChildren(el('h4',{textContent:'Waiting for review'}),...d.waiting.map(e=>{
+  const box=result(e,t,1),act=el('div',{className:'acts'});
+  if(e.mine)box.append(el('small',{textContent:'Your own result. Another reviewer has to check it.'}));
+  else{for(const[label,confirm]of[['Confirm',true],['Reject',false]]){const b=el('button',{type:'button',className:'wb-btn',textContent:label});b.onclick=async()=>{act.querySelectorAll('button').forEach(x=>{x.disabled=true});const q=await call('/api/workbench/verdict',{id:e.id,confirm});if(q.ok){await pull();edit(...cur)}else{act.querySelectorAll('button').forEach(x=>{x.disabled=false});msg('That did not go through. Try again.')}};act.append(b)}box.append(act)}
+  return box}));
+}
+// ---- wallet sign-in: the wallet signs a one-time message. Nothing is sent on chain.
+async function call(u,body){const o=body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'};const r=await fetch(u,o);return r.status===402?(await gate()).hashGateFetch(u,o):r}
+function signed(x){me=x&&x.address?x:null;$('sign').hidden=!online;$('sign').textContent=me?me.address.slice(0,6)+'…'+me.address.slice(-4)+', sign out':'Sign in with wallet';$('sign').classList.toggle('go',!me);if(dialog.open&&cur)edit(...cur)}
+async function whoami(){try{signed(await (await call('/api/workbench/me')).json())}catch{signed(null)}}
+const found=new Map();addEventListener('eip6963:announceProvider',e=>{const i=e.detail?.info;if(i?.uuid)found.set(i.rdns||i.uuid,{name:i.name,icon:i.icon,provider:e.detail.provider})});dispatchEvent(new Event('eip6963:requestProvider'));
+function wallets(){const l=[...found.values()];if(window.pelagus&&!l.some(w=>/pelagus/i.test(w.name)))l.unshift({name:'Pelagus',provider:window.pelagus});if(!l.length&&window.ethereum)l.push({name:window.ethereum.isMetaMask?'MetaMask':'Browser wallet',provider:window.ethereum});return l}
+async function connect(w){
+ $('wp').textContent='Approve the message in '+w.name+'. It is free and moves no funds.';$('wl').replaceChildren();
+ try{
+  const ask=m=>w.provider.request({method:m,params:[]}),quai=/pelagus/i.test(w.name);
+  const[address]=await(quai?ask('quai_requestAccounts'):ask('eth_requestAccounts'));
+  const n=await (await call('/api/workbench/session',{address})).json();
+  const hex='0x'+[...new TextEncoder().encode(n.message)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const signature=await w.provider.request({method:'personal_sign',params:[hex,address]});
+  const r=await call('/api/workbench/session',{address,nonce:n.nonce,signature}),d=await r.json();
+  if(!r.ok)throw Error(d.error);$('wallets').close();signed(d);$('status').textContent='Signed in. Choose a cell to add a result.';
+ }catch(e){choose(e?.code===4001?'You declined the request. Choose a wallet to try again.':e?.message==='blocked'?'This wallet has been blocked from adding results.':'Sign-in did not finish. Choose a wallet to try again.')}
+}
+function choose(note){
+ const l=wallets();$('wp').textContent=l.length?note||'You will sign a short message. It is free and moves no funds.':'No wallet found in this browser. Install Pelagus or MetaMask, then reload. On a phone, open this page in your wallet app’s browser.';
+ $('wl').replaceChildren(...l.map(w=>{const b=el('button',{type:'button',className:'wb-btn'});if(/^data:image\//.test(w.icon||''))b.append(el('img',{src:w.icon,alt:''}));b.append(w.name);b.onclick=()=>connect(w);return b}));if(!$('wallets').open)$('wallets').showModal();
+}
+$('sign').onclick=async()=>{if(!me)return choose();await call('/api/workbench/session',{out:true});signed(null);$('status').textContent='Signed out.'};
+$('wc').onclick=()=>$('wallets').close();
+dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});dialog.addEventListener('close',()=>$('proof').replaceChildren());
+$('cancel').onclick=()=>{if(!busy)dialog.close()};
+const WHY={value:'Enter a number.',source:'Add where the result comes from.',proof:'The check expired. Press Add result again.',gate_unreachable:'HashGate is not answering, so nothing was saved. Try again shortly.',busy:'Too many results are waiting for review. Try again later.',daily:'You have reached 20 results today. Try again tomorrow.'};
+form.onsubmit=async e=>{
+ e.preventDefault();if(busy)return;if(online&&!me){choose();return}const[p,t]=cur,k=id(p,t),d={kind:F.kind.value,value:noVal()?'':F.value.value.trim().replace(/,/g,''),notes:F.notes.value.trim()};
+ if(!noVal()&&(!d.value||!Number.isFinite(+d.value)||(+d.value<0&&!T[t].signed))){msg(+d.value<0?'This result cannot be negative.':WHY.value);F.value.focus();return}
+ if(d.notes.length<8){msg(WHY.source);F.notes.focus();return}
+ if(!online){drafts[k]=d;const ok=store.set(drafts);dialog.close();draw();$('status').textContent=ok?'Draft saved on this device only.':'Draft kept until you reload.';return}
+ busy=go.disabled=true;go.textContent='Checking…';msg('');
+ try{
+  const lib=await gate(),w=$('proof').firstChild||await unlock();await w.job;if(!w.token||Date.now()-w.minted>24e4)await w.verify();
+  const r=await lib.hashGateFetch('/api/workbench/'+k,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...d,x402_verify:w.token})}),a=await r.json().catch(()=>({}));
+  if(r.status===201){delete drafts[k];store.set(drafts);waiting[k]=(waiting[k]||0)+1;dialog.close();draw();$('status').textContent='Result added. It appears once it is reviewed.';pull()}
+  else if(a.error==='sign_in'){signed(null);msg('Your sign-in has ended. Sign in again.')}
+  else{if(a.error==='proof')unlock().catch(()=>{});msg(WHY[a.error]||'Not saved. Try again.')}
+ }catch{msg('The check could not finish. Try again.')}
+ busy=go.disabled=false;mode();
+};
+$('csv').onclick=()=>{
+ const rows=[['Protocol','Category','ID','Test','Unit','Method','Status','Result','Evidence']];
+ P.forEach((p,i)=>T.forEach((t,j)=>{const r=live.get(id(i,j))||drafts[id(i,j)];rows.push([p.name,G[Math.floor(j/5)],j+1,t.name,t.unit,t.method,r?.results?'Published':r?.kind||'Pending',r?.value??'',r?.results?r.results.map(x=>x.author+', '+x.kind+': '+x.notes).join(' | '):r?.notes||''])}));
+ const text=rows.map(row=>row.map((x,i)=>'"'+(i===8&&/^\s*[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),download:'WorkBench.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+draw();groups.forEach((_,i)=>toggle(i,i===0));
+// after the HashGate check the page reloads at the top, so go to the linked section
+if(location.hash.length>1)history.scrollRestoration='manual';
+addEventListener('load',()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(!t||scrollY>5&&Math.abs(t.getBoundingClientRect().top)>300)return;let moved=false;for(const k of['wheel','touchstart','keydown','pointerdown'])addEventListener(k,()=>{moved=true},{once:true,passive:true});const go=()=>{if(!moved)t.scrollIntoView({behavior:'instant'})};go();setTimeout(go,750)});
+if(location.protocol!=='file:'){pull();setInterval(()=>{if(online&&!document.hidden&&!dialog.open)pull()},60000)}
+})();
+</script>
+</section>
+</main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand-name">thermoeconomics<span>.info</span></div>
+                    <p class="footer-brand-desc">A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Learn</div>
+                    <ul>
+                        <li><a href="/index.html#learn">Learn</a></li><li><a href="/workbench.html" aria-current="page">WorkBench</a></li>
+                        <li><a href="/index.html#book">The Book</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Ecosystem</div>
+                    <ul>
+                        <li><a href="https://docs.qu.ai/" target="_blank" rel="noopener">Quai Network</a></li>
+                        <li><a href="https://qi.xyz" target="_blank" rel="noopener">Qi.xyz</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Reference</div>
+                    <ul>
+                        <li><a href="https://www.wolframphysics.org/" target="_blank" rel="noopener">Wolfram Physics</a></li>
+                        <li><a href="https://activeinference.org/" target="_blank" rel="noopener">Active Inference</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script>
+document.getElementById('navToggle').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
+</script>
+</body>
+</html>
