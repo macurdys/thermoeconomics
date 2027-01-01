@@ -600,7 +600,7 @@
 
         /* Proof DAG: one collected volume that breaks out into a guided, one-paper-at-a-time walk */
         .pdag-wrap { position: relative; }
-        .pdag { position: relative; max-width: 960px; margin: 0 auto; height: 440px; transition: height 0.5s ease; }
+        .pdag { position: relative; max-width: 960px; margin: 0 auto; height: 282px; transition: height 0.5s ease; }
         .pdag-edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
         .pdag-edges .e { fill: none; stroke: #1FBF00; stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 0.55s ease, opacity 0.35s ease; }
         .pdag-edges .f { fill: none; stroke: #1FBF00; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 4 10; opacity: 0; transition: opacity 0.35s ease; animation: pflow 0.9s linear infinite; }
@@ -651,7 +651,8 @@
         .pdag.has-focus .pdag-lab.is-out { opacity: 1; }
 
         /* caption: same card language as the Study unit previews */
-        .pdag-zone { position: relative; height: 240px; }
+        .pdag-zone { position: relative; height: 34px; transition: height 0.5s ease; }
+        .pdag-wrap.is-open .pdag-zone { height: 226px; }
         .pdag-hint { position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-size: 14px; color: var(--text-muted); transition: opacity 0.3s ease; }
         .pdag-wrap.is-open .pdag-hint { opacity: 0; pointer-events: none; }
         .pdag-pop { position: absolute; top: 18px; left: 0; width: 340px; padding: 14px 16px 12px; background: #fff; border: 1px solid var(--green); border-radius: 12px; box-shadow: 0 24px 48px rgba(0,0,0,0.12), 0 0 28px rgba(57,255,20,0.16); opacity: 0; visibility: hidden; transform: translateY(6px); transition: left 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; z-index: 6; }
@@ -667,8 +668,6 @@
         .pp-next button { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--text-primary); background: var(--green-subtle); border: 1px solid rgba(31,191,0,0.4); border-radius: 20px; padding: 2px 9px; margin-left: 4px; cursor: pointer; transition: background 0.2s; }
         .pp-next button:hover { background: var(--green); }
         .pp-open { font-weight: 600; color: var(--text-primary); border-bottom: 1.5px solid var(--green); white-space: nowrap; }
-        .pdag-dl { text-align: center; font-size: 14px; }
-        .pdag-dl a { color: var(--text-primary); font-weight: 600; border-bottom: 1.5px solid var(--green); }
 
         .pdag-wrap.narrow .pdag-zone { height: auto; min-height: 44px; }
         .pdag-wrap.narrow .pdag-pop { position: relative; top: auto; width: auto; margin: 4px 0 18px; display: none; }
@@ -2559,6 +2558,8 @@
             .footer-top > div:first-child { grid-column: 1 / -1; }
         }
 #learn{scroll-margin-top:72px}
+#foundations.section{padding-bottom:64px}#proof.section{padding:64px 0}#learn.section{padding-top:80px}
+@media(max-width:600px){#foundations.section{padding-bottom:44px}#proof.section{padding:44px 0}#learn.section{padding-top:56px}}
 /* certification dialog */
 .wb-btn{font-family:var(--font-body);cursor:pointer;font-size:14px;font-weight:600;padding:11px 18px;border-radius:6px;border:1.5px solid var(--border);background:#fff;color:var(--text-primary);white-space:nowrap}
 .wb-btn:hover{border-color:var(--text-primary)}
@@ -2692,7 +2693,7 @@ button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
             <p class="overline animate">Proof</p>
             <h2 class="section-title animate animate-delay-1">The Proof</h2>
             <p class="proof-lede animate animate-delay-2">The Economics of Energy &amp; Information.</p>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 56px;">A four-part thesis articulating the scientific details underpinning the field of Thermoeconomics. The main idea demonstrates how dispersed knowledge is aggregated, incentivized, and made marketable; ultimately denominated in terms of energy. The technical proofs describe "Proof of Work" in great detail. Ultimately, this mechanism standardizes the average cost of computing; in terms of energy. The following four papers establish the boundaries and constraints necessary to see the truth of proof of work in explicit detail.</p>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 28px;">A four-part thesis articulating the scientific details underpinning the field of Thermoeconomics. The main idea demonstrates how dispersed knowledge is aggregated, incentivized, and made marketable; ultimately denominated in terms of energy. The technical proofs describe "Proof of Work" in great detail. Ultimately, this mechanism standardizes the average cost of computing; in terms of energy. The following four papers establish the boundaries and constraints necessary to see the truth of proof of work in explicit detail.</p>
 
             <!-- One collected volume; hover (tap on touch) breaks it into a guided walk through its four parts -->
             <div class="pdag-wrap animate" id="proofDagWrap">
@@ -2718,7 +2719,6 @@ button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
                     <p class="pdag-hint" id="dagHint">Hover the volume to walk through its four parts.</p>
                     <div class="pdag-pop" id="dagPop" aria-live="polite"><div class="pp-body" id="dagPopBody"></div></div>
                 </div>
-                <p class="pdag-dl"><a href="Economics_of_Energy_and_Information.pdf" target="_blank" rel="noopener">Download the collected edition →</a></p>
             </div>
         </div>
     </section>
@@ -3262,8 +3262,8 @@ button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
             const SUCC = {}, PRED = {}; ORDER.forEach(k => { SUCC[k] = []; PRED[k] = []; });
             EDGES.forEach(([a, b]) => { SUCC[a].push(b); PRED[b].push(a); });
             const LAYOUT = {
-                wide: { W: 960, H: 440, Hc: 440, cw: 128, dir: 'h', ports: { 'p2a>p2b': 'v' }, closed: { x: 480, y: 220, w: 200 },
-                        open: { p1: [96, 220], p2a: [356, 108], p2b: [356, 332], p3: [616, 220], all: [862, 220, 160] } },
+                wide: { W: 960, H: 384, Hc: 282, cw: 128, dir: 'h', ports: { 'p2a>p2b': 'v' }, closed: { x: 480, y: 139, w: 200 },
+                        open: { p1: [96, 192], p2a: [356, 90], p2b: [356, 294], p3: [616, 192], all: [862, 192, 160] } },
                 narrow: { W: 360, H: 760, Hc: 300, cw: 104, dir: 'v', ports: { 'p2a>p2b': 'h' }, closed: { x: 180, y: 150, w: 180 },
                           open: { p1: [180, 78], p2a: [92, 262], p2b: [268, 262], p3: [180, 446], all: [180, 652, 140] } }
             };
