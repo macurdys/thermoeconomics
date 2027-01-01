@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Institute of Thermoeconomics</title>
+    <meta name="description" content="How energy becomes evidence, and evidence becomes economic value: the science of proof of work and the industry that runs on it.">
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thermoeconomics.info/institute.html">
+    <meta property="og:title" content="The Institute of Thermoeconomics">
+    <meta property="og:description" content="How energy becomes evidence, and evidence becomes economic value: the science of proof of work and the industry that runs on it.">
+    <meta property="og:image" content="https://thermoeconomics.info/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Institute of Thermoeconomics">
+    <meta name="twitter:description" content="How energy becomes evidence, and evidence becomes economic value: the science of proof of work and the industry that runs on it.">
+    <meta name="twitter:image" content="https://thermoeconomics.info/og-image.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+/* ============================================
+           RESET & DESIGN SYSTEM
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green: #39FF14;
+            --green-glow: rgba(57, 255, 20, 0.15);
+            --green-subtle: rgba(57, 255, 20, 0.06);
+            --bg: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --text-primary: #0A0A0A;
+            --text-secondary: #3A3A3A;
+            --text-muted: #6B6B6B;
+            --border: #E0E0E0;
+            --border-light: #F0F0F0;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --max-width: 1120px;
+            --section-padding: 120px 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img, iframe, video, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================
+           UTILITY
+           ============================================ */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section {
+            padding: var(--section-padding);
+        }
+
+        .overline {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 20px;
+            background: var(--text-primary);
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 42px;
+            overflow-wrap: anywhere;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           NAV
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            background: var(--green);
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            box-shadow: 0 0 20px var(--green-glow);
+            transform: translateY(-1px);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-mobile-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            position: relative;
+            z-index: 2;
+            background: #000000;
+            color: #A8A8A8;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.03);   /* a small shadow cast upward, so the footer sits out in front of the page */
+            padding: 28px 0;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-brand-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand-name span {
+            color: var(--green);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        .footer-brand-desc {
+            font-size: 13px;
+            line-height: 1.55;
+            max-width: 340px;
+        }
+
+        .footer-col-title {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 4px;
+        }
+
+        .footer-col a {
+            font-size: 13px;
+            color: #A8A8A8;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ============================================
+           NAV: black, at every scroll position
+           ============================================ */
+        .nav { --nb: 10, 10, 10; --na: 1; --nf: 255, 255, 255; --nm: 170, 170, 170; --nl: 40, 40, 40; --nla: 1;
+               background: rgba(var(--nb), var(--na)); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        .nav-logo { color: rgb(var(--nf)); }
+        .nav-links a { color: rgb(var(--nm)); }
+        .nav-links a:hover { color: rgb(var(--nf)); }
+        .nav-cta { color: #0A0A0A !important; }
+        .nav-mobile-toggle span { background: rgb(var(--nf)); }
+        @media (max-width: 768px) {
+            .nav-links { background: rgba(var(--nb), 0.98); border-bottom: 1px solid rgba(var(--nl), var(--nla)); }
+        }
+        @media (max-width: 1024px) {
+            .footer-top { grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
+            .footer-top > div:first-child { grid-column: 1 / -1; }
+        }
+
+@media(max-width:980px){.nav-links{gap:15px}}
+@media(max-width:900px){.container{padding:0 24px}.section-title{font-size:32px}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;padding:24px;gap:20px;background:#0a0a0a}.nav-links.open{display:flex}.nav-mobile-toggle{display:block}}
+@media(max-width:600px){.container{padding:0 20px}.section-title{font-size:26px}.footer-top{grid-template-columns:1fr}}
+body{overflow-x:clip;background:#fff}
+.inst{padding:128px 0 72px;color:var(--text-secondary)}
+.inst h1{font:700 clamp(32px,5vw,56px)/1.08 var(--font-display);color:var(--text-primary);max-width:17ch;text-wrap:balance}
+.inst .label{font:600 17px/1.4 var(--font-body);margin:40px 0 8px}
+.inst .lede{font-size:clamp(22px,2.9vw,34px);line-height:1.35;color:var(--text-primary);max-width:27em;text-wrap:pretty}
+.inst section{margin-top:72px}
+.inst h2{font:700 clamp(24px,3vw,32px)/1.15 var(--font-display);color:var(--text-primary);margin-bottom:18px}
+.inst p{font-size:17px;line-height:1.65}
+.inst .intro{max-width:42em;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}
+.scroll{overflow-x:auto}
+.inst table{width:100%;min-width:760px;border-collapse:collapse;font-size:16px;line-height:1.45}
+.inst thead th{background:#0a0a0a;color:#fff;font-size:14px;font-weight:600;text-align:left;padding:12px 16px}
+.inst tbody :is(th,td){text-align:left;vertical-align:top;padding:15px 16px;border-bottom:1px solid var(--border)}
+.inst tbody th{font:700 17px/1.35 var(--font-display);color:var(--text-primary);width:130px}
+.inst td:nth-child(3){width:210px}.inst td:nth-child(4){width:270px;color:var(--text-primary)}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 28px;font-size:16px;line-height:1.5}
+.loop li{position:relative;border-top:2px solid #1FBF00;padding:18px 24px 0 0}
+.loop li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#1FBF00}
+.loop b{display:block;font:700 18px/1.3 var(--font-display);color:var(--text-primary);margin-bottom:5px}
+.inst dl>div{display:grid;grid-template-columns:300px 1fr;gap:6px 40px;padding:20px 0;border-top:1px solid var(--border)}
+.inst dt{font:700 18px/1.35 var(--font-display);color:var(--text-primary)}
+.inst dd{font-size:17px;line-height:1.6;max-width:42em}
+.inst dd a{color:var(--text-primary);font-weight:600;border-bottom:2px solid var(--green);white-space:nowrap}
+.inst a:focus-visible,.scroll:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
+.inst .status{display:inline-block;margin-top:20px;padding:6px 12px;border-radius:4px;background:#e3fadd;color:#14420d;font-size:16px;font-weight:600;line-height:1.4}
+.inst h3{font:700 20px/1.3 var(--font-display);color:var(--text-primary)}
+#sponsor,#legal,#spForm{scroll-margin-top:88px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:10px}
+.tier{display:flex;flex-direction:column;padding:24px 22px}
+.tier+.tier{border-left:1px solid var(--border)}
+.tier .price{font:700 28px/1.2 var(--font-display);color:var(--text-primary);margin:8px 0 16px}
+.tier .price span{font:400 15px var(--font-body);color:var(--text-muted)}
+.tier ul{list-style:none;flex:1;margin-bottom:22px;font-size:15px;line-height:1.45}
+.tier li{padding:7px 0 7px 22px;position:relative}
+.tier li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:5px;border:solid #1a8a05;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.btn2{display:inline-block;text-align:center;font:600 15px/1.2 var(--font-body);color:var(--text-primary);background:#fff;border:1.5px solid #b9bfb8;border-radius:6px;padding:12px 18px;cursor:pointer}
+.btn2:hover{border-color:#0a0a0a}.btn2.go{background:var(--green);border-color:var(--green)}.btn2.go:hover{border-color:#0a0a0a}
+.inst .tax{margin-top:18px;font-size:15px;color:var(--text-primary)}
+.apply{display:grid;grid-template-columns:300px 1fr;gap:24px 40px;margin:44px 0;padding:32px;border-radius:10px;background:#f4f6f3}
+.apply p{font-size:16px;margin-top:8px}
+#spForm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#spForm .w{grid-column:1/-1}#spForm button{justify-self:start}
+#spForm label{font-size:14px;font-weight:600;color:var(--text-primary)}
+#spForm :is(input,select,textarea){display:block;width:100%;margin-top:6px;padding:11px 12px;font:400 16px/1.35 var(--font-body);color:var(--text-primary);background:#fff;border:1px solid #aeb5ac;border-radius:6px}
+#spForm textarea{resize:vertical}#spForm :is(input,select,textarea):focus-visible,.btn2:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}
+#spForm .err{margin:0;font-size:15px;color:var(--text-primary);font-weight:500}#spForm .err:empty{display:none}
+#wall h4{font-size:15px;font-weight:600;margin-top:22px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:14px}.logos.big{grid-template-columns:repeat(4,1fr)}
+.slot,.logo{display:flex;align-items:center;justify-content:center;height:84px;border:1px solid var(--border);border-radius:8px;padding:14px}.big :is(.slot,.logo),.big.logos .slot{height:120px}
+.slot{border:1.5px dashed #aeb5ac;color:#5f655f;font-size:15px}.slot:hover{border-color:#0a0a0a;color:#0a0a0a}
+.logo img{max-height:100%;object-fit:contain}.logos figcaption{font-size:14px;line-height:1.45;margin-top:8px}
+.inst .muted{font-size:15px;margin-top:12px;color:#5f655f}
+.inst .join{margin-top:28px;font-size:20px;color:var(--text-primary)}.inst .join a{font-weight:600;border-bottom:2px solid var(--green)}
+@media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}.tier:nth-child(3){border-left:0}.tier:nth-child(n+3){border-top:1px solid var(--border)}.apply{grid-template-columns:1fr}}
+@media(max-width:600px){.tiers,#spForm{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--border)}.apply{padding:22px 18px}.logos.big{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.inst{padding:104px 0 48px}.inst section{margin-top:52px}.cols,.inst dl>div{grid-template-columns:1fr}.loop{grid-template-columns:1fr;border-left:2px solid #1FBF00;margin-left:6px}.loop li{border:0;padding:0 0 20px 22px}.loop li::before{top:5px;left:-7px}}
+@media(max-width:768px){.inst table{min-width:0}.inst thead{display:none}.inst :is(table,tbody,tr,th,td){display:block;width:auto!important}.inst tbody tr{padding:16px 0;border-bottom:1px solid var(--border)}.inst tbody :is(th,td){padding:2px 0;border:0}.inst td[data-l]{margin-top:6px}.inst td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--text-muted)}}
+</style>
+</head>
+<body>
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="/index.html#hero" class="nav-logo">thermoeconomics<span>.info</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/index.html#foundations">Foundations</a></li>
+                <li><a href="/index.html#proof">Proof</a></li>
+                <li><a href="/index.html#learn">Learn</a></li>
+                <li><a href="/index.html#book">Book</a></li>
+            </ul>
+            <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+<main class="inst">
+<header class="container">
+<h1>The Institute of Thermoeconomics</h1>
+<p class="status">Seeking 501(c)(6) legal status in 2027.</p>
+<h2 class="label" id="i-mission">Our mission</h2>
+<p class="lede">To establish proof of work as a fundamental mechanic of thermoeconomics, and to advance the science, standards, technology and people that turn energy into evidence anyone can verify.</p>
+</header>
+
+<section class="container" aria-labelledby="i-do">
+<h2 id="i-do">What we do to achieve it</h2>
+<dl>
+<div><dt>Define the science</dt><dd>Establish proof of work as a fundamental mechanic of thermoeconomics, from the heat of a single bit to the allocation of energy across an economy. <a href="/index.html#proof">Read the papers</a></dd></div>
+<div><dt>Coordinate the industry</dt><dd>Bring together proof-of-work protocols and professionals, pool their resources, and develop shared technology that makes proof of work more useful.</dd></div>
+<div><dt>Define the economics of agents</dt><dd>Software agents can search, compute and pay without a person at each step. Copying one costs almost nothing, so an identity alone proves little. We study what an agent’s actions cost, what it should pay for the resources it uses, and when its claims deserve trust.</dd></div>
+<div><dt>Certify professionals</dt><dd>Test people on real work. Candidates build a blockchain from scratch, then justify how and why they made each design decision. Certification is in development.</dd></div>
+<div><dt>Benchmark in the open</dt><dd>Set shared standards, measure proof-of-work blockchains against them, and compare their performance side by side. <a href="/workbench.html">Open the WorkBench</a></dd></div>
+<div><dt>Fund and share progress</dt><dd>Raise money and invest it in the ecosystems, advance the technology, improve the science, and open source the results to the world.</dd></div>
+</dl>
+</section>
+
+<section class="container" aria-labelledby="i-def">
+<h2 id="i-def">Why proof of work</h2>
+<div class="cols">
+<p>Proof of work makes evidence costly to produce and cheap to check. Someone spends energy on a computation that succeeds only with known odds. Anyone can then verify the result without trusting who made it.</p>
+<p>Thermoeconomics starts here because three things meet in one act: a physical cost, a piece of public information, and an economic choice. A producer commits resources before knowing the outcome, and the market responds to what that commitment reveals.</p>
+</div>
+</section>
+
+<section class="container" aria-labelledby="i-scale">
+<h2 id="i-scale">Open questions to pursue</h2>
+<p class="intro">Proof of work looks different at each scale of the economy. Each scale has its own unit and its own question, and an answer at one does not settle the next.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="i-scale"><table>
+<thead><tr><th scope="col">Scale</th><th scope="col">What happens</th><th scope="col">Measured in</th><th scope="col">Economic question</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bit</th><td>Erasing information releases a minimum amount of heat.</td><td data-l="Measured in">Joules per bit</td><td data-l="Economic question">What is the lowest possible cost of computing?</td></tr>
+<tr><th scope="row">Hash</th><td>One attempt at the puzzle, with known odds of success.</td><td data-l="Measured in">Hashes per joule</td><td data-l="Economic question">What does one attempt at evidence cost?</td></tr>
+<tr><th scope="row">Producer</th><td>Energy, equipment and capital are committed before any reward is certain.</td><td data-l="Measured in">Cost against expected reward</td><td data-l="Economic question">Is it worth taking part?</td></tr>
+<tr><th scope="row">Network</th><td>Many proofs together reveal the total work behind a shared record.</td><td data-l="Measured in">Expected hashes per second</td><td data-l="Economic question">How costly would it be to rewrite history?</td></tr>
+<tr><th scope="row">Market</th><td>Producers and users trade, and their private judgments become a price.</td><td data-l="Measured in">Price</td><td data-l="Economic question">What is that security and evidence worth?</td></tr>
+<tr><th scope="row">Economy</th><td>Energy moves between computing and every other use.</td><td data-l="Measured in">Joules, priced against alternatives</td><td data-l="Economic question">Where should the next joule go?</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="container" aria-labelledby="i-dyn">
+<h2 id="i-dyn">How the system moves</h2>
+<ol class="loop">
+<li><b>Judgment</b>A producer privately weighs expected reward against cost.</li>
+<li><b>Action</b>It commits energy and equipment, or it leaves.</li>
+<li><b>Evidence</b>Proofs arrive, and anyone can estimate the work behind them.</li>
+<li><b>Response</b>Difficulty and prices adjust, which changes the next judgment.</li>
+</ol>
+<div class="cols">
+<p>Competition drives this loop. Efficient producers can stay when rewards fall, and others leave. Better hardware lowers the energy each hash needs, but it also draws in more hashing, so a more efficient machine does not by itself mean a network that uses less energy.</p>
+<p>The limits matter as much as the signal. A proof shows that a rule was met, at a known expected amount of computation. It does not reveal the exact energy used or the producer’s costs, and it does not make any other claim true.</p>
+</div>
+</section>
+
+
+<section class="container" id="sponsor" aria-labelledby="i-sp">
+<h2 id="i-sp">Sponsor the work</h2>
+<p class="intro">We want steady support rather than one-time gifts, so every tier is a subscription that renews until you cancel. Sponsors have no say in benchmark results, rankings or certification.</p>
+<div class="tiers" id="tiers"></div>
+<p class="tax"><b>Contributions or gifts to the Institute of Thermoeconomics are not deductible as charitable contributions for federal income tax purposes.</b></p>
+
+<div class="apply">
+<div><h3>Request a tier</h3><p id="applyNote"></p></div>
+<form id="spForm" novalidate>
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Organization (optional)<input name="org" autocomplete="organization"></label>
+<label>Tier<select name="tier"></select></label>
+<label class="w">Link to your logo and website (optional)<input name="link"></label>
+<label class="w">Message (optional)<textarea name="msg" rows="3"></textarea></label>
+<p class="w err" id="spMsg" role="alert"></p>
+<button class="btn2 go" type="submit">Email this request</button>
+</form>
+</div>
+
+<h3 id="wallTitle">Our sponsors</h3>
+<div id="wall"></div>
+</section>
+
+<section class="container" id="legal" aria-labelledby="i-legal">
+<h2 id="i-legal">Legal status and administration</h2>
+<dl>
+<div><dt>Status</dt><dd>The Institute is in formation and is seeking 501(c)(6) legal status in 2027. That is the federal tax category for business leagues and trade associations. It does not have this status yet.</dd></div>
+<div><dt>Steps to launch</dt><dd>Incorporate as a nonprofit corporation, adopt bylaws, seat a board, sign the first member agreements, then apply to the IRS.</dd></div>
+<div><dt>Governance</dt><dd>Members elect the board, with one vote for each member organization. Founding sponsors are members and have the same single vote.</dd></div>
+<div><dt>Payments</dt><dd id="payNote"></dd></div>
+</dl>
+<p class="join">If you want to help build the Institute, send an email to <a href="mailto:team@thermoeconomics.info">team@thermoeconomics.info</a>.</p>
+</section>
+</main>
+<script>
+// ---------------- EDIT HERE ----------------
+// pay:      a recurring Stripe Payment Link (https://buy.stripe.com/...). Leave '' until the Institute has its own account.
+//           While it is empty, the tier's button goes to the request form. Once it is set, the button opens a renewing subscription.
+// portal:   your Stripe customer portal link, where sponsors change or cancel a subscription.
+// sponsors: { name:'Example', tier:'Founding sponsor', logo:'sponsors/example.svg', url:'https://example.com', shout:'One line of thanks.' }
+const EMAIL='team@thermoeconomics.info', PORTAL='';
+const TIERS=[
+ {name:'Supporter',price:'$25',per:'month',pay:'',gets:['Your name on this page','Quarterly progress update']},
+ {name:'Builder',price:'$250',per:'month',pay:'',gets:['Your logo and link on this page','A thank-you in each quarterly update','Quarterly progress update']},
+ {name:'Member',price:'$10,000',per:'year',pay:'',gets:['One vote in board elections','A seat in working groups, and the right to propose studies','Your logo in the member row']},
+ {name:'Founding sponsor',price:'$60,000',per:'year',pay:'',gets:['Everything in Member, with dues included','Your logo first and largest on this page','Named in every published report','May suggest reviewers for independent selection']}
+];
+const SPONSORS=[];
+// -------------------------------------------
+(()=>{
+const $=i=>document.getElementById(i),el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},safe=u=>/^https:\/\//.test(u||''),form=$('spForm'),F=form.elements,open=TIERS.some(t=>safe(t.pay));
+for(const t of TIERS){
+ const live=safe(t.pay),b=el('a',{className:'btn2'+(t.name==='Founding sponsor'?' go':''),href:live?t.pay:'#spForm',textContent:live?'Subscribe':'Request'});b.setAttribute('aria-label',(live?'Subscribe as ':'Request ')+t.name);
+ if(!live)b.onclick=()=>{F.tier.value=t.name;setTimeout(()=>F.name.focus({preventScroll:true}),350)};
+ $('tiers').append(el('div',{className:'tier'},el('h3',{textContent:t.name}),el('p',{className:'price'},t.price,el('span',{textContent:' a '+t.per})),el('ul',{},...t.gets.map(g=>el('li',{textContent:g}))),b));
+ F.tier.append(new Option(`${t.name}, ${t.price} a ${t.per}`,t.name));
+}
+$('applyNote').textContent=open?'Have a question first, or want to pay by invoice? Send us a note.':'We are not taking payments until the Institute is formed. Tell us which tier you want and we will write to you when it opens. This is not a commitment.';
+$('payNote').append(open?'Subscriptions renew automatically each month or year until you cancel. ':'No payment is taken before the Institute is formed. Subscriptions will then renew automatically each month or year until you cancel.');
+if(open)$('payNote').append(safe(PORTAL)?el('a',{href:PORTAL,textContent:'Change or cancel a subscription'}):'To change or cancel, email '+EMAIL+'.');
+form.onsubmit=e=>{
+ e.preventDefault();const v=n=>F[n].value.trim();
+ if(!v('name')){$('spMsg').textContent='Enter your name.';F.name.focus();return}
+ if(!F.email.value||!F.email.checkValidity()){$('spMsg').textContent='Enter a valid email address.';F.email.focus();return}
+ const body=[['Name','name'],['Email','email'],['Organization','org'],['Tier','tier'],['Logo and website','link'],['Message','msg']].filter(([,n])=>v(n)).map(([l,n])=>l+': '+v(n)).join('\r\n');
+ $('spMsg').textContent='Your email app should open with the request filled in. Press send there. If nothing opens, write to '+EMAIL+'.';
+ location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Sponsorship request: '+v('tier'))+'&body='+encodeURIComponent(body);
+};
+const wall=$('wall'),order=[...TIERS].reverse();
+if(!SPONSORS.length){wall.append(el('div',{className:'logos big'},...Array.from({length:4},()=>el('a',{className:'slot',href:'#spForm',textContent:'Your logo here',onclick:()=>{F.tier.value='Founding sponsor'}}))),el('p',{className:'muted',textContent:'The first four founding sponsors will appear here.'}))}
+else for(const t of order){
+ const l=SPONSORS.filter(s=>s.tier===t.name);if(!l.length)continue;
+ wall.append(el('h4',{textContent:t.name+(l.length>1?'s':'')}),t.name==='Supporter'?el('p',{textContent:l.map(s=>s.name).join(', ')}):el('div',{className:'logos'+(t.name==='Founding sponsor'?' big':'')},...l.map(s=>{
+  const k=s.logo?el('img',{src:s.logo,alt:s.name,loading:'lazy'}):el('b',{textContent:s.name}),c=safe(s.url)?el('a',{className:'logo',href:s.url,target:'_blank',rel:'noopener sponsored'},k):el('div',{className:'logo'},k);
+  return el('figure',{},c,...(s.shout?[el('figcaption',{textContent:s.shout})]:[]))})));
+}
+})();
+</script>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand-name">thermoeconomics<span>.info</span></div>
+                    <p class="footer-brand-desc">A computational framework connecting energy, entropy, and proof of work to the foundations of economic value.</p>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Learn</div>
+                    <ul>
+                        <li><a href="/institute.html" aria-current="page">The Institute</a></li><li><a href="/index.html#learn">Learn</a></li><li><a href="/workbench.html">WorkBench</a></li>
+                        <li><a href="/index.html#book">The Book</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Ecosystem</div>
+                    <ul>
+                        <li><a href="https://docs.qu.ai/" target="_blank" rel="noopener">Quai Network</a></li>
+                        <li><a href="https://qi.xyz" target="_blank" rel="noopener">Qi.xyz</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <div class="footer-col-title">Reference</div>
+                    <ul>
+                        <li><a href="https://www.wolframphysics.org/" target="_blank" rel="noopener">Wolfram Physics</a></li>
+                        <li><a href="https://activeinference.org/" target="_blank" rel="noopener">Active Inference</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script>
+document.getElementById('navToggle').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
+</script>
+</body>
+</html>
