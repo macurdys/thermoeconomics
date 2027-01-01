@@ -587,8 +587,6 @@
         .tmodal-close:hover { border-color: var(--green); color: var(--green); }
 
         /* Foundations footnote, Proof shelf, Study promo */
-        .tl-more { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
-        .tl-more a { color: var(--text-primary); font-weight: 600; border-bottom: 1.5px solid var(--green); }
 
         .shelf.shelf-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; max-width: 900px; }
 
@@ -1066,7 +1064,7 @@
         .tl-item:hover .tl-cap .de { color: var(--text-primary); }
         /* descriptions read in one wide strip under the timeline instead of a tall column under each paper */
         .tl-cap .de { display: none; }
-        .tl-detail { min-height: calc(4.8em + 24px); margin: 2px 0 18px; padding: 12px 0 12px 18px; border-left: 2px solid var(--green); font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--text-muted); max-width: 860px; transition: opacity 0.25s ease; }
+        .tl-detail { min-height: calc(3.2em + 12px); margin: 0; padding: 6px 0 6px 18px; border-left: 2px solid var(--green); font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--text-muted); transition: opacity 0.25s ease; }
         .tl-detail b { font-family: var(--font-display); font-weight: 700; color: var(--text-primary); margin-right: 6px; }
         .tl-detail.on { color: var(--text-secondary); }
         @media (hover: none) { .tl-cap .de { display: block; } .tl-detail { display: none; } }
@@ -2558,8 +2556,9 @@
             .footer-top > div:first-child { grid-column: 1 / -1; }
         }
 #learn{scroll-margin-top:72px}
-#foundations.section{padding-bottom:64px}#proof.section{padding:64px 0}#learn.section{padding-top:80px}
-@media(max-width:600px){#foundations.section{padding-bottom:44px}#proof.section{padding:44px 0}#learn.section{padding-top:56px}}
+@media(max-width:1180px){.tl-detail{min-height:calc(4.8em + 12px)}}
+#foundations.section{padding:64px 0 56px}#proof.section{padding:64px 0}#learn.section{padding-top:80px}
+@media(max-width:600px){#foundations.section{padding:44px 0}#proof.section{padding:44px 0}#learn.section{padding-top:56px}}
 /* certification dialog */
 .wb-btn{font-family:var(--font-body);cursor:pointer;font-size:14px;font-weight:600;padding:11px 18px;border-radius:6px;border:1.5px solid var(--border);background:#fff;color:var(--text-primary);white-space:nowrap}
 .wb-btn:hover{border-color:var(--text-primary)}
@@ -2634,7 +2633,7 @@ button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
         <div class="container">
             <p class="overline animate">Foundations</p>
             <h2 class="section-title animate animate-delay-1">The Foundations</h2>
-            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 44px;">Eight papers that built the field, from Shannon to Nakamoto.</p>
+            <p class="section-subtitle animate animate-delay-2" style="margin-bottom: 18px;">Eight papers that built the field, from Shannon to Nakamoto.</p>
 
             <div class="tl-wrap animate animate-delay-3">
                 <div class="tl-scroll" id="tlScroll">
@@ -2681,7 +2680,6 @@ button.kind{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
                 </div>
             </div>
             <p class="tl-detail animate" id="tlDetail" aria-live="polite">Foundational papers of Thermoeconomics.</p>
-            <p class="tl-more animate">Where it is heading: <a href="/study.html#relevant-futures">Learn about emerging research →</a></p>
         </div>
     </section>
 
